@@ -87,19 +87,21 @@
     var progress = $$('.sim-progress li', sim);
     var select = $('select[name="commune"]', form);
     var autre = $('.sim-autre', form);
-    // Pages de campagne (data-suivi) : un événement par étape atteinte, une fois par visite. GA4 mesure où l'on
-    // décroche ; Meta reçoit ViewContent (estimation vue), signal d'optimisation tant que les Lead sont trop rares
-    // (environ 50 par semaine et par ensemble de publicités). gtag et fbq n'existent qu'après consentement.
+    // Un événement par étape atteinte, une fois par visite : GA4 mesure où l'on décroche, sur le site comme sur les
+    // pages de campagne (depuis le 25/11/2026 ; avant, seules les pages de campagne le faisaient).
+    // Pages de campagne seulement (data-suivi) : Meta reçoit ViewContent (estimation vue), signal d'optimisation tant
+    // que les Lead sont trop rares (environ 50 par semaine et par ensemble de publicités).
+    // gtag et fbq n'existent qu'après consentement.
     var suivi = sim.getAttribute('data-suivi');
     var signales = {};
     function signaler(n) {
-      if (!suivi || signales[n] || (n !== 2 && n !== 3)) return;
+      if (signales[n] || (n !== 2 && n !== 3)) return;
       signales[n] = true;
       var nom = n === 2 ? 'simulateur_estimation' : 'simulateur_formulaire';
       window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ event: nom, suivi: suivi });
-      if (typeof window.gtag === 'function') window.gtag('event', nom, { suivi: suivi });
-      if (typeof window.fbq === 'function') {
+      window.dataLayer.push({ event: nom, suivi: suivi || 'site' });
+      if (typeof window.gtag === 'function') window.gtag('event', nom, { suivi: suivi || 'site' });
+      if (suivi && typeof window.fbq === 'function') {
         if (n === 2) window.fbq('track', 'ViewContent', { content_name: 'estimation' });
         else window.fbq('trackCustom', 'FormulaireAudit');
       }
@@ -175,6 +177,26 @@
       autre.hidden = !oui;
       $('input', autre).required = oui;
     }
+    // Commune présélectionnée : paramètre ?commune=<slug> de l'adresse (annonces, liens), sinon la page commune
+    // du site d'où vient le visiteur (référent du même hôte). Seulement si la commune est dans la liste et si
+    // rien n'est déjà choisi ; le visiteur peut toujours en changer.
+    function preselection() {
+      if (!select || select.value) return;
+      var slug = '';
+      var m = /[?&]commune=([a-z0-9-]+)(?:&|$)/.exec(location.search);
+      if (m) slug = m[1];
+      else {
+        var ref = document.referrer || '';
+        var ici = location.protocol + '//' + location.host;
+        if (ref.indexOf(ici + '/') === 0) {
+          var chemin = ref.slice(ici.length).split(/[?#]/)[0].replace(/\/$/, '');
+          for (var k = 0; k < communes.length; k++) if (communes[k].u === chemin) slug = communes[k].s;
+        }
+      }
+      if (!slug || slug === 'autre') return;
+      for (var i = 0; i < select.options.length; i++) if (select.options[i].value === slug) { select.value = slug; return; }
+    }
+    preselection();
     if (select && autre) { select.addEventListener('change', syncAutre); syncAutre(); }
     // Signale le premier champ invalide d'une étape (une seule bulle, sur le bon champ).
     function valide(step) {
@@ -195,6 +217,17 @@
       if (!valide(steps[2])) e.preventDefault();
     }, true);
   }
+
+  // Clic sur un numéro de téléphone : GA4 ne le relève pas de lui-même (aucun lien tel: parmi ses clics du
+  // 01/07 au 24/11/2026), alors que WhatsApp et Calendly le sont. Écoute au niveau du document, pour couvrir
+  // aussi les liens ajoutés après coup. gtag n'existe qu'après consentement.
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="tel:"]') : null;
+    if (!a) return;
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: 'contact_telephone' });
+    if (typeof window.gtag === 'function') window.gtag('event', 'contact_telephone', { transport_type: 'beacon' });
+  });
 
   // Liens sortants : rel noopener
   $$('a[target="_blank"]').forEach(function (a) { if (!/noopener/.test(a.rel)) a.rel = (a.rel + ' noopener').trim(); });

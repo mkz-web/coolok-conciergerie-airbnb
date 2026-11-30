@@ -145,13 +145,17 @@ controlerConsentement(site.tracking);
 // Un traceur se reconnaît à son hôte ; un pixel publicitaire (Meta, ou le conteneur GTM qui en porte un) exige la finalité 5.
 const TRACEUR = /googletagmanager\.com|clarity\.ms|hotjar\.com|connect\.facebook\.net/;
 const PUBLICITAIRE = /connect\.facebook\.net|googletagmanager\.com\/gtm\.js/;
-function controlerTraceurs(url, html) {
+function controlerTraceurs(url, html, page) {
   const scripts = html.match(/<script\b[^>]*>[\s\S]*?<\/script>/g) || [];
+  // Seule exception admise : le script Meta d'un hôte listé dans tracking.metaSansConsentement (décision du 30/11/2026,
+  // templates/layout.js). Partout ailleurs, et pour tout autre traceur de ces pages, la règle reste bloquante.
+  const exempte = !!(page && page.host && ((site.tracking || {}).metaSansConsentement || []).includes(page.host));
   let vus = 0;
   for (const s of scripts) {
     if (/application\/ld\+json/.test(s) || !TRACEUR.test(s)) continue;
     vus++;
     const ouvrante = s.slice(0, s.indexOf('>') + 1);
+    if (exempte && /data-meta-sans-consentement/.test(ouvrante) && /connect\.facebook\.net/.test(s) && !/googletagmanager|clarity|hotjar/.test(s)) continue;
     if (!/type="text\/plain"/.test(ouvrante) || !/class="_iub_cs_activate"/.test(ouvrante)) err(url, 'traceur chargé sans blocage préalable : ' + ouvrante.slice(0, 90));
     const p = (ouvrante.match(/data-iub-purposes="([^"]*)"/) || [])[1];
     const finalites = p ? p.split(',').map((x) => x.trim()) : [];
@@ -483,7 +487,7 @@ for (const page of allPages) {
   const html = insecables(layout.render(site, page, body, jsonld));
 
   // Contrôles
-  controlerTraceurs(page.url, html);
+  controlerTraceurs(page.url, html, page);
   const main = (html.match(/<main id="contenu">([\s\S]*)<\/main>/) || [])[1] || '';
   const mainText = stripTags(main);
   const words = wordCount(main);

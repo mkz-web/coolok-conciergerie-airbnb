@@ -90,9 +90,9 @@ Une autorisation sans compensation, c'est un dossier à monter, pas un investiss
 
 ### Les communes restées au régime national
 
-Dans une grande partie de la grande couronne, aucune restriction locale ne s'applique aujourd'hui : ni plafond réduit, ni changement d'usage, ni quota. Dans nos relevés de juin 2026 : Bussy-Saint-Georges (sous réserve du zonage de son plan local d'urbanisme), Lagny-sur-Marne, Champs-sur-Marne, Torcy, Noisiel et Lognes côté Seine-et-Marne nord, Provins, Avon, Bois-le-Roi et Barbizon plus au sud, Melun (dont le règlement a été annulé par le tribunal administratif), Rambouillet et Poissy dans les Yvelines. Meaux est dans ce groupe avec une réserve : la commune est habilitée à durcir.
+Dans une grande partie de la grande couronne, aucune restriction locale ne s'applique aujourd'hui : ni plafond réduit, ni changement d'usage, ni quota. Dans nos relevés de juin 2026 : Lagny-sur-Marne, Champs-sur-Marne, Torcy, Noisiel et Lognes côté Seine-et-Marne nord, Provins, Avon, Bois-le-Roi et Barbizon plus au sud, Melun (dont le règlement a été annulé par le tribunal administratif), Rambouillet et Poissy dans les Yvelines. Meaux est dans ce groupe avec une réserve : la commune est habilitée à durcir. Bussy-Saint-Georges n'en fait pas partie : louer une résidence secondaire en courte durée n'y est permis que dans certaines zones du plan local d'urbanisme (UA, UB hors UBa, UC et UG), après une déclaration préalable de changement de destination.
 
-Là, le seul cadre est le socle national : déclaration, enregistrement, fiscalité, DPE à horizon 2034. Détail qui compte, précisé par le guide pratique du ministère : même quand une commune abaisse le plafond à 90 jours, louer sa résidence principale entre 90 et 120 jours ne fait pas basculer le bien dans le changement d'usage, qui reste déclenché au-delà de 120 jours. Le dépassement du plafond fixé par la commune reste, lui, sanctionnable.
+Dans ces communes sans restriction, le seul cadre est le socle national : déclaration, enregistrement, fiscalité, DPE à horizon 2034. Détail qui compte, précisé par le guide pratique du ministère : même quand une commune abaisse le plafond à 90 jours, louer sa résidence principale entre 90 et 120 jours ne fait pas basculer le bien dans le changement d'usage, qui reste déclenché au-delà de 120 jours. Le dépassement du plafond fixé par la commune reste, lui, sanctionnable.
 
 Avant de trancher entre deux communes, passez-les au [simulateur de revenus Airbnb](/simulateur-locatif) : un expert local vous accompagnera dans l'estimation et ses explications.
 
@@ -156,7 +156,9 @@ Trois choses : le copropriétaire qui loue en meublé de tourisme doit en inform
 - [Locations touristiques : de nouvelles règles en 2025](https://www.service-public.gouv.fr/particuliers/actualites/A17883), service-public.gouv.fr, actualité A17883.
 - [Faire de sa résidence secondaire une location de vacances](https://www.service-public.gouv.fr/particuliers/vosdroits/F2043), service-public.gouv.fr, fiche F2043.
 - [Location limitée à 90 jours à Paris](https://www.paris.fr/pages/location-limitee-a-90-jours-paris-serre-la-vis-sur-les-meubles-touristiques-29653), Ville de Paris (délibération 2024 DLH 398, décembre 2024).
-- Délibérations communales et règlements d'intercommunalités d'Île-de-France, relevés en juin 2026 ; règle de Vincennes relue le 2 décembre 2026.
+- Délibérations communales et règlements d'intercommunalités d'Île-de-France, relevés en juin 2026.
+- [Règlement du changement d'usage à Vincennes](https://www.vincennes.fr/sites/default/files/2026-11/Re%CC%80glement_version_novembre_2025.pdf), Paris Est Marne et Bois, article 5 (relu le 2 décembre 2026).
+- [Meublés de tourisme à Bussy-Saint-Georges](https://www.bussysaintgeorges.fr/mes-demarches/meubles-de-tourisme/), page de la Ville (relue le 2 décembre 2026).
 
 ---
 

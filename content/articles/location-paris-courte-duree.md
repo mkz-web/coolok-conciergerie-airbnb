@@ -63,7 +63,7 @@ Voici le déplacement que nous constatons sur le terrain : la demande ne s'arrê
 
 | Secteur | Prix moyen affiché/nuit | Prix au m² | La règle du jeu |
 |---|---|---|---|
-| Paris intra-muros | ~190 € (relevé sept. 2026) | 10 726 € | 90 jours (résidence principale) ou compensation (dédié) |
+| Paris intra-muros | ~190 € (séjour en septembre 2026) | 10 726 € | 90 jours (résidence principale) ou compensation (dédié) |
 | [Vincennes](/conciergerie-airbnb-vincennes) | 100 à 200 € | 8 874 € | Autorisation sans compensation pour les deux premiers biens d'un particulier, résidence principale limitée à 90 jours |
 | [Joinville-le-Pont](/conciergerie-airbnb-joinville-le-pont) | 75 à 150 € | 7 264 € | Autorisation sans compensation |
 | [Serris (Val d'Europe)](/conciergerie-airbnb-serris) | 80 à 170 € | 4 453 € | Autorisation Val d'Europe Agglomération, sans compensation pour les particuliers |
@@ -104,7 +104,7 @@ Sur l'espace public, oui, depuis le 24 janvier 2025 : elles peuvent être retir�
 
 ### La location courte durée reste-t-elle rentable à Paris en 2026 ?
 
-Pour une résidence principale bien placée : oui, dans la limite du plafond (à ~190 € la nuit affichés en septembre 2026, 90 nuits bien vendues représentent un potentiel de l'ordre de 17 000 € bruts par an, avant frais et impôts). Pour un logement dédié, la compensation ferme l'équation dans la plupart des cas : la rentabilité s'est déplacée vers la petite couronne Est et la couronne Disney.
+Pour une résidence principale bien placée : oui, dans la limite du plafond (à ~190 € la nuit affichés pour septembre 2026, 90 nuits bien vendues représentent un potentiel de l'ordre de 17 000 € bruts par an, avant frais et impôts). Pour un logement dédié, la compensation ferme l'équation dans la plupart des cas : la rentabilité s'est déplacée vers la petite couronne Est et la couronne Disney.
 
 ### Où faire de la location courte durée autour de Paris avec moins de contraintes ?
 

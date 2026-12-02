@@ -4,7 +4,7 @@ seo_title: "Loi Le Meur : ce qui change pour la location courte durée"
 meta_description: "Plafond de 90 jours, changement d'usage, DPE, amendes : ce que la loi Le Meur change vraiment pour les propriétaires en location courte durée."
 slug: loi-le-meur
 date: 2026-07-23
-updated: 2026-09-26
+updated: 2026-12-02
 category: "Réglementation"
 image: /assets/img/articles/loi-le-meur.webp
 image_alt: "Loi Le Meur : ce qui change vraiment pour votre location courte durée"
@@ -84,7 +84,7 @@ Dans ces communes, l'investissement en logement dédié est structurellement pé
 
 ### Le régime intermédiaire : une démarche, pas un mur
 
-La majorité du Val-de-Marne (Vincennes, Saint-Maur-des-Fossés, [Joinville-le-Pont](/conciergerie-airbnb-joinville-le-pont), Nogent-sur-Marne, Maisons-Alfort, Charenton-le-Pont, ou encore Vitry-sur-Seine) applique un changement d'usage ou un enregistrement local sans compensation. Même logique à Clichy, à Montreuil, ou à Pantin avec son autorisation temporaire de trois ans. La couronne Disney est dans ce groupe : Val d'Europe Agglomération (Chessy, Serris, Magny-le-Hongre, Bailly-Romainvilliers, Coupvray) demande une autorisation et un numéro d'enregistrement depuis le 1er juin 2024, la compensation n'y visant que certaines ZAC, et uniquement pour les personnes morales.
+La majorité du Val-de-Marne (Vincennes, Saint-Maur-des-Fossés, [Joinville-le-Pont](/conciergerie-airbnb-joinville-le-pont), Nogent-sur-Marne, Maisons-Alfort, Charenton-le-Pont, ou encore Vitry-sur-Seine) applique un changement d'usage ou un enregistrement local sans compensation pour un particulier. Même logique à Clichy, à Montreuil, ou à Pantin avec son autorisation temporaire de trois ans. La couronne Disney est dans ce groupe : Val d'Europe Agglomération (Chessy, Serris, Magny-le-Hongre, Bailly-Romainvilliers, Coupvray) demande une autorisation et un numéro d'enregistrement depuis le 1er juin 2024, la compensation n'y visant que certaines ZAC, et uniquement pour les personnes morales. Une exception dans ce groupe : Vincennes demande une compensation à partir du troisième bien, et dès le premier pour une société.
 
 Une autorisation sans compensation, c'est un dossier à monter, pas un investissement à abandonner. C'est typiquement le travail qu'une conciergerie prend en charge avant la gestion complète : notre analyse du [tarif d'une conciergerie Airbnb](/blog/tarif-conciergerie-airbnb) détaille ce que couvre réellement cette délégation. Le terrain Disney reste, parmi les logements dont nous nous occupons, la zone la plus demandée : voyez notre page [conciergerie Airbnb à Serris](/conciergerie-airbnb-serris) pour le détail de la zone.
 
@@ -156,7 +156,7 @@ Trois choses : le copropriétaire qui loue en meublé de tourisme doit en inform
 - [Locations touristiques : de nouvelles règles en 2025](https://www.service-public.gouv.fr/particuliers/actualites/A17883), service-public.gouv.fr, actualité A17883.
 - [Faire de sa résidence secondaire une location de vacances](https://www.service-public.gouv.fr/particuliers/vosdroits/F2043), service-public.gouv.fr, fiche F2043.
 - [Location limitée à 90 jours à Paris](https://www.paris.fr/pages/location-limitee-a-90-jours-paris-serre-la-vis-sur-les-meubles-touristiques-29653), Ville de Paris (délibération 2024 DLH 398, décembre 2024).
-- Délibérations communales et règlements d'intercommunalités d'Île-de-France, relevés en juin 2026.
+- Délibérations communales et règlements d'intercommunalités d'Île-de-France, relevés en juin 2026 ; règle de Vincennes relue le 2 décembre 2026.
 
 ---
 

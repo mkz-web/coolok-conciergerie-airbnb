@@ -4,7 +4,7 @@ seo_title: "Location courte durée Paris : règles 2026 et alternatives"
 meta_description: "90 jours, enregistrement, compensation, amendes : les règles 2026 de la location courte durée à Paris, et où la rentabilité s'est déplacée en Île-de-France."
 slug: location-paris-courte-duree
 date: 2025-09-03
-updated: 2026-10-20
+updated: 2026-12-02
 category: "Réglementation"
 image: /assets/img/articles/location-paris-courte-duree.webp
 image_alt: "Location courte durée à Paris : les règles 2026 et où va la rentabilité"
@@ -59,7 +59,7 @@ Précision de méthode, parce que c'est là que les projections dérapent : un *
 
 ## La stratégie 2026 : capter la demande parisienne depuis les portes de Paris
 
-Voici le déplacement que nous constatons sur le terrain : la demande ne s'arrête pas au périphérique, mais la réglementation, si. À Vincennes, Joinville-le-Pont ou Montreuil, le changement d'usage existe mais **sans compensation** : un dossier à monter, pas un logement à racheter. En couronne Disney (Serris, Chessy, Bussy-Saint-Georges), la demande touristique est autonome et constante, portée par le premier parc d'attractions européen.
+Voici le déplacement que nous constatons sur le terrain : la demande ne s'arrête pas au périphérique, mais la réglementation, si. À Vincennes, Joinville-le-Pont ou Montreuil, le changement d'usage existe, mais un particulier y loue son premier bien **sans compensation** : un dossier à monter, pas un logement à racheter. À Vincennes, la compensation revient à partir du troisième bien, et dès le premier pour une société. En couronne Disney (Serris, Chessy, Bussy-Saint-Georges), la demande touristique est autonome et constante, portée par le premier parc d'attractions européen.
 
 | Secteur | Prix moyen affiché/nuit | Prix au m² | La règle du jeu |
 |---|---|---|---|

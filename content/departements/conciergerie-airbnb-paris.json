@@ -76,7 +76,7 @@
    "type": "table",
    "bg": "cream",
    "h2": "Cinq communes limitrophes où votre projet reste réalisable",
-   "intro": "Nous y exploitons déjà des logements. Chacune a son propre règlement, et aucune n'impose la compensation parisienne.",
+   "intro": "Nous y exploitons déjà des logements. Chacune a son propre règlement, et un particulier y loue son premier logement dédié sans compensation.",
    "head": [
     "Commune",
     "Ce qu'elle impose pour un logement dédié",
@@ -85,7 +85,7 @@
    "rows": [
     [
      "[Vincennes](/conciergerie-airbnb-vincennes)",
-     "Autorisation dès le premier logement, 30 % de meublés au maximum par immeuble, résidence principale ramenée à 90 jours depuis le 1er novembre 2025",
+     "Autorisation de 2 ans dès le premier logement, compensation à partir du 3e bien (dès le 1er pour une société), 30 % de meublés au maximum par immeuble, résidence principale ramenée à 90 jours depuis le 1er novembre 2025",
      "Métro 1, terminus Château de Vincennes"
     ],
     [
@@ -95,7 +95,7 @@
     ],
     [
      "[Charenton-le-Pont](/conciergerie-airbnb-charenton-le-pont)",
-     "Autorisation temporaire de 2 ans non reconductible, un logement par foyer fiscal, sociétés exclues",
+     "Autorisation temporaire de 2 ans, renouvelable sur nouvelle demande, un logement par foyer fiscal, sociétés exclues",
      "Métro 8, stations Charenton-Écoles et Liberté"
     ],
     [
@@ -109,7 +109,7 @@
      "Métro 13, Saint-Lazare en 9 à 10 minutes"
     ]
    ],
-   "source": "Relevé réglementaire Coolok du 3 septembre 2026 (règlements des territoires Paris Est Marne & Bois, Est Ensemble et Boucle Nord de Seine, pages officielles des villes). Temps de parcours publiés par les exploitants de réseau et les mairies."
+   "source": "Relevé réglementaire Coolok du 3 septembre 2026 (règlements des territoires Paris Est Marne & Bois, Est Ensemble et Boucle Nord de Seine, pages officielles des villes), règles de Vincennes et de Charenton-le-Pont relues le 2 décembre 2026. Temps de parcours publiés par les exploitants de réseau et les mairies."
   },
   {
    "type": "rich",

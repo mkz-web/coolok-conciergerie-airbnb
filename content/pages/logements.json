@@ -2,7 +2,7 @@
  "url": "/logements",
  "type": "logements",
  "title": "Les logements que Coolok exploite pour leurs propriétaires",
- "description": "Studios, maisons familiales, appartements d'architecte : des exemples de logements exploités par Coolok en location courte durée, chacun avec sa clientèle.",
+ "description": "Studio, appartements, maison familiale : des exemples de logements exploités par Coolok en location courte durée, chacun avec sa clientèle.",
  "h1": "Nous prenons soin de vos logements et donnons vie à vos projets",
  "breadcrumbName": "Nos logements",
  "image": "/assets/img/logements/versailles.webp",
@@ -19,7 +19,7 @@
    "bg": "white",
    "h2": "Ce que ces logements ont en commun",
    "narrow": true,
-   "md": "Ce sont des studios, des T2, des T3 et deux maisons, dans des communes où la demande existe toute l'année. Ce qui les fait fonctionner tient en trois points : une annonce qui parle à la clientèle réelle du quartier, un prix ajusté en continu, un accueil qui ne dépend pas de la disponibilité du propriétaire."
+   "md": "Ce sont un studio, des appartements et une maison, dans des communes où la demande existe toute l'année. Ce qui les fait fonctionner tient en trois points : une annonce qui parle à la clientèle réelle du quartier, un prix ajusté en continu, un accueil qui ne dépend pas de la disponibilité du propriétaire."
   },
   {
    "type": "callout",
@@ -35,7 +35,7 @@
  "faq": [
   {
    "q": "Puis-je réserver un de ces logements ?",
-   "a": "Non, pas auprès de nous. Coolok est une société de services aux propriétaires, pas une agence de location : les réservations se font exclusivement sur Airbnb et Booking.com, où les annonces sont publiées par leurs propriétaires."
+   "a": "Non, pas auprès de nous. Coolok est une société de services aux propriétaires, pas une agence de location : les réservations se font exclusivement sur Airbnb et Booking.com."
   },
   {
    "q": "Mon logement doit-il ressembler à ceux-là pour vous intéresser ?",
@@ -43,7 +43,7 @@
   },
   {
    "q": "Puis-je parler à un propriétaire que vous accompagnez ?",
-   "a": "Demandez-le lors de l'appel avec Thierry. Plusieurs propriétaires acceptent d'échanger avec un futur client, et six d'entre eux ont laissé un avis public sur notre fiche Google, que vous pouvez lire dès maintenant."
+   "a": "Demandez-le lors de l'appel avec Thierry. En attendant, lisez les [avis laissés sur notre fiche Google](https://share.google/LAhCsodsRLSiaqNVX)."
   }
  ],
  "keywords": [

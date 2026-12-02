@@ -235,8 +235,10 @@ function equipePage(site, page, data) {
 function logementsPage(site, page, data) {
   const blocks = [{ type: 'breadcrumb' }, heroFor(site, page), { type: 'logements', bg: 'white', h2: page.galleryTitle || 'À chaque logement sa clientèle', intro: page.galleryIntro, limit: 12 }, ...(page.sections || [])];
   blocks.push({ type: 'testimonials', bg: 'cream', limit: 3 });
+  if ((page.faq || []).length) blocks.push({ type: 'faq', bg: 'white' });
   blocks.push(Object.assign({ type: 'cta', variant: 'dark' }, page.ctaBand || { h2: 'Votre logement pourrait figurer ici', text: 'Estimation gratuite, puis un audit chiffré sous 48 h.', ctas: [site.defaultCta, { label: 'Contactez-nous', href: '/contact', style: 'ghost-light' }] }));
   const schemas = [schema.webPage(site, page, { '@type': 'CollectionPage' }), schema.breadcrumb(site, page.breadcrumb)];
+  if ((page.faq || []).length) schemas.push(schema.faqPage(site, page, page.faq));
   return { blocks, schemas };
 }
 

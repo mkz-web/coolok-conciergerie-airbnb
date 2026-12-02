@@ -2,7 +2,7 @@
  "url": "/logements",
  "type": "logements",
  "title": "Les logements que Coolok exploite pour leurs propriétaires",
- "description": "Studios en bord de Marne, maisons familiales, appartements d'architecte : huit logements exploités par Coolok en location courte durée, et leur clientèle.",
+ "description": "Studios, maisons familiales, appartements d'architecte : des exemples de logements exploités par Coolok en location courte durée, chacun avec sa clientèle.",
  "h1": "Nous prenons soin de vos logements et donnons vie à vos projets",
  "breadcrumbName": "Nos logements",
  "image": "/assets/img/logements/versailles.webp",
@@ -30,8 +30,8 @@
    "md": "Coolok Services accompagne les propriétaires dans la réussite de leur location courte durée. Nous ne proposons ni location directe ni intermédiation immobilière : les réservations se font exclusivement sur les plateformes partenaires. Ces logements ne sont donc pas réservables auprès de nous."
   }
  ],
- "galleryTitle": "Huit logements, huit clientèles",
- "galleryIntro": "Cliquez sur une commune pour voir son marché : prix par nuit observés, taux d'occupation et réglementation locale.",
+ "galleryTitle": "À chaque logement sa clientèle",
+ "galleryIntro": "Quelques exemples de logements que nous exploitons. Cliquez sur une commune pour voir son marché : prix par nuit observés, taux d'occupation et réglementation locale.",
  "faq": [
   {
    "q": "Puis-je réserver un de ces logements ?",

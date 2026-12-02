@@ -85,8 +85,6 @@ Faites ces trois vérifications dans l'ordre. Il est tout à fait possible que v
 
 « Je vais vous raconter une anecdote : la mienne. Je savais que le DPE était arrivé sur la location courte durée, je suivais le sujet. Puis en relisant un de nos contenus, j'ai eu un doute, je me suis dit : il y a une erreur. Alors j'ai fait ce que je fais toujours dans ce cas, je suis allé creuser les textes. Et j'ai découvert ce que je ne savais pas : ils ont fait deux calendriers. Un pour la longue durée, un pour le meublé de tourisme. Ceux qui sont déjà sur le marché n'ont rien à faire avant 2034 ; les nouveaux entrants, dans les communes à autorisation, doivent présenter un DPE correct dès le dossier. Tant qu'à être expert, autant creuser jusqu'au bout dans les textes : c'est exactement ce que j'applique pour les propriétaires que j'accompagne. Vérifier, à la source, ce qui s'applique à leur bien, dans leur commune. Pas ce qui se répète en ligne. »
 
-*Tribune reconstituée d'après les échanges de Thierry en réunion (décembre 2025), relue avant publication.*
-
 ## Un DPE correct n'est plus une contrainte, c'est un critère d'achat
 
 Regardez la convergence des deux calendriers : en 2034, tout se rejoint sur la classe D. Un bien classé A-D sera louable en courte durée, louable en longue durée, et vendable sans décote énergétique. Un bien E ou pire perdra ses options une à une. La lettre du DPE rejoint donc l'emplacement et le prix d'achat dans les critères de départ d'un investissement locatif, au même titre que la [rentabilité, qui se calcule méthodiquement](/blog/rentabilite-airbnb-ile-de-france-methode) avant de s'improviser.

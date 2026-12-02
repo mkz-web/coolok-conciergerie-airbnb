@@ -1,6 +1,6 @@
 ---
 title: "Conciergerie location courte durée et saisonnière : le guide complet 2026"
-seo_title: "Conciergerie location courte durée et saisonnière : 20 % HT"
+seo_title: "Conciergerie Airbnb, location courte durée et saisonnière"
 meta_description: "Conciergerie de location courte durée ou saisonnière : son rôle, son coût (12 à 30 % sur 17 pages relevées, 20 % HT chez Coolok en Île-de-France)."
 slug: conciergerie-courte-duree
 date: 2026-07-23

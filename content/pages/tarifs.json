@@ -1,9 +1,9 @@
 {
  "url": "/tarifs",
  "type": "tarifs",
- "title": "Tarif conciergerie Airbnb 2026 : 20 % HT tout compris | Coolok",
+ "title": "Tarifs Coolok : 20 % HT tout compris, sans frais cachés",
  "description": "Ce que coûte vraiment une conciergerie Airbnb en Île-de-France en 2026 : commission Coolok 20 % HT, ce qui est inclus, ce qui ne l'est pas, exemples chiffrés.",
- "h1": "Combien coûte une conciergerie Airbnb en Île-de-France en 2026 ?",
+ "h1": "Les tarifs Coolok : 20 % HT, tout compris",
  "image": "/assets/img/heros/tarifs.webp",
  "imageAlt": "Clé dorée et lingots posés sur une table basse dans un salon au crépuscule",
  "imageWidth": 1200,
@@ -13,7 +13,7 @@
   "lead": "Une commission unique de 20 % HT des revenus encaissés, payée au résultat. Pas de forfait mensuel, pas de frais d'entrée, pas d'option ajoutée en route. Voici la grille complète, ce qu'elle couvre et comment la comparer aux autres devis."
  },
  "sections": [
-  { "type": "pricing", "bg": "white", "h2": "La grille Coolok, en une ligne", "intro": "Un seul taux, une seule offre : nous exploitons le logement entièrement ou pas du tout.", "note": "Base de calcul : les revenus locatifs encaissés, hors taxe de séjour et après frais des plateformes. La commission est due sur les séjours réalisés, jamais sur un objectif ni sur un forfait." },
+  { "type": "pricing", "bg": "white", "h2": "La grille Coolok, en une ligne", "intro": "Un seul taux, une seule offre pour votre location saisonnière : nous exploitons le logement entièrement ou pas du tout.", "note": "Base de calcul : les revenus locatifs encaissés, hors taxe de séjour et après frais des plateformes. La commission est due sur les séjours réalisés, jamais sur un objectif ni sur un forfait." },
   {
    "type": "table",
    "bg": "cream",

@@ -36,7 +36,7 @@
    "type": "rich",
    "bg": "white",
    "h2": "Un marché à deux temps",
-   "md": "Bussy-Saint-Georges est une ville nouvelle bien desservie : le RER A place Paris à une quarantaine de minutes et les parcs à quelques stations. Cette position crée deux demandes qui ne se ressemblent pas.\n\nEn semaine, ce sont des déplacements professionnels : les pôles d'activité de Marne-la-Vallée et l'est parisien génèrent des nuitées régulières, à prix stable, pour des séjours d'une à trois nuits. Le week-end et pendant les vacances, la clientèle familiale prend le relais, avec des séjours plus longs et des prix plus élevés.\n\nPour un propriétaire, c'est une configuration confortable : le calendrier se remplit sur deux sources différentes, ce qui réduit la dépendance à la saison touristique. Le prix d'entrée à l'achat, plus bas que dans le cœur du Val d'Europe, en fait un terrain fréquent de premier investissement locatif. Les autres communes de la zone sont sur notre page [conciergerie Val d'Europe](/conciergerie-airbnb-val-d-europe)."
+   "md": "Bussy-Saint-Georges est une ville nouvelle bien desservie : le RER A place Paris à une quarantaine de minutes et les parcs à quelques stations. Cette position crée deux demandes qui ne se ressemblent pas.\n\nEn semaine, ce sont des déplacements professionnels : les pôles d'activité de Marne-la-Vallée et l'est parisien génèrent des nuitées régulières, à prix stable, pour des séjours d'une à trois nuits. Le week-end et pendant les vacances, la clientèle familiale prend le relais, avec des séjours plus longs et des prix plus élevés.\n\nPour un propriétaire, c'est une configuration confortable : le calendrier se remplit sur deux sources différentes, ce qui réduit la dépendance à la saison touristique. Le prix d'entrée à l'achat, plus bas que dans le cœur du Val d'Europe, en fait un terrain fréquent de premier investissement locatif, à une condition : que l'adresse soit dans une zone où la Ville permet de louer une résidence secondaire. Les autres communes de la zone sont sur notre page [conciergerie Val d'Europe](/conciergerie-airbnb-val-d-europe)."
   },
   {
    "type": "table",
@@ -83,7 +83,7 @@
    "variant": "info",
    "icon": "law",
    "title": "Ce que dit la loi à Bussy-Saint-Georges",
-   "md": "- **Changement d'usage** : non\n- **Compensation** : non\n- **Si vous louez votre résidence principale** : La location de la résidence principale (logement occupé au moins 8 mois par an) est autorisée moins de 120 jours par année civile, quelle que soit la localisation dans la ville.\n- **Numéro d'enregistrement** : non exigé à ce jour. Aucun numéro d'enregistrement communal au 03/09/2026. La déclaration se fait par cerfa 14004*04 en mairie, qui délivre un récépissé.\n- **Taxe de séjour 2026** (meublé non classé) : 3,50 % du prix HT par personne et par nuitée ; 11,375 % avec les taxes additionnelles ; plafond égal au tarif palace, 4,60 €, soit 14,95 € toutes taxes comprises\n\nRelevé Coolok du 3 septembre 2026 auprès des sources officielles ([source officielle](https://www.bussysaintgeorges.fr/mes-demarches/meubles-de-tourisme/) et [document de référence](https://www.marneetgondoire-tourisme.fr/fr/vous-etes-2/professionnel/hebergeurs/)). Nous vérifions votre adresse avant toute mise en ligne.",
+   "md": "- **Changement d'usage** : non\n- **Compensation** : non\n- **Si vous louez votre résidence principale** (logement occupé au moins 8 mois par an) : moins de 120 jours par année civile, partout dans la ville. La Ville ne demande qu'une formalité, la taxe de séjour.\n- **Si vous louez une résidence secondaire ou un logement dédié** : sans limite de durée, mais seulement dans les zones UA, UB (hors secteur UBa), UC et UG du plan local d'urbanisme. C'est interdit dans les autres zones. Votre zone se lit sur le [Géoportail de l'urbanisme](https://www.geoportail-urbanisme.gouv.fr/).\n- **Vos démarches pour une résidence secondaire, dans l'ordre** : déclaration préalable de changement de destination en mairie (cerfa 16702*03), déclaration du meublé en mairie (cerfa 14004*04), puis taxe de séjour auprès de Marne et Gondoire.\n- **Numéro d'enregistrement** : non exigé à ce jour. Il le deviendra pour tous les meublés, résidence principale comprise, à l'ouverture du téléservice national annoncée au quatrième trimestre 2026 ; cette démarche remplacera le cerfa 14004*04.\n- **À vérifier avant** : le règlement de copropriété doit le permettre, un locataire a besoin de l'accord du bailleur, et la location est interdite dans le parc social.\n- **Taxe de séjour 2026** (meublé non classé) : 3,50 % du prix HT par personne et par nuitée ; 11,375 % avec les taxes additionnelles ; plafond égal au tarif palace, 4,60 €, soit 14,95 € toutes taxes comprises\n\nRelevé Coolok du 3 septembre 2026 auprès des sources officielles ([source officielle](https://www.bussysaintgeorges.fr/mes-demarches/meubles-de-tourisme/) et [document de référence](https://www.marneetgondoire-tourisme.fr/fr/vous-etes-2/professionnel/hebergeurs/)). Zones et démarches relues le 2 décembre 2026 sur la page de la Ville, mise à jour le 28 septembre 2026. Nous vérifions votre adresse avant toute mise en ligne.",
    "cta": {
     "label": "Comprenez la loi Le Meur",
     "href": "/blog/loi-le-meur",
@@ -144,6 +144,7 @@
    "h2": "Ce que Coolok fait pour votre logement à Bussy-Saint-Georges",
    "intro": "Deux clientèles, deux façons de travailler le logement.",
    "items": [
+    "Zone du plan local d'urbanisme contrôlée à l'adresse exacte, avant toute mise en ligne",
     "Grille de prix distinguant les nuits de semaine, professionnelles, et les week-ends familiaux",
     "Espace de travail utilisable dans le logement : table, chaise correcte, connexion testée",
     "Arrivées autonomes tardives, fréquentes sur les séjours professionnels",
@@ -168,7 +169,11 @@
   },
   {
    "q": "Faut-il une autorisation pour louer en courte durée à Bussy-Saint-Georges ?",
-   "a": "Pas de numéro d'enregistrement à ce jour : au 3 septembre 2026, la commune n'en délivre pas et la location se déclare en mairie par le formulaire cerfa 14004. Le numéro deviendra obligatoire sur chaque annonce, résidence principale comprise, à l'ouverture du téléservice national, annoncée pour le quatrième trimestre 2026. Aucune autorisation de changement d'usage n'est exigée à ce jour, mais le zonage du plan local d'urbanisme compte : nous vérifions votre adresse avant toute mise en ligne."
+   "a": "Tout dépend du logement. Votre résidence principale se loue moins de 120 jours par an, partout dans la ville, avec pour seule formalité la taxe de séjour. Une résidence secondaire demande une déclaration préalable de changement de destination (cerfa 16702*03), puis la déclaration du meublé en mairie (cerfa 14004*04). Il n'y a ni changement d'usage ni numéro communal à ce jour ; le numéro deviendra obligatoire pour tous à l'ouverture du téléservice national, annoncée pour le quatrième trimestre 2026 (page de la Ville relue le 2 décembre 2026)."
+  },
+  {
+   "q": "Dans quelles zones peut-on louer une résidence secondaire à Bussy-Saint-Georges ?",
+   "a": "Dans quatre zones du plan local d'urbanisme, et nulle part ailleurs : UA, UB sauf le secteur UBa, UC et UG. La Ville n'y fixe aucune limite de durée. Entrez l'adresse sur le Géoportail de l'urbanisme avant de signer : deux appartements comparables peuvent ne pas avoir le même droit. Nous vérifions aussi votre adresse avant toute mise en ligne."
   },
   {
    "q": "Les séjours professionnels sont-ils rentables ?",

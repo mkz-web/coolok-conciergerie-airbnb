@@ -66,7 +66,7 @@
    "intro": "Studios en bord de Marne, maisons familiales près des parcs, appartements d'architecte : chaque bien a sa clientèle.",
    "limit": 4,
    "cta": { "label": "Parcourez tous les logements", "href": "/logements", "style": "secondary" },
-   "cta2": { "label": "Estimez les revenus de votre logement", "href": "/simulateur-locatif", "style": "primary" }
+   "cta2": { "label": "Estimez vos revenus", "href": "/simulateur-locatif", "style": "primary" }
   },
   { "type": "testimonials", "bg": "white", "intro": "Six avis publics laissés par des propriétaires que nous accompagnons." },
   { "type": "pricing", "bg": "cream", "note": "Le ménage est facturé au voyageur selon la typologie du logement. Aucun frais d'entrée, aucun forfait mensuel." },

@@ -7,7 +7,7 @@
 const schema = require('../lib/schema');
 const { esc, inline, paragraphs, stripTags } = require('../lib/html');
 const md = require('../lib/md');
-const { btn, ic, B, creditPhoto } = require('./blocks');
+const { btn, ic, B, creditPhoto, srcsetGuide } = require('./blocks');
 const { icon } = require('./layout');
 
 // Rythme des actions (règle de parcours de la recette livraison-web : une action au plus tous les
@@ -19,8 +19,9 @@ const { icon } = require('./layout');
 // seul (WhatsApp, rendez-vous, téléphone, e-mail, formulaire), chaque rappel portant les deux.
 const ACTION_MAX = 4000;
 const ACTION_ECART_MIN = 1200; // jamais un rappel collé à une action qui vient de passer
-const RE_ACTION = /href="(?:\/simulateur-locatif|\/contact)[#?"]|href="(?:tel|mailto):|wa\.me\/|calendly\.com/g;
-const RE_CONTACT = /href="\/contact[#?"]|href="(?:tel|mailto):|wa\.me\/|calendly\.com/g;
+// Seul le téléphone de Coolok est une action (celui d'une mairie n'en est pas une) : numéro sans le signe plus, égal à org.telephoneRaw.
+const RE_ACTION = /href="(?:\/simulateur-locatif|\/contact)[#?"]|href="(?:tel:.33673937501|mailto:)|wa\.me\/|calendly\.com/g;
+const RE_CONTACT = /href="\/contact[#?"]|href="(?:tel:.33673937501|mailto:)|wa\.me\/|calendly\.com/g;
 
 // Un tableau se lit en cartes sous 768 px (site.css) : chaque cellule y affiche son en-tête et prend
 // sa propre boîte. Mesuré le 19/10/2026 à 375 px sur les 71 tableaux du site : la prose fait 1,52
@@ -100,7 +101,7 @@ function heroFor(site, page) {
   h.h1 = h.h1 || page.h1;
   if (!h.ctas) h.ctas = defaultCtas(site, page);
   if (h.trust === undefined) h.trust = site.trustShort;
-  if (!h.image && page.image) h.image = { src: page.image, alt: page.imageAlt || '', width: page.imageWidth || 960, height: page.imageHeight || 640, hd: page.imageHd, hdWidth: page.imageHdWidth };
+  if (!h.image && page.image) h.image = { src: page.image, alt: page.imageAlt || '', width: page.imageWidth || 960, height: page.imageHeight || 640, hd: page.imageHd, hdWidth: page.imageHdWidth, petite: page.imageWidth && Math.max(page.imageWidth, page.imageHdWidth || 0) < 900 };
   return h;
 }
 
@@ -250,7 +251,7 @@ function blogIndexPage(site, page, data) {
   const blocks = [{ type: 'breadcrumb' }, Object.assign(heroFor(site, page), { image: null, trust: null })];
   blocks.push(...(page.sections || []));
   for (const cat of Object.keys(cats)) {
-    blocks.push({ type: 'html', html: `<section class="section articles bg-white"><div class="container"><h2 class="section-title is-left" id="${esc(cat.toLowerCase().replace(/[^a-z0-9]+/g, '-'))}">${esc(cat)}</h2><div class="grid grid-3 article-grid">${cats[cat].map((a) => `<article class="article-card"><a href="${esc(a.url)}"><img src="${esc(a.image)}" alt="${esc(a.imageAlt || '')}" width="640" height="400" loading="lazy"><h3>${esc(a.h1)}</h3><p>${esc(a.excerpt || a.description)}</p><span class="card-meta">${esc(a.dateLabel)} · ${a.readingTime} min de lecture</span></a></article>`).join('')}</div></div></section>` });
+    blocks.push({ type: 'html', html: `<section class="section articles bg-white"><div class="container"><h2 class="section-title is-left" id="${esc(cat.toLowerCase().replace(/[^a-z0-9]+/g, '-'))}">${esc(cat)}</h2><div class="grid grid-3 article-grid">${cats[cat].map((a) => `<article class="article-card"><a href="${esc(a.url)}"><img src="${esc(a.image)}"${srcsetGuide(a)} alt="${esc(a.imageAlt || '')}" width="640" height="400" loading="lazy"><h3>${esc(a.h1)}</h3><p>${esc(a.excerpt || a.description)}</p><span class="card-meta">${esc(a.dateLabel)} · ${a.readingTime} min de lecture</span></a></article>`).join('')}</div></div></section>` });
   }
   blocks.push(Object.assign({ type: 'cta', variant: 'dark' }, page.ctaBand || { h2: 'Des questions sur votre projet ?', text: 'Le fondateur vous répond, chiffres en main.', ctas: [site.defaultCta, { label: 'Contactez-nous', href: '/contact', style: 'ghost-light' }] }));
   const schemas = [schema.webPage(site, page, { '@type': 'CollectionPage', mainEntity: schema.itemList(site, page.h1, arts.map((a) => ({ name: a.h1, url: a.url, type: 'Article', date: a.datePublished, image: a.image, description: a.description }))) }), schema.person(site), schema.editeur(site), schema.breadcrumb(site, page.breadcrumb)];
@@ -354,7 +355,7 @@ function articlePage(site, page, data) {
   // Les items viennent déjà rendus par le Markdown (build.js) : les repasser dans inline() les
   // ré-échappait, et « <strong> » s'affichait en toutes lettres au lecteur (mesuré le 03/09/2026).
   const tldr = page.tldr && page.tldr.length ? `<div class="tldr"><p class="tldr-title">L'essentiel</p><ul>${page.tldr.map((t) => `<li>${ic('check')}${t}</li>`).join('')}</ul></div>` : '';
-  const blocks = [{ type: 'breadcrumb' }, { type: 'html', html: `<header class="article-hero"><div class="container"><div class="article-hero-text"><p class="eyebrow">${esc(page.category || 'Guide')}</p><h1>${inline(page.h1)}</h1>${page.chapo ? `<p class="lead">${inline(page.chapo)}</p>` : ''}${byline}<p class="cta-row article-cta">${btn({ label: 'Estimez vos revenus', href: '/simulateur-locatif', style: 'primary', icon: 'calc' }, 'btn-sm')}${btn({ label: 'Une question ? WhatsApp', href: site.org.whatsappUrl, style: 'ghost', icon: 'whatsapp' }, 'btn-sm')}</p></div>${page.image ? `<figure class="article-hero-media"><img src="${esc(page.image)}" alt="${esc(page.imageAlt || '')}" width="${page.imageWidth || 1200}" height="${page.imageHeight || 700}" fetchpriority="high">${creditPhoto(page.image, { data }) ? `<figcaption>${creditPhoto(page.image, { data })}</figcaption>` : ''}</figure>` : ''}</div></header>` }, { type: 'html', html: `<div class="container article-layout"><div class="prose article-body">${barreIa(site, page)}${tldr}` }, { type: 'toc', inline: true }, { type: 'html', html: insertMidCtas(body, site, page, departArticle(page, tldr)) }];
+  const blocks = [{ type: 'breadcrumb' }, { type: 'html', html: `<header class="article-hero"><div class="container"><div class="article-hero-text"><p class="eyebrow">${esc(page.category || 'Guide')}</p><h1>${inline(page.h1)}</h1>${page.chapo ? `<p class="lead">${inline(page.chapo)}</p>` : ''}${byline}<p class="cta-row article-cta">${btn({ label: 'Estimez vos revenus', href: '/simulateur-locatif', style: 'primary', icon: 'calc' }, 'btn-sm')}${btn({ label: 'Une question ? WhatsApp', href: site.org.whatsappUrl, style: 'ghost', icon: 'whatsapp' }, 'btn-sm')}</p></div>${page.image ? `<figure class="article-hero-media${page.imagePetite && page.imagePetite.largeur < 1061 ? ' image-juste' : ''}"><img src="${esc(page.image)}" alt="${esc(page.imageAlt || '')}" width="${page.imageWidth || 1200}" height="${page.imageHeight || 700}" fetchpriority="high">${creditPhoto(page.image, { data }) ? `<figcaption>${creditPhoto(page.image, { data })}</figcaption>` : ''}</figure>` : ''}</div></header>` }, { type: 'html', html: `<div class="container article-layout"><div class="prose article-body">${barreIa(site, page)}${tldr}` }, { type: 'toc', inline: true }, { type: 'html', html: insertMidCtas(body, site, page, departArticle(page, tldr)) }];
   if (page.tribune) blocks.push({ type: 'html', html: `<figure class="founder-quote in-article"><img src="${esc(f.image)}" alt="${esc(f.name)}" width="120" height="120" loading="lazy"><blockquote>${ic('quote', 'ic-quote')}<p class="quote-title">${esc(page.tribuneTitle || 'Le mot de Thierry')}</p>${paragraphs(page.tribune)}</blockquote><figcaption><strong>${esc(f.name)}</strong>, ${esc(f.jobTitle)}</figcaption></figure>` });
   blocks.push({ type: 'html', html: `<aside class="mid-cta"><div><strong>Vous avez un bien en tête ?</strong><p>Fourchettes observées par commune, puis audit chiffré par le fondateur sous 48 h, gratuit.</p></div>${btn({ label: 'Estimez vos revenus', href: '/simulateur-locatif', style: 'primary' }, 'btn-sm')}</aside>` });
   if ((page.faq || []).length) blocks.push({ type: 'html', html: `<section class="faq in-article"><h2 id="questions-frequentes">${esc(page.faqTitle || 'Questions fréquentes')}</h2><div class="faq-list">${page.faq.map((q) => `<details class="faq-item"><summary><h3>${inline(q.q)}</h3>${icon('chevron')}</summary><div class="faq-answer">${md.render(q.a).html}</div></details>`).join('')}</div><p class="faq-more"><span class="faq-more-question">Une question qui n'est pas dans la liste ?</span> <a href="${esc(site.org.whatsappUrl)}" rel="noopener" target="_blank">Posez-la sur WhatsApp</a> ou <a href="tel:${esc(site.org.telephoneRaw)}">appelez le ${esc(site.org.telephoneDisplay)}</a>.</p></section>` });

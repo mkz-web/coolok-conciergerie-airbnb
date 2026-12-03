@@ -129,12 +129,12 @@
     },
     {
      "icon": "bed",
-     "title": "Séjours de trois à quatre nuits",
+     "title": "Trois à quatre nuits",
      "text": "Assez longs pour cuisiner sur place, ce que les résidences de tourisme permettent mal."
     },
     {
      "icon": "target",
-     "title": "Débordement des périodes pleines",
+     "title": "Périodes pleines",
      "text": "Quand l'hébergement organisé sature, la demande bascule vers les logements de particuliers, à un prix qui monte vite."
     }
    ]

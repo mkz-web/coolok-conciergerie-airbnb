@@ -80,7 +80,7 @@ function footer(site, page) {
     </div>
     <div class="footer-bottom">
       <p>${esc(site.org.disclaimer)}</p>
-      <p>© ${site.buildYear} ${esc(site.org.name)} · <a href="/mentions-legales">Mentions légales</a> · <a href="/mentions-legales#donnees-personnelles">Données personnelles</a>${site.env === 'prod' && site.tracking ? ' · <button type="button" class="iubenda-cs-preferences-link footer-linkbtn">Préférences cookies</button>' : ''} · <a href="/contact">Contact</a>${page.host ? ' · <a href="/">Le site de Coolok</a>' : ' · <a href="/plan-du-site">Plan du site</a>'}</p>
+      <${page.host ? 'nav aria-label="Liens légaux"' : 'div'}><p>© ${site.buildYear} ${esc(site.org.name)} · <a href="/mentions-legales">Mentions légales</a> · <a href="/mentions-legales#donnees-personnelles">Données personnelles</a>${site.env === 'prod' && site.tracking ? ' · <button type="button" class="iubenda-cs-preferences-link footer-linkbtn">Préférences cookies</button>' : ''} · <a href="/contact">Contact</a>${page.host ? ' · <a href="/">Le site de Coolok</a>' : ' · <a href="/plan-du-site">Plan du site</a>'}</p></${page.host ? 'nav' : 'div'}>
     </div>
   </div>
 </footer>

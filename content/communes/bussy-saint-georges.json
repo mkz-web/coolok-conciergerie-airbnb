@@ -104,12 +104,12 @@
     },
     {
      "icon": "home",
-     "title": "Les quartiers résidentiels récents",
+     "title": "Les quartiers récents",
      "text": "Appartements aux normes actuelles, souvent avec parking et balcon : peu de maintenance, bonne photogénie."
     },
     {
      "icon": "map",
-     "title": "Le sud et les abords du golf",
+     "title": "Le sud, près du golf",
      "text": "Plus calme et plus vert, adapté aux séjours familiaux longs qui viennent en voiture."
     }
    ]
@@ -164,7 +164,7 @@
  },
  "faq": [
   {
-   "q": "Bussy-Saint-Georges est-il un bon choix pour un premier investissement en location courte durée ?",
+   "q": "Bussy-Saint-Georges est-il un bon choix pour un premier investissement ?",
    "a": "C'est un marché régulier : le RER A dessert à la fois Paris et les parcs, et la demande se partage entre séjours professionnels en semaine et familles le week-end. Le prix d'achat y est plus bas que dans le cœur du Val d'Europe. Nous chiffrons le rendement réel de votre bien avant que vous vous engagiez."
   },
   {

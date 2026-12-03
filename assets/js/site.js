@@ -224,6 +224,9 @@
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a[href^="tel:"]') : null;
     if (!a) return;
+    // Seul le numéro de Coolok compte : les pages communes lient aussi le téléphone de mairies.
+    var maison = document.querySelector('.footer-contact a[href^="tel:"]');
+    if (maison && a.getAttribute('href') !== maison.getAttribute('href')) return;
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ event: 'contact_telephone' });
     if (typeof window.gtag === 'function') window.gtag('event', 'contact_telephone', { transport_type: 'beacon' });

@@ -21,7 +21,7 @@
    "h2": "Quatre façons de nous joindre",
    "cols": 4,
    "items": [
-    { "icon": "phone", "title": "Téléphone", "text": "06 73 93 75 01, du lundi au samedi. Si nous sommes sur un logement, laissez un message : nous rappelons le jour même." },
+    { "icon": "phone", "title": "Téléphone", "text": "[06 73 93 75 01](tel:+33673937501), du lundi au samedi. Si nous sommes sur un logement, laissez un message : nous rappelons le jour même." },
     { "icon": "check", "title": "WhatsApp", "text": "Le canal le plus rapide pour une question ou l'analyse d'une situation, en partageant vos photos ou vidéos de votre logement." },
     { "icon": "calendar", "title": "Rendez-vous de 30 minutes", "text": "Un créneau en visio ou par téléphone avec le fondateur, pour parler de votre bien sans engagement." },
     { "icon": "doc", "title": "Email", "text": "contact@coolok.co, pour les demandes détaillées et les documents utiles." }

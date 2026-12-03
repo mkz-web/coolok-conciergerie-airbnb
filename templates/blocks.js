@@ -53,7 +53,7 @@ function btn(c, cls) {
   if (!c) return '';
   const style = c.style || 'primary';
   const ext = /^https?:/.test(c.href || '');
-  return `<a class="btn btn-${esc(style)}${cls ? ' ' + cls : ''}" href="${esc(c.href)}"${ext ? ' rel="noopener" target="_blank"' : ''}>${c.icon ? ic(c.icon) : ''}<span>${esc(c.label)}</span></a>`;
+  return `<a class="btn btn-${esc(style)}${cls ? ' ' + cls : ''}" href="${esc(c.href)}"${ext ? ' rel="noopener" target="_blank"' : ''}>${c.icon ? ic(c.icon) : ''}<span>${esc(c.label).replace(/^(Estimez vos revenus)( (?:à|au|en(?! attendant)|dans) .+)$/, '$1<span class="btn-lieu">$2</span>')}</span></a>`;
 }
 
 function sectionOpen(block, cls) {
@@ -92,6 +92,12 @@ function srcsetLogement(l) {
   return ` srcset="${esc(l.petite)} ${l.largeurPetite}w, ${esc(l.grande || l.src)} ${l.largeur}w" sizes="(min-width: 1000px) 260px, (min-width: 640px) 46vw, 92vw"`;
 }
 
+// Cartes de guides : 350 px affichés sur ordinateur, 640 px de fichier suffisent ; les écrans denses gardent l'image entière.
+function srcsetGuide(a) {
+  if (!a.imagePetite) return '';
+  return ` srcset="${esc(a.imagePetite.src)} 640w, ${esc(a.image)} ${a.imagePetite.largeur}w" sizes="(min-width: 1000px) 350px, (min-width: 640px) 46vw, 92vw"`;
+}
+
 function mdHtml(text, ctx) {
   if (!text) return '';
   return md.render(text, { shiftHeadings: 0 }).html;
@@ -102,7 +108,7 @@ const B = {};
 B.hero = (b, ctx) => {
   const img = b.image;
   const trust = (b.trust || []).map((t) => `<li>${ic('check')}${inline(t)}</li>`).join('');
-  return `<section class="hero${b.variant ? ' hero-' + esc(b.variant) : ''}"><div class="container hero-inner">
+  return `<section class="hero${b.variant ? ' hero-' + esc(b.variant) : ''}"><div class="container hero-inner${img && img.petite && !srcsetHd(img.src, ctx) ? ' petite-photo' : ''}">
   <div class="hero-text">
     ${b.eyebrow ? `<p class="eyebrow">${inline(b.eyebrow)}</p>` : ''}
     <h1>${inline(b.h1 || ctx.page.h1)}</h1>
@@ -202,7 +208,7 @@ B.articles = (b, ctx) => {
   const noms = [ctx.page.name].concat(zone && zone.name ? [zone.name] : []);
   const locaux = geo ? candidats.filter((a) => !prioritaires.includes(a) && (noms.some((n) => String(a.h1 || '').includes(n)) || (a.relatedUrls || []).some((u) => lieux.includes(u)))) : [];
   const list = prioritaires.concat(locaux, candidats.filter((a) => !prioritaires.includes(a) && !locaux.includes(a))).slice(0, b.limit || 3);
-  return `${sectionOpen(b, 'articles')}${heading(Object.assign({ h2: 'Nos guides de la location courte durée' }, b), 2, 'section-title')}<div class="grid grid-3 article-grid">${list.map((a, i) => `<article class="article-card"><a href="${esc(a.url)}"><img src="${esc(a.image)}" alt="${esc(a.imageAlt || '')}" width="640" height="400" loading="${b.imagesImmediates ? 'eager' : 'lazy'}"><h3>${esc(a.h1)}</h3><p>${esc(a.excerpt || a.description)}</p><span class="card-link">Lisez le guide ${icon('arrow')}</span></a></article>`).join('')}</div>${b.all !== false ? `<p class="section-cta"><a class="btn btn-secondary" href="/blog">Tous les guides</a></p>` : ''}${sectionClose}`;
+  return `${sectionOpen(b, 'articles')}${heading(Object.assign({ h2: 'Nos guides de la location courte durée' }, b), 2, 'section-title')}<div class="grid grid-3 article-grid">${list.map((a, i) => `<article class="article-card"><a href="${esc(a.url)}"><img src="${esc(a.image)}"${srcsetGuide(a)} alt="${esc(a.imageAlt || '')}" width="640" height="400" loading="${b.imagesImmediates ? 'eager' : 'lazy'}"><h3>${esc(a.h1)}</h3><p>${esc(a.excerpt || a.description)}</p><span class="card-link">Lisez le guide ${icon('arrow')}</span></a></article>`).join('')}</div>${b.all !== false ? `<p class="section-cta"><a class="btn btn-secondary" href="/blog">Tous les guides</a></p>` : ''}${sectionClose}`;
 };
 
 B.logements = (b, ctx) => {
@@ -242,7 +248,7 @@ B.simulateur = (b, ctx) => {
   <form class="lead-form sim-form" method="post" action="/api/lead" data-kind="simulateur" novalidate>
     <input type="hidden" name="kind" value="simulateur"><input type="hidden" name="page" value="${esc(ctx.page.leadPage || ctx.page.url)}"><input type="hidden" name="estimation" value=""><input type="hidden" name="duree" value=""><div class="hp" aria-hidden="true"><label>Site web<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
     <fieldset class="sim-step" data-step="1"><legend>Étape 1 sur 3 : votre bien</legend>
-      <label>Commune du bien<select name="commune" required><option value="">Choisissez une commune</option>${options}<option value="autre">Autre commune d'Île-de-France</option></select></label>
+      <label>Commune du bien<select name="commune" required><option value="">Choisissez</option>${options}<option value="autre">Autre commune d'Île-de-France</option></select></label>
       <label class="sim-autre" hidden>Précisez la commune<input type="text" name="commune_autre" autocomplete="address-level2"></label>
       <div class="form-row"><label>Type de bien<select name="type_bien" required><option value="appartement">Appartement</option><option value="maison">Maison</option></select></label><label>Surface (m²)<input type="number" name="surface" required min="9" max="600" inputmode="numeric"></label></div>
       <div class="form-row"><label>Chambres<select name="chambres" required><option value="">Choisissez</option><option value="0">Studio, sans chambre</option><option value="1">1 chambre</option><option value="2">2 chambres</option><option value="3">3 chambres</option><option value="4">4 chambres</option><option value="5">5 chambres et plus</option></select></label><label>Salles de bain<select name="salles_de_bain" required><option value="">Choisissez</option><option value="1">1 salle de bain</option><option value="2">2 salles de bain</option><option value="3">3 salles de bain</option><option value="4">4 salles de bain et plus</option></select></label></div>
@@ -327,4 +333,4 @@ function renderBlocks(blocks, ctx) {
   }).join('\n');
 }
 
-module.exports = { B, renderBlocks, btn, ic, ICONS, creditPhoto };
+module.exports = { B, renderBlocks, btn, ic, ICONS, creditPhoto, srcsetGuide };

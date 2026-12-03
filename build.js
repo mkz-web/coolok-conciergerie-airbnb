@@ -66,6 +66,33 @@ const TU_INSECABLE = String.fromCharCode(0x2011);
 // Apostrophe typographique, posée à l'affichage seulement ; les contrôles, llms-full.txt et l'assistant gardent l'apostrophe droite.
 const APOSTROPHE = String.fromCharCode(0x2019);
 const droites = (t) => String(t).split(APOSTROPHE).join("'");
+// Variante de 640 px d'une image de guide, pour les cartes ({ src, largeur de l'image entière }) ; absente, la carte sert l'image entière.
+function petiteImage(src) {
+  if (!src) return null;
+  const petite = src.replace(/\.webp$/, '-640w.webp');
+  if (petite === src || !fs.existsSync(path.join(ROOT, src)) || !fs.existsSync(path.join(ROOT, petite))) return null;
+  const b = fs.readFileSync(path.join(ROOT, src));
+  const t = b.toString('latin1', 12, 16);
+  const largeur = t === 'VP8 ' ? b.readUInt16LE(26) & 0x3fff : t === 'VP8X' ? b.readUIntLE(24, 3) + 1 : t === 'VP8L' ? (b.readUInt32LE(21) & 0x3fff) + 1 : 0;
+  return largeur > 640 ? { src: petite, largeur } : null;
+}
+// Titres qui dépassaient quatre lignes (h1) ou trois (h2, h3) à 360 px : police un peu plus petite sur téléphone (site.css).
+const TITRE_LONG = { h1: 72, h2: 66, h3: 78 };
+function titresLongs(html) {
+  // Un nom composé court (« Marne-la-Vallée », « Seine-et-Marne ») ne se coupe pas au trait d'union ; les longs restent sécables (360 px).
+  const souder = (t) => t.replace(/\p{Lu}[\p{L}-]*-[\p{L}-]*\p{L}/gu, (nom) => (nom.length <= 16 ? nom.split('-').join(TU_INSECABLE) : nom));
+  const sortie = html.replace(/<(h[123])((?:\s[^>]*)?)>([\s\S]*?)<\/\1>/g, (m, n, attr, t) => {
+    const texte = t.replace(/<[^>]+>/g, '').replace(/&[a-z#0-9]+;/g, 'x').trim();
+    if (texte.length < TITRE_LONG[n]) return m;
+    const c = 'titre-long' + (n === 'h2' && texte.length >= 88 ? ' titre-tres-long' : '');
+    const a = /\sclass="/.test(attr) ? attr.replace(/\sclass="/, ' class="' + c + ' ') : attr + ' class="' + c + '"';
+    const corps = n !== 'h1' ? t : souder(t);
+    return '<' + n + a + '>' + corps + '</' + n + '>';
+  });
+  if (!/<h2 [^>]*titre-long/.test(sortie)) return sortie;
+  // « Nos communes en Seine-et-Marne, marché par marché » : le seul h2 réduit où le nom du département se coupait à 360 px.
+  return sortie.replace(/(<h2(?:\s[^>]*)?>)([^<]*)(<\/h2>)/g, (m, o, t, f) => o + (/marché par marché$/.test(t.trim()) ? souder(t) : t) + f);
+}
 function insecables(html) {
   const morceaux = html.split(/(<[^>]*>)/);
   let bloc = null;
@@ -79,7 +106,8 @@ function insecables(html) {
     if (bloc || !m) continue;
     morceaux[i] = m
       .replace(/([\p{L}\p{N}])(?:'|&#39;)(?=[\p{L}\p{N}«]|$)/gu, '$1' + APOSTROPHE)
-      .replace(/(\S) ([:;!?»])(?=\s|$)/g, '$1' + NBSP + '$2')
+      // Sans consommer le caractère qui précède : « » : » et une ponctuation en tête de nœud restaient sécables (03/12/2026).
+      .replace(/(?<=\S|^) ([:;!?»])(?=\s|$)/g, NBSP + '$1')
       .replace(/« (?=\S)/g, '«' + NBSP)
       .replace(/(\d) (?=(€|%)(\s|$|[.,;:)/]))/g, '$1' + NBSP)
       // Nombres, unités, dates et téléphone soudés (lecture du 15/11/2026 : « sous 48 / h. »,
@@ -89,6 +117,7 @@ function insecables(html) {
       // Un nombre reste avec le mot qu'il compte (« 5 701 / établissements », « 11,1 M / d'excursions », lecture du 16/11/2026).
       .replace(/(\d) (?=\p{Ll}|(M|Md)(?![\p{L}]))/gu, '$1' + NBSP)
       .replace(/(\S) (?=\+(\s|$))/g, '$1' + NBSP)
+      .replace(/n° (?=\d)/g, 'n°' + NBSP)
       // Inversion d'une question (« est-il », « paie-t-on ») : trait d'union insécable, la FAQ se coupait en « est- / il ».
       .replace(/(\p{L})-(t-)?(il|elle|ils|elles|on|je|nous|vous|tu)(?![\p{L}])/gu, (m, a, t, p) => a + TU_INSECABLE + (t ? 't' + TU_INSECABLE : '') + p)
       .replace(/(\d|1er) (?=(janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)(?![\p{L}]))/gu, '$1' + NBSP)
@@ -280,7 +309,7 @@ for (const f of listFiles(path.join(ROOT, 'content', 'articles'), '.md')) {
     excerpt: meta.excerpt || meta.meta_description,
     image: meta.image,
     imageAlt: meta.image_alt,
-    imageWidth: meta.image_width, imageHeight: meta.image_height,
+    imageWidth: meta.image_width, imageHeight: meta.image_height, imagePetite: petiteImage(meta.image),
     datePublished: meta.date,
     dateModified: meta.updated || meta.date,
     category: meta.category || 'Guides',
@@ -448,7 +477,9 @@ function htmlToText(html) {
 // contact, téléphone, e-mail, WhatsApp, rendez-vous, formulaire. Jusqu'au 25/09/2026 tout class="btn
 // comptait (« Tous les guides », « Voir nos tarifs ») : build vert pendant que la recette sortait
 // 36 pages géographiques à plus de 8 000 caractères sans action.
-const CTA_RE = /href="(?:\/simulateur-locatif|\/contact)[#?"]|href="(?:tel|mailto):|wa\.me\/|calendly\.com|<form/g;
+// Seul le téléphone de Coolok est une action (celui d'une mairie n'en est pas une) : numéro sans le signe plus, égal à org.telephoneRaw.
+const CTA_RE = /href="(?:\/simulateur-locatif|\/contact)[#?"]|href="(?:tel:.33673937501|mailto:)|wa\.me\/|calendly\.com|<form/g;
+if (!CTA_RE.source.includes('tel:.' + require('./content/site.json').org.telephoneRaw.slice(1) + '|')) throw new Error('CTA_RE et RE_ACTION ne portent plus le téléphone de site.json');
 function ctaGaps(html) {
   const gaps = [];
   let last = 0;
@@ -491,7 +522,7 @@ for (const page of allPages) {
     errs.forEach((e) => err(page.url, 'JSON-LD : ' + e));
   }
 
-  const html = insecables(layout.render(site, page, body, jsonld));
+  const html = insecables(titresLongs(layout.render(site, page, body, jsonld)));
 
   // Contrôles
   controlerTraceurs(page.url, html, page);

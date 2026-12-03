@@ -268,10 +268,10 @@ tr:last-child td{border-bottom:0}
 .logo-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;align-items:center}
 @media(min-width:720px){.logo-list{grid-template-columns:repeat(6,1fr)}}
 .logo-list li{background:var(--white);border:1px solid var(--line);border-radius:var(--radius-sm);padding:.75rem;display:flex;align-items:center;justify-content:center;min-height:72px}
-.logo-list img{max-height:44px;width:auto;object-fit:contain;filter:grayscale(1);opacity:.75;transition:filter .2s,opacity .2s}
+.logo-list img{height:44px;width:100%;object-fit:contain;filter:grayscale(1);opacity:.75;transition:filter .2s,opacity .2s}
 .logo-list li:hover img{filter:none;opacity:1}
 /* Tarif */
-.price-card{max-width:820px;margin:0 auto;background:var(--white);border:2px solid var(--gold);border-radius:var(--radius);padding:clamp(1.5rem,4vw,2.5rem);box-shadow:var(--shadow)}
+.price-card{max-width:860px;margin:0 auto;background:var(--white);border:2px solid var(--gold);border-radius:var(--radius);padding:clamp(1.5rem,4vw,2.5rem);box-shadow:var(--shadow)}
 .price-head{text-align:center;margin-bottom:1.25rem}
 .price-value{display:block;font-size:clamp(2.5rem,6vw,4rem);font-weight:800;color:var(--green);line-height:1}
 .price-unit{display:block;color:var(--muted)}
@@ -467,7 +467,7 @@ tr:last-child td{border-bottom:0}
 .footer-bottom{border-top:1px solid rgba(255,255,255,.15);margin-top:2rem;padding-top:1.25rem;font-size:.82rem;color:#b9c4bb}
 @media(min-width:768px){.site-footer{padding-bottom:3rem}}
 /* Barre d'actions mobile et bulle WhatsApp */
-.sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:850;display:flex;gap:.5rem;padding:.6rem var(--gutter);background:rgba(255,255,255,.96);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.06);backdrop-filter:blur(6px)}
+.sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:850;display:flex;gap:.5rem;padding:.6rem var(--gutter);background:rgba(255,255,255,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px)}
 .sticky-cta .btn-primary{flex:1}
 /* Masquée par le script tant que le héros est à l'écran : elle recouvrait ses boutons à 360 px. */
 .sticky-cta{transition:transform .2s ease,visibility .2s}
@@ -544,4 +544,21 @@ p,li,figcaption{text-wrap:pretty}
 .section-intro .rating-link{display:flex;justify-content:center;margin-bottom:.35rem}
 /* Pied de page : « Données personnelles » se coupait en deux à 360 px. */
 .footer-bottom a{white-space:nowrap}
+/* Contrôle design du 03/12/2026, second lot (tout le site). */
+/* Lignes de texte : 80 caractères au plus sur ordinateur, citation du fondateur, fiche auteur et L'essentiel compris. */
+@media(min-width:1024px){.prose>p,.prose>ul,.prose>ol,.prose>blockquote,.callout>div>p,.callout>div>ul,.callout>div>ol,.section-intro{max-width:60ch}.founder-quote blockquote>p{max-width:57ch}.author-box p,.tldr li,.merci .check-list,.merci .container>p,.datacard>p,.hero-campagne .lead,.price-note{max-width:60ch}.prose>.cta-inline,.prose>.cta-row{max-width:none}}
+/* Titres très longs (classe posée par le build) : sur téléphone, un h1 tient en quatre lignes, les autres en trois. La taille
+   réduite vaut pour tous les titres de même niveau de la page, sinon deux titres voisins n'ont pas la même taille. */
+@media(max-width:479px){h1.titre-long{font-size:1.72rem}main:has(h2.titre-long) h2:not(.datacard h2,.sources h2){font-size:1.4rem}main:has(h2.titre-long) .prose h3:not(.faq-item h3,.card h3,.callout h3,.steps-list h3,.article-card h3){font-size:1.2rem}main:has(h2.titre-tres-long) h2:not(.datacard h2,.sources h2){font-size:1.25rem}main:has(h2.titre-tres-long) .prose h3:not(.faq-item h3,.card h3,.callout h3,.steps-list h3,.article-card h3){font-size:1.1rem}main:has(.faq-item h3.titre-long) .faq-item summary h3{font-size:1rem}}
+/* « Estimez vos revenus à Chennevières-sur-Marne » passait sur deux lignes : le lieu se lit dans le titre juste au-dessus. */
+@media(max-width:479px){.btn .btn-lieu{display:none}}
+/* Clé des cookies : réaction au survol. */
+html body .iubenda-tp-btn[data-tp-float]:hover{filter:brightness(1.08)!important;outline:2px solid var(--gold)!important;outline-offset:2px}
+/* Photo sans version plus grande : sur tablette, elle se range à côté du texte au lieu d'être étirée. */
+@media(min-width:720px) and (max-width:899px){.hero-inner.petite-photo{grid-template-columns:1.2fr .8fr}.hero-inner.petite-photo h1{font-size:2.15rem}.hero-inner.petite-photo .cta-row .btn{width:100%}.hero-inner.petite-photo .hero-media img{aspect-ratio:auto;height:auto}}
+.petite-photo .hero-media img{object-position:center 25%}
+@media(min-width:720px) and (max-width:1023px){.article-hero-media.image-juste{width:100%;max-width:680px;margin-left:auto;margin-right:auto}}
+/* Page de campagne : à partir de 720 px, la première étape tient sur trois rangées, son bouton reste dans le premier écran. */
+@media(min-width:720px){.sim-compact .sim-step[data-step="1"]:not([hidden]){grid-template-columns:repeat(6,minmax(0,1fr))}.sim-compact .sim-step[data-step="1"] .form-row{display:contents}.sim-compact .sim-step[data-step="1"]>label,.sim-compact .sim-step[data-step="1"] .form-row>label{grid-column:span 2;min-width:0}.sim-compact .sim-step[data-step="1"]>.sim-autre{grid-column:1/-1}.sim-compact .sim-step[data-step="1"]>label:has([name="situation"]),.sim-compact .sim-step[data-step="1"]>.btn{grid-column:span 3}.sim-compact .sim-step[data-step="1"]>.btn{align-self:end;min-height:48px;padding-top:.5em;padding-bottom:.5em}}
+@media(max-width:1023px){.sim-compact .sim-progress{display:none}}
 @media print{.site-header,.sticky-cta,.wa-bubble,.cta-band,.mid-cta{display:none}}

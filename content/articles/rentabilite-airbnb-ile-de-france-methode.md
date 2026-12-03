@@ -4,7 +4,7 @@ seo_title: "Rentabilité Airbnb en Île-de-France : la méthode de calcul"
 meta_description: "Brut, net, cashflow : la méthode de calcul de la rentabilité Airbnb en Île-de-France, un exemple chiffré à Serris et les 5 pièges qui faussent le résultat."
 slug: rentabilite-airbnb-ile-de-france-methode
 date: 2026-05-24
-updated: 2026-11-04
+updated: 2026-12-03
 category: "Rentabilité et investissement"
 image: /assets/img/articles/rentabilite-airbnb-ile-de-france-methode.webp
 image_alt: "Calculer la rentabilité d'un Airbnb en Île-de-France : brut, net et cashflow"
@@ -58,7 +58,7 @@ Chaque ligne porte son origine : mesure sourcée, ou hypothèse de travail à re
 
 Ce tableau compte la commission hors taxes et ne retire aucun frais de plateforme. Si vous ne récupérez pas la TVA, comptez 4 896 € de commission et 4 344 € de marge, soit 362 € par mois ; si la fourchette inclut des frais de plateforme, la marge baisse encore.
 
-Lecture. Il reste 5 160 € par an (4 344 € sans récupération de la TVA) pour payer la copropriété, la taxe foncière, l'assurance, l'énergie, le linge, la comptabilité et la provision pour casse. Sous ce seuil, le cashflow est positif. Au-dessus, il ne l'est pas. Vous n'avez pas besoin d'un simulateur pour trancher, vous avez besoin de vos quatre factures.
+Lecture. Il reste 5 160 € par an (4 344 € sans récupération de la TVA) pour payer la copropriété, la taxe foncière, l'assurance, l'énergie, le linge, la comptabilité et la provision pour casse. Sous ce seuil, le cashflow est positif. Au-dessus, il ne l'est pas. Pour trancher sur votre bien, il vous faut deux choses. Les revenus : notre [simulateur Airbnb](/simulateur-locatif) affiche ceux observés dans votre commune quand nous les avons publiés. Les charges : elles sont sur vos factures.
 
 Le même T2 recalculé sur les prix réellement signés en 2025, avec les nuits d'octobre et de janvier et les règles de chaque commune du secteur, est détaillé dans notre article sur la [rentabilité d'un Airbnb au Val d'Europe](/blog/rentabilite-airbnb-val-d-europe).
 
@@ -116,9 +116,9 @@ Elle ne change pas une ligne du tableur : elle change le nombre de nuits vendabl
 
 La carte francilienne, relevée sur les délibérations, est dans notre guide de la [loi Le Meur](/blog/loi-le-meur). Le principe : appelez la mairie avant de remplir la première case du tableur.
 
-## Quand la courte durée n'est pas le bon choix
+## Cinq points à vérifier avant de vous lancer
 
-Nous refusons des dossiers. Les cas qui reviennent le plus souvent :
+Chacun peut bloquer un projet. Les connaître tôt vous laisse le temps de changer de plan :
 
 - **La commune impose une compensation.** C'est le cas de Paris et d'une large part de l'ouest de la petite couronne, dont Boulogne-Billancourt, Neuilly-sur-Seine, Levallois-Perret, Issy-les-Moulineaux, Courbevoie, Saint-Cloud, Malakoff et Puteaux. Pour un particulier, l'équation ne se rattrape pas.
 - **Le plan local d'urbanisme bloque l'adresse.** À Bussy-Saint-Georges, il n'existe ni changement d'usage ni numéro communal, mais la location d'une résidence secondaire en meublé de tourisme n'est autorisée que dans certaines zones du plan local d'urbanisme (vérifié le 3 septembre 2026). La première vérification porte sur l'adresse, pas sur le bien.
@@ -126,11 +126,11 @@ Nous refusons des dossiers. Les cas qui reviennent le plus souvent :
 - **La copropriété interdit le meublé de tourisme.** Depuis la loi Le Meur, le loueur informe le syndic et le sujet passe en assemblée générale.
 - **Vous avez besoin d'un revenu régulier.** Une recette qui varie du simple au double selon les mois ne convient pas à un budget tendu, même si sa moyenne annuelle est supérieure.
 
-Dans ces situations, la bonne réponse n'est pas une conciergerie, c'est un autre montage. Nous le disons avant, pas après.
+Votre projet bute sur l'un de ces points ? Une autre commune, un autre bien ou un autre type de location peut convenir. Si c'est la commune qui bloque, nous cherchons avec vous celle qui accepte. Nous pouvons intervenir avant l'achat : revenus estimés dans la commune visée, avis sur le bien. Demandez votre [audit chiffré](/simulateur-locatif) : il est gratuit, sans engagement, et il tient compte de la règle de votre commune.
 
 ## Le mot de Thierry Moraldo, fondateur de Coolok
 
-J'ai été propriétaire bailleur avant d'être concierge, et je faisais la même erreur que tout le monde : je regardais ce qui rentrait, pas ce qui restait. C'est toujours pareil. Le nerf de la guerre, ce n'est pas le chiffre affiché par un simulateur, c'est ce qui tombe net sur votre compte à la fin du mois.
+J'ai été propriétaire bailleur avant d'être concierge, et je faisais la même erreur que tout le monde : je regardais ce qui rentrait, pas ce qui restait. C'est toujours pareil. Le nerf de la guerre, c'est ce qui tombe net sur votre compte à la fin du mois.
 
 Alors quand un propriétaire m'appelle, je ne commence jamais par le bien. Je commence par la commune, puis par ses factures. Le ratio coût-bénéfice, c'est ça : ce que vous investissez, ce que ça rapporte une fois tout payé. Si le calcul ne passe pas avec des hypothèses prudentes, il ne passera pas mieux avec de l'optimisme.
 

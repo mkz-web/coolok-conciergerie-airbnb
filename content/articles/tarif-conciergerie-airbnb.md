@@ -4,7 +4,7 @@ seo_title: "Tarif conciergerie Airbnb 2026 : le vrai prix, pas le taux"
 meta_description: "Le taux affiché n'est pas votre vrai coût. Commission, HT ou TTC, base de calcul : comment lire un tarif de conciergerie Airbnb, 17 pages relevées à l'appui."
 slug: tarif-conciergerie-airbnb
 date: 2026-07-14
-updated: 2026-11-04
+updated: 2026-12-03
 category: "Tarifs et contrat"
 image: /assets/img/articles/tarif-conciergerie-airbnb.webp
 image_alt: "Tarif d'une conciergerie Airbnb : ce que vous payez vraiment"
@@ -95,9 +95,13 @@ Faites ce calcul sur vos trois derniers mois. Le chiffre qui sort décide si vot
 
 ## Combien ça coûte vs combien ça rapporte
 
-Prenons un T2 à [Vincennes](/conciergerie-airbnb-vincennes), aux portes de Paris, qui génère **20 000 euros de revenus annuels en autogestion** (hypothèse de travail). Une conciergerie à 20 % TTC prélève 4 000 euros. Posé comme ça, ça pique.
+Prenons un T2 à [Vincennes](/conciergerie-airbnb-vincennes), aux portes de Paris, qui vous rapporte **20 000 euros par an en autogestion** (hypothèse de travail). Ce travail demande, selon notre estimation, 20 à 30 heures par mois, soit 240 à 360 heures par an.
 
-Sauf que la commission s'applique sur des revenus optimisés. Si la tarification dynamique, un meilleur taux d'occupation et de meilleurs avis font progresser le chiffre, par exemple de 20 % (soit 24 000 euros), la commission de 4 800 euros laisse **19 200 euros net**, proche de votre résultat en autogestion, mais sans les 20 à 30 heures par mois que nous estimons pour ce travail. À 20 % HT, comme notre grille, comptez 5 760 euros TVA comprise et 18 240 euros restants. Selon le bien, la zone et la saison, le gain d'optimisation compense tout ou partie de la commission. Notre [simulateur Airbnb](/simulateur-locatif) donne les revenus observés sur votre commune quand nous les avons publiés, et l'audit chiffré qui suit fait ce calcul sur votre bien, avant toute décision.
+Avec une conciergerie, supposons que des prix ajustés à la demande, plus de nuits louées et de meilleurs avis fassent monter vos revenus de 20 %, à 24 000 euros. À 20 % HT, comme notre grille, la commission est de 5 760 euros TVA comprise. Il vous reste **18 240 euros, et vos 240 à 360 heures**. À 20 % TTC, il resterait 19 200 euros.
+
+Dans cet exemple, la conciergerie vous coûte donc 1 760 euros par an. Divisez par les heures récupérées : **entre 5 et 7 euros de l'heure**. Voilà le vrai prix de votre tranquillité. Selon le bien, la zone et la saison, le gain de revenus compense tout ou partie de la commission.
+
+Et chez vous ? Notre [simulateur Airbnb](/simulateur-locatif) donne les revenus observés sur votre commune quand nous les avons publiés, et l'audit chiffré qui suit fait ce calcul sur votre bien, avant toute décision.
 
 ## Le levier que l'on oublie : la fiscalité
 

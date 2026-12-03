@@ -4,6 +4,7 @@ seo_title: "Déclaration meublé de tourisme : cerfa et téléservice 2026"
 meta_description: "Déclaration meublé de tourisme : cerfa 14004 en attendant le téléservice national, numéro d'enregistrement, pièces à préparer et amendes."
 slug: declaration-meuble-de-tourisme
 date: 2026-11-12
+updated: 2026-12-03
 category: "Réglementation"
 image: /assets/img/articles/declaration-meuble-de-tourisme.webp
 image_alt: "Une propriétaire prépare le dossier de déclaration de son meublé de tourisme, chemise ouverte et clés posées sur la table"
@@ -109,13 +110,13 @@ Avant de vous lancer, chiffrez ce que la courte durée rapporterait dans votre c
 
 ## « Ma conciergerie s'en occupe » : ce qu'elle peut faire, et ce qu'elle ne peut pas
 
-Qui confie les clés confie-t-il aussi la paperasse ? Pour la déclaration, non.
+Nous vous guidons, vous signez. Chez Coolok, nous vous expliquons toutes les étapes pour l'enregistrement en mairie : c'est écrit sur notre page [services](/services). Vous n'avancez donc pas seul.
 
-La loi demande au loueur de déclarer « en personne ». La Ville de Paris l'écrit sans détour : la déclaration est déposée par le loueur et ne peut pas être réalisée au nom de la conciergerie qui s'occupe de la location. La signature reste la vôtre, et la responsabilité aussi.
+Pourquoi ne pas tout faire à votre place ? La loi demande au loueur de déclarer « en personne ». La Ville de Paris l'écrit sans détour : la déclaration est déposée par le loueur et ne peut pas être réalisée au nom de la conciergerie qui s'occupe de la location. La signature reste la vôtre, et la responsabilité aussi.
 
 Ce que la loi demande à l'intermédiaire, plateforme ou conciergerie, est différent. Il doit vous informer de vos obligations, obtenir de vous avant la publication une déclaration sur l'honneur et le numéro, puis afficher ce numéro dans toute annonce. S'il ne le fait pas, il encourt jusqu'à 12 500 € d'amende par meublé (article L324-2-1). C'est pourquoi un intermédiaire qui respecte la loi vous demandera ce numéro avant toute mise en ligne.
 
-Notre rôle figure sur notre page [services](/services) : nous vous expliquons toutes les étapes pour l'enregistrement en mairie. Vous déposez, vous signez, et vous nous transmettez le numéro avant toute mise en ligne.
+Avec nous, cela donne trois gestes pour vous : vous déposez, vous signez, et vous nous transmettez le numéro avant toute mise en ligne. Une question sur votre dossier ? [Contactez-nous](/contact).
 
 ## Les amendes : ce que dit le texte en vigueur
 

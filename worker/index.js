@@ -718,7 +718,10 @@ async function handleChat(request, env, url, dev, ctx) {
     usage.coupe = true;
   }
   if (!texte) return repli('vide', usage);
-  const regle = index.regles.find((re) => re.test(texte));
+  // Une adresse de page n'a pas d'accents : lue comme un mot, /blog/declaration-meuble-de-tourisme faisait écarter toute
+  // réponse qui citait ce guide (vu le 03/12/2026). Les adresses sortent donc du texte jugé.
+  const aJuger = texte.replace(/(^|[\s(,«"'])\/[a-z0-9][a-z0-9\-/]*/g, '$1');
+  const regle = index.regles.find((re) => re.test(aJuger));
   if (regle) return repli('regle', Object.assign({ regle: regle.source.slice(0, 40) }, usage), texte);
   // Adresses de pages citées : gardées si la page existe ; une adresse inconnue entre parenthèses est retirée du texte.
   // Une parenthèse peut citer plusieurs pages, « (/a, /b) » ou « (/a et /b) » : avant le 07/11/2026, seule la forme à une

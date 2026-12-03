@@ -30,6 +30,12 @@
   // (rien sur l'appareil), il regroupe les questions d'une même visite. tours : rang de la question dans la visite.
   var conversation = window.crypto && typeof window.crypto.randomUUID === 'function' ? window.crypto.randomUUID() : (Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12));
   var tours = 0;
+  // Essais de la maison : toute page ouverte avec #essai-assistant marque sa conversation, que le relevé écarte.
+  var essai = location.hash === '#essai-assistant';
+  if (essai) conversation = ('essai-' + conversation).slice(0, 40);
+  // Au doigt, donner le focus au champ ouvre le clavier, qui cache la réponse.
+  var tactile = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+  var ouvreur = null;
   var enCours = false;
   var reponses = 0;
   var rappelPropose = false;
@@ -50,10 +56,11 @@
     fermer: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4-6.3-6.3-6.3 6.3-1.4-1.4L9.2 12 2.9 5.7l1.4-1.4 6.3 6.3 6.3-6.3z"/></svg>',
     envoyer: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5 21 12 3 3.5 3 10l12 2-12 2z"/></svg>'
   };
-  function signaler(nom) {
+  function signaler(nom, params) {
+    if (essai) return;
     window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({ event: nom });
-    if (typeof window.gtag === 'function') window.gtag('event', nom);
+    window.dataLayer.push(Object.assign({ event: nom }, params));
+    if (typeof window.gtag === 'function') window.gtag('event', nom, params);
   }
 
   // ---------- Interface
@@ -81,7 +88,7 @@
   var boutonRappel = el('button', { type: 'button', 'class': 'chat-action', texte: 'Faites-vous rappeler par ' + cfg.prenom });
   var lienWa = el('a', { 'class': 'chat-action', href: cfg.whatsapp, target: '_blank', rel: 'noopener', texte: 'WhatsApp' });
   var actions = el('div', { 'class': 'chat-actions' }, [cfg.actions.indexOf('rappel') > -1 ? boutonRappel : null, cfg.whatsapp && cfg.actions.indexOf('whatsapp') > -1 ? lienWa : null]);
-  var panneau = el('section', { id: 'chat-panneau', 'class': 'chat-panneau', role: 'dialog', 'aria-labelledby': 'chat-titre', hidden: true }, [entete, fil, saisie, actions]);
+  var panneau = el('section', { id: 'chat-panneau', 'class': 'chat-panneau', role: 'dialog', 'aria-labelledby': 'chat-titre', tabindex: '-1', hidden: true }, [entete, fil, saisie, actions]);
   document.body.appendChild(lanceur);
   document.body.appendChild(panneau);
 
@@ -105,16 +112,38 @@
     // Avant la première question, le fil s'ouvre en haut : l'accueil se lit depuis sa première ligne.
     if (fil.querySelector('.chat-msg-visiteur')) defilerEnBas();
     else fil.scrollTop = 0;
-    champ.focus({ preventScroll: true });
-    signaler('chat_ouverture');
+    if (ouvreur && tactile) panneau.focus({ preventScroll: true });
+    else champ.focus({ preventScroll: true });
+    signaler('chat_ouverture', { origine: ouvreur ? 'page' : 'bouton' });
   }
   function fermerPanneau() {
     panneau.hidden = true;
     lanceur.setAttribute('aria-expanded', 'false');
     document.documentElement.classList.remove('chat-ouvert');
-    lanceur.focus({ preventScroll: true });
+    var retour = ouvreur || lanceur;
+    if (getComputedStyle(retour).visibility === 'hidden') retour = document.querySelector('[data-question]') || lanceur;
+    retour.focus({ preventScroll: true });
+    ouvreur = null;
   }
   lanceur.addEventListener('click', function () { if (panneau.hidden) ouvrir(); else fermerPanneau(); });
+  var encart = document.querySelector('.questions-page');
+  if (encart && 'IntersectionObserver' in window) {
+    // Gardé sur l'encart par précaution, comme celui de la barre d'actions (site.js).
+    encart.observateur = new IntersectionObserver(function (e) {
+      document.documentElement.classList.toggle('questions-a-lecran', e[e.length - 1].isIntersecting);
+    });
+    encart.observateur.observe(encart);
+  }
+  // Questions posées dans la page (lib/questions-assistant.js) : ouvrent la fenêtre et envoient la question. Le préfixe
+  // « p- » du numéro de conversation dit au relevé que la visite a commencé par une de ces questions.
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('[data-question]') : null;
+    if (!b || enCours) return;
+    if (!tours && !essai && conversation.slice(0, 2) !== 'p-') conversation = ('p-' + conversation).slice(0, 40);
+    ouvreur = b;
+    if (panneau.hidden) ouvrir();
+    envoyer(b.getAttribute('data-question'), 'page');
+  });
   fermer.addEventListener('click', fermerPanneau);
   panneau.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); fermerPanneau(); } });
 
@@ -184,10 +213,10 @@
   }
 
   // ---------- Questions
-  function envoyer(question) {
+  function envoyer(question, origine) {
     question = String(question || '').trim().slice(0, MAX_QUESTION);
     if (!question || enCours) return;
-    message('visiteur', [el('p', { texte: question })]);
+    var posee = message('visiteur', [el('p', { texte: question })]);
     historique.push({ role: 'user', content: question });
     tours++;
     suggestions.hidden = true;
@@ -196,7 +225,7 @@
     enCours = true;
     bouton.disabled = true;
     var attente = message('assistant', [el('p', { texte: 'Je cherche dans les pages du site' }), el('span', { 'class': 'chat-points', 'aria-hidden': 'true' })], 'chat-attente');
-    signaler('chat_question');
+    signaler('chat_question', { origine: origine || 'fenetre' });
     // Le Worker refuse une question posée moins de 3 s après l'ouverture de la page (filtre anti-robots des formulaires) :
     // une suggestion cliquée très vite attend la fin de ce délai au lieu d'afficher « Rechargez la page » (vu le 26/10/2026).
     new Promise(function (ok) { setTimeout(ok, Math.max(0, 3200 - (Date.now() - t0))); })
@@ -215,6 +244,8 @@
           message('assistant', rendreReponse(res.j.reponse, res.j.sources));
           reponses++;
           if (reponses === 2) proposerRappel();
+          // Une réponse longue se lit depuis son début : la question remonte en haut du fil, au lieu de la fin de la réponse.
+          fil.scrollTop += posee.getBoundingClientRect().top - fil.getBoundingClientRect().top - 12;
           return;
         }
         historique.pop();
@@ -231,7 +262,7 @@
       .then(function () {
         enCours = false;
         bouton.disabled = false;
-        if (!panneau.hidden) champ.focus({ preventScroll: true });
+        if (!panneau.hidden && !tactile) champ.focus({ preventScroll: true });
       });
   }
   // Hauteur en border-box (socle CSS) : scrollHeight ne compte pas les bordures. Sans elles, le champ débordait de 2 px

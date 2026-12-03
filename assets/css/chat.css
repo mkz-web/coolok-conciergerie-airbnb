@@ -1,7 +1,7 @@
 /* Coolok : assistant du site (prototype du 26/10/2026). Chargé seulement là où site.json l'active (chat.environnements).
    Mobile : bouton rond au-dessus de la barre d'actions, fenêtre en plein écran. À partir de 768 px : bouton sous la bulle
    WhatsApp, fenêtre ancrée en bas à droite. */
-.chat-lanceur{position:fixed;right:16px;bottom:80px;z-index:860;display:flex;align-items:center;justify-content:center;gap:.5rem;width:56px;height:56px;padding:0;border:0;border-radius:999px;background:var(--green);color:var(--white);font:700 1rem/1.2 var(--font);box-shadow:0 8px 24px rgba(0,0,0,.2);cursor:pointer}
+.chat-lanceur{position:fixed;right:16px;bottom:80px;z-index:860;display:flex;align-items:center;justify-content:center;gap:.5rem;width:56px;height:56px;padding:0;border:2px solid var(--white);border-radius:999px;background:var(--green);color:var(--white);font:700 1rem/1.2 var(--font);box-shadow:0 8px 24px rgba(0,0,0,.2);cursor:pointer}
 .chat-lanceur svg{width:28px;height:28px;fill:currentColor;flex:none}
 .chat-lanceur:hover{background:var(--green-3)}
 .chat-lanceur:focus-visible,.chat-panneau :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -57,6 +57,25 @@ html.chat-ouvert,html.chat-ouvert body{overflow:hidden}
 .chat-rappel .chat-consent input{margin-top:.25rem;width:20px;height:20px;flex:none}
 .chat-rappel-boutons{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin-top:.5rem}
 .chat-rappel .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+/* Questions posées dans la page (03/12/2026), sous le héros ou en tête d'un guide. */
+.questions-page-cadre{margin-top:1.5rem;margin-bottom:1.5rem}
+.questions-page{background:#eef4ee;border:1px solid #c9d8cb;border-radius:var(--radius);padding:1rem .9rem}
+.questions-page-titre{display:flex;align-items:center;gap:.55rem;margin:0 0 .75rem;font-weight:800;color:var(--green);font-size:1.1rem;line-height:1.3}
+.questions-page-titre svg{width:24px;height:24px;flex:none;fill:currentColor}
+.questions-page-liste{display:grid;gap:.55rem}
+.question-page{display:flex;align-items:center;justify-content:space-between;gap:.4rem;min-height:52px;padding:.65rem .6rem .65rem .8rem;border:1.5px solid var(--green);border-radius:var(--radius-sm);background:var(--white);color:var(--green);font:600 1rem/1.35 var(--font);text-align:left;text-wrap:balance;cursor:pointer;transition:background .15s,color .15s}
+.question-page svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.question-page:hover{background:var(--green);color:var(--white)}
+.question-page:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.questions-page-note{margin:.7rem 0 0;color:var(--muted);font-size:1rem;line-height:1.4}
+.questions-page-note a{color:inherit}
+.questions-page-note a:hover{color:var(--green);text-decoration-thickness:2px}
+.questions-page:not(.questions-page-cadre>*){margin:0 0 1.25rem}
+@media(min-width:768px){.questions-page{padding:1.25rem}.question-page{padding:.65rem 1rem}.questions-page-note{font-size:.9rem}}
+@media(min-width:768px){.questions-page-liste{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Encart à l'écran : le bouton flottant, qui ouvre la même fenêtre, se range pour ne pas couvrir une question. */
+html.questions-a-lecran .chat-lanceur[aria-expanded="false"]{visibility:hidden}
+.chat-panneau:focus{outline:0}
 /* Panneau allégé (07/11/2026, comme MKZ) : en-tête resserré, suggestions en pastilles compactes rangées côte à côte.
    Cible de 44 px gardée au doigt ; 36 px à la souris. */
 .chat-entete{padding:.6rem 1rem}
@@ -72,4 +91,4 @@ html.chat-ouvert,html.chat-ouvert body{overflow:hidden}
   html.chat-ouvert .wa-bubble{display:none}
 }
 @media(prefers-reduced-motion:reduce){.chat-points::after{animation:none;width:1.2em}}
-@media print{.chat-lanceur,.chat-panneau{display:none}}
+@media print{.chat-lanceur,.chat-panneau,.questions-page{display:none}}

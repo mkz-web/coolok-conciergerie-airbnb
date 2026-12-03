@@ -9,6 +9,7 @@ const { esc, inline, paragraphs, stripTags } = require('../lib/html');
 const md = require('../lib/md');
 const { btn, ic, B, creditPhoto, srcsetGuide } = require('./blocks');
 const { icon } = require('./layout');
+const { encartQuestions } = require('../lib/questions-assistant');
 
 // Rythme des actions (règle de parcours de la recette livraison-web : une action au plus tous les
 // 8 000 caractères de texte, attention dès 5 000). Mesuré le 25/09/2026 : les 36 pages géographiques
@@ -133,6 +134,12 @@ function relatedLinks(page, data) {
   return items;
 }
 
+// Questions prêtes pour l'assistant, haut dans la page : sur téléphone, son bouton flottant n'apparaît qu'après le héros.
+function blocQuestions(site, page) {
+  const html = encartQuestions(site, page);
+  return html ? [{ type: 'html', html: `<div class="container questions-page-cadre">${html}</div>` }] : [];
+}
+
 function geoPage(site, page, data) {
   const blocks = [{ type: 'breadcrumb' }, heroFor(site, page)];
   if (page.data && page.data.revenu_mensuel && page.showData !== false) blocks.push({ type: 'datacard', intro: page.dataIntro, source: page.data.source, cta: { label: 'Estimez vos revenus ' + (page.inName || 'à ' + page.name), href: '/simulateur-locatif', style: 'primary' } });
@@ -148,6 +155,8 @@ function geoPage(site, page, data) {
   blocks.push(Object.assign({ type: 'cta', variant: 'dark' }, page.ctaBand || { h2: `Votre bien ${page.inName || 'à ' + page.name} mérite une estimation précise`, text: 'Simulation gratuite en 2 minutes, puis un audit chiffré par le fondateur sous 48 h.', ctas: [site.defaultCta, { label: 'Discutez sur WhatsApp', href: site.org.whatsappUrl, style: 'ghost-light', icon: 'whatsapp' }] }));
   blocks.push({ type: 'articles', bg: 'white', limit: 3, h2: 'Pour aller plus loin' });
   const rythmes = rythmerActions(blocks, site, page, data);
+  // Posé après le calcul du rythme des rappels, qu'il ne doit pas déplacer.
+  rythmes.splice(rythmes.findIndex((b) => b.type === 'hero') + 1, 0, ...blocQuestions(site, page));
 
   const area = page.type === 'commune'
     ? { '@type': 'City', name: page.name, containedInPlace: { '@type': 'AdministrativeArea', name: page.deptName } }
@@ -164,7 +173,7 @@ function geoPage(site, page, data) {
 }
 
 function servicePage(site, page, data) {
-  const blocks = [{ type: 'breadcrumb' }, heroFor(site, page), { type: 'toc' }, ...(page.sections || [])];
+  const blocks = [{ type: 'breadcrumb' }, heroFor(site, page), ...blocQuestions(site, page), { type: 'toc' }, ...(page.sections || [])];
   if (page.quote) blocks.push(Object.assign({ type: 'quote', bg: 'cream' }, page.quote));
   if ((page.faq || []).length) blocks.push({ type: 'faq', bg: 'white', h2: page.faqTitle || 'Questions fréquentes' });
   if (page.ctaBand !== false) blocks.push(Object.assign({ type: 'cta', variant: 'dark' }, page.ctaBand || { h2: 'Et si votre bien travaillait pour vous ?', text: 'Estimation gratuite en 2 minutes, audit chiffré sous 48 h par le fondateur.', ctas: [site.defaultCta, { label: 'Contactez-nous', href: '/contact', style: 'ghost-light' }] }));
@@ -179,7 +188,7 @@ function homePage(site, page, data) {
   // Sommaire après la barre de confiance : build.js ne l'affiche qu'au-delà de 10 000 caractères.
   const sections = page.sections || [];
   const apres = sections.length && sections[0].type === 'trustbar' ? 1 : 0;
-  const blocks = [heroFor(site, page), ...sections.slice(0, apres), { type: 'toc' }, ...sections.slice(apres)];
+  const blocks = [heroFor(site, page), ...blocQuestions(site, page), ...sections.slice(0, apres), { type: 'toc' }, ...sections.slice(apres)];
   if ((page.faq || []).length) blocks.push({ type: 'faq', bg: 'white' });
   const schemas = [schema.organization(site), schema.website(site), schema.webPage(site, page)];
   if ((page.faq || []).length) schemas.push(schema.faqPage(site, page, page.faq));
@@ -355,7 +364,7 @@ function articlePage(site, page, data) {
   // Les items viennent déjà rendus par le Markdown (build.js) : les repasser dans inline() les
   // ré-échappait, et « <strong> » s'affichait en toutes lettres au lecteur (mesuré le 03/09/2026).
   const tldr = page.tldr && page.tldr.length ? `<div class="tldr"><p class="tldr-title">L'essentiel</p><ul>${page.tldr.map((t) => `<li>${ic('check')}${t}</li>`).join('')}</ul></div>` : '';
-  const blocks = [{ type: 'breadcrumb' }, { type: 'html', html: `<header class="article-hero"><div class="container"><div class="article-hero-text"><p class="eyebrow">${esc(page.category || 'Guide')}</p><h1>${inline(page.h1)}</h1>${page.chapo ? `<p class="lead">${inline(page.chapo)}</p>` : ''}${byline}<p class="cta-row article-cta">${btn({ label: 'Estimez vos revenus', href: '/simulateur-locatif', style: 'primary', icon: 'calc' }, 'btn-sm')}${btn({ label: 'Une question ? WhatsApp', href: site.org.whatsappUrl, style: 'ghost', icon: 'whatsapp' }, 'btn-sm')}</p></div>${page.image ? `<figure class="article-hero-media${page.imagePetite && page.imagePetite.largeur < 1061 ? ' image-juste' : ''}"><img src="${esc(page.image)}" alt="${esc(page.imageAlt || '')}" width="${page.imageWidth || 1200}" height="${page.imageHeight || 700}" fetchpriority="high">${creditPhoto(page.image, { data }) ? `<figcaption>${creditPhoto(page.image, { data })}</figcaption>` : ''}</figure>` : ''}</div></header>` }, { type: 'html', html: `<div class="container article-layout"><div class="prose article-body">${barreIa(site, page)}${tldr}` }, { type: 'toc', inline: true }, { type: 'html', html: insertMidCtas(body, site, page, departArticle(page, tldr)) }];
+  const blocks = [{ type: 'breadcrumb' }, { type: 'html', html: `<header class="article-hero"><div class="container"><div class="article-hero-text"><p class="eyebrow">${esc(page.category || 'Guide')}</p><h1>${inline(page.h1)}</h1>${page.chapo ? `<p class="lead">${inline(page.chapo)}</p>` : ''}${byline}<p class="cta-row article-cta">${btn({ label: 'Estimez vos revenus', href: '/simulateur-locatif', style: 'primary', icon: 'calc' }, 'btn-sm')}${btn({ label: 'Une question ? WhatsApp', href: site.org.whatsappUrl, style: 'ghost', icon: 'whatsapp' }, 'btn-sm')}</p></div>${page.image ? `<figure class="article-hero-media${page.imagePetite && page.imagePetite.largeur < 1061 ? ' image-juste' : ''}"><img src="${esc(page.image)}" alt="${esc(page.imageAlt || '')}" width="${page.imageWidth || 1200}" height="${page.imageHeight || 700}" fetchpriority="high">${creditPhoto(page.image, { data }) ? `<figcaption>${creditPhoto(page.image, { data })}</figcaption>` : ''}</figure>` : ''}</div></header>` }, { type: 'html', html: `<div class="container article-layout"><div class="prose article-body">${encartQuestions(site, page)}${barreIa(site, page)}${tldr}` }, { type: 'toc', inline: true }, { type: 'html', html: insertMidCtas(body, site, page, departArticle(page, tldr)) }];
   if (page.tribune) blocks.push({ type: 'html', html: `<figure class="founder-quote in-article"><img src="${esc(f.image)}" alt="${esc(f.name)}" width="120" height="120" loading="lazy"><blockquote>${ic('quote', 'ic-quote')}<p class="quote-title">${esc(page.tribuneTitle || 'Le mot de Thierry')}</p>${paragraphs(page.tribune)}</blockquote><figcaption><strong>${esc(f.name)}</strong>, ${esc(f.jobTitle)}</figcaption></figure>` });
   blocks.push({ type: 'html', html: `<aside class="mid-cta"><div><strong>Vous avez un bien en tête ?</strong><p>Fourchettes observées par commune, puis audit chiffré par le fondateur sous 48 h, gratuit.</p></div>${btn({ label: 'Estimez vos revenus', href: '/simulateur-locatif', style: 'primary' }, 'btn-sm')}</aside>` });
   if ((page.faq || []).length) blocks.push({ type: 'html', html: `<section class="faq in-article"><h2 id="questions-frequentes">${esc(page.faqTitle || 'Questions fréquentes')}</h2><div class="faq-list">${page.faq.map((q) => `<details class="faq-item"><summary><h3>${inline(q.q)}</h3>${icon('chevron')}</summary><div class="faq-answer">${md.render(q.a).html}</div></details>`).join('')}</div><p class="faq-more"><span class="faq-more-question">Une question qui n'est pas dans la liste ?</span> <a href="${esc(site.org.whatsappUrl)}" rel="noopener" target="_blank">Posez-la sur WhatsApp</a> ou <a href="tel:${esc(site.org.telephoneRaw)}">appelez le ${esc(site.org.telephoneDisplay)}</a>.</p></section>` });

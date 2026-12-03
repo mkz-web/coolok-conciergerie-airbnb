@@ -84,6 +84,14 @@ function srcsetHd(src, ctx) {
   return ` srcset="${esc(src)} ${c.largeur}w, ${esc(c.varianteHd)} ${c.largeurHd}w" sizes="(min-width: 900px) 480px, 92vw"`;
 }
 
+// Photos de logements (site.json, champs largeur, petite et largeurPetite) : 257 px affichés sur un écran d'ordinateur,
+// 480 px de fichier suffisent ; les écrans denses gardent la photo de base (ou celle du champ grande).
+// Versailles a sa propre grande photo de carte : celle du héros, déjà chargée, était reprise en 800 px pour 257.
+function srcsetLogement(l) {
+  if (!l.petite || !l.largeur || !l.largeurPetite) return '';
+  return ` srcset="${esc(l.petite)} ${l.largeurPetite}w, ${esc(l.grande || l.src)} ${l.largeur}w" sizes="(min-width: 1000px) 260px, (min-width: 640px) 46vw, 92vw"`;
+}
+
 function mdHtml(text, ctx) {
   if (!text) return '';
   return md.render(text, { shiftHeadings: 0 }).html;
@@ -102,7 +110,7 @@ B.hero = (b, ctx) => {
     ${b.ctas && b.ctas.length ? `<div class="cta-row">${b.ctas.map((c, i) => btn(c, i === 0 ? '' : '')).join('')}</div>` : ''}
     ${trust ? `<ul class="trust-list">${trust}</ul>` : ''}
   </div>
-  ${img ? `<figure class="hero-media"><img src="${esc(img.src)}"${srcsetHd(img.src, ctx)} alt="${esc(img.alt || '')}" width="${img.width || 960}" height="${img.height || 640}" fetchpriority="high" decoding="async">${creditPhoto(img.src, ctx) ? `<figcaption>${creditPhoto(img.src, ctx)}</figcaption>` : ''}</figure>` : ''}
+  ${img ? `<figure class="hero-media"><img src="${esc(img.src)}"${img.hd && img.hdWidth ? ` srcset="${esc(img.src)} ${img.width}w, ${esc(img.hd)} ${img.hdWidth}w" sizes="(min-width: 900px) 480px, 92vw"` : srcsetHd(img.src, ctx)} alt="${esc(img.alt || '')}" width="${img.width || 960}" height="${img.height || 640}" fetchpriority="high" decoding="async">${creditPhoto(img.src, ctx) ? `<figcaption>${creditPhoto(img.src, ctx)}</figcaption>` : ''}</figure>` : ''}
 </div></section>`;
 };
 
@@ -167,7 +175,7 @@ B.faq = (b, ctx) => {
   if (!items.length) return '';
   // Relance de fin de FAQ, comme dans les guides : la question suivante du visiteur a un canal direct.
   const o = ctx.site.org;
-  const more = b.more === false ? '' : `<p class="faq-more">Une question qui n'est pas dans la liste ? <a href="${esc(o.whatsappUrl)}" rel="noopener" target="_blank">Posez-la sur WhatsApp</a> ou <a href="tel:${esc(o.telephoneRaw)}">appelez le ${esc(o.telephoneDisplay)}</a>.</p>`;
+  const more = b.more === false ? '' : `<p class="faq-more"><span class="faq-more-question">Une question qui n'est pas dans la liste ?</span> <a href="${esc(o.whatsappUrl)}" rel="noopener" target="_blank">Posez-la sur WhatsApp</a> ou <a href="tel:${esc(o.telephoneRaw)}">appelez le ${esc(o.telephoneDisplay)}</a>.</p>`;
   return `${sectionOpen(b, 'faq')}${heading(Object.assign({ h2: 'Questions fréquentes' }, b), 2, 'section-title')}${b.intro ? `<p class="section-intro">${inline(b.intro)}</p>` : ''}<div class="faq-list">${items.map((q) => `<details class="faq-item"><summary><h3>${inline(q.q)}</h3>${icon('chevron')}</summary><div class="faq-answer">${/<[a-z]/.test(q.a) ? q.a : mdHtml(q.a, ctx)}</div></details>`).join('')}</div>${more}${sectionClose}`;
 };
 
@@ -199,7 +207,7 @@ B.articles = (b, ctx) => {
 
 B.logements = (b, ctx) => {
   const list = (b.items || ctx.site.logements).slice(0, b.limit || 8);
-  return `${sectionOpen(b, 'logements')}${heading(Object.assign({ h2: 'Des logements que nous faisons vivre' }, b), 2, 'section-title')}${b.intro ? `<p class="section-intro">${inline(b.intro)}</p>` : ''}<div class="grid grid-4 logement-grid">${list.map((l) => `<figure class="logement-card"><img src="${esc(l.src)}" alt="${esc(l.alt)}" width="640" height="480" loading="lazy"><figcaption><span class="logement-place">${esc(l.place)}</span><strong>${esc(l.title)}</strong>${l.text ? `<p>${inline(l.text)}</p>` : ''}</figcaption></figure>`).join('')}</div>${b.cta ? `<p class="section-cta${b.cta2 ? ' cta-row' : ''}">${btn(b.cta)}${b.cta2 ? btn(b.cta2) : ''}</p>` : ''}${sectionClose}`;
+  return `${sectionOpen(b, 'logements')}${heading(Object.assign({ h2: 'Des logements que nous faisons vivre' }, b), 2, 'section-title')}${b.intro ? `<p class="section-intro">${inline(b.intro)}</p>` : ''}<div class="grid grid-4 logement-grid">${list.map((l) => `<figure class="logement-card"><img src="${esc(l.src)}"${srcsetLogement(l)} alt="${esc(l.alt)}" width="640" height="480" loading="lazy"><figcaption><span class="logement-place">${esc(l.place)}</span><strong>${esc(l.title)}</strong>${l.text ? `<p>${inline(l.text)}</p>` : ''}</figcaption></figure>`).join('')}</div>${b.cta ? `<p class="section-cta${b.cta2 ? ' cta-row' : ''}">${btn(b.cta)}${b.cta2 ? btn(b.cta2) : ''}</p>` : ''}${sectionClose}`;
 };
 
 B.contactForm = (b, ctx) => {

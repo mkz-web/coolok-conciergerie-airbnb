@@ -9,6 +9,8 @@
  "imageAlt": "Appartement rénové par des architectes à Versailles, exploité par Coolok",
  "imageWidth": 800,
  "imageHeight": 501,
+ "imageHd": "/assets/img/logements/versailles-1200w.webp",
+ "imageHdWidth": 1200,
  "hero": {
   "eyebrow": "Nos références",
   "lead": "Ces logements appartiennent à des propriétaires qui nous ont fait confiance. Chacun a une clientèle différente : familles en séjour aux parcs, cadres en mission, visiteurs du château, voyageurs d'affaires aux portes de Paris."

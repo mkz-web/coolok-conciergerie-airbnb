@@ -63,6 +63,9 @@ const warn = (p, m) => warnings.push(`${p} : ${m}`);
 // intacts.
 const NBSP = String.fromCharCode(160);
 const TU_INSECABLE = String.fromCharCode(0x2011);
+// Apostrophe typographique, posée à l'affichage seulement ; les contrôles, llms-full.txt et l'assistant gardent l'apostrophe droite.
+const APOSTROPHE = String.fromCharCode(0x2019);
+const droites = (t) => String(t).split(APOSTROPHE).join("'");
 function insecables(html) {
   const morceaux = html.split(/(<[^>]*>)/);
   let bloc = null;
@@ -75,6 +78,7 @@ function insecables(html) {
     }
     if (bloc || !m) continue;
     morceaux[i] = m
+      .replace(/([\p{L}\p{N}])(?:'|&#39;)(?=[\p{L}\p{N}«]|$)/gu, '$1' + APOSTROPHE)
       .replace(/(\S) ([:;!?»])(?=\s|$)/g, '$1' + NBSP + '$2')
       .replace(/« (?=\S)/g, '«' + NBSP)
       .replace(/(\d) (?=(€|%)(\s|$|[.,;:)/]))/g, '$1' + NBSP)
@@ -380,6 +384,8 @@ for (const p of allPages) if (p.image && data.credits[p.image]) p.imageCredit = 
   };
   const dossierImages = path.join(ROOT, 'assets', 'img');
   if (fs.existsSync(dossierImages)) marche(dossierImages);
+  // Variantes d'images déclarées : présentes sur le disque.
+  for (const v of site.logements.flatMap((l) => [l.petite, l.grande]).concat(Object.values(data.pages).map((p) => p.imageHd)).filter(Boolean)) if (!fs.existsSync(path.join(ROOT, v))) err('assets/img', `variante d'image absente : ${v}`);
   for (const fichiers of Object.values(parEmpreinte)) if (fichiers.length > 1) err('assets/img', `image en double : ${fichiers.join(' = ')}`);
 }
 
@@ -433,6 +439,7 @@ function htmlToText(html) {
     .replace(/<[^>]+>/g, '')
     .split(String.fromCharCode(0x2060)).join('')
     .split(TU_INSECABLE).join('-')
+    .split(APOSTROPHE).join("'")
     .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'")
     .replace(/[ \t]+/g, ' ').replace(/ *\n */g, '\n').replace(/\n{3,}/g, '\n\n').trim();
 }
@@ -489,7 +496,7 @@ for (const page of allPages) {
   // Contrôles
   controlerTraceurs(page.url, html, page);
   const main = (html.match(/<main id="contenu">([\s\S]*)<\/main>/) || [])[1] || '';
-  const mainText = stripTags(main);
+  const mainText = droites(stripTags(main));
   const words = wordCount(main);
   const m2s = page.data && page.data.prix_m2 ? page.data.prix_m2_source || {} : null;
   if (m2s && !(m2s.url && m2s.date && m2s.editeur && m2s.indicateur)) err(page.url, 'prix au m² sans source datée : renseigner data.prix_m2_source (editeur, indicateur, date, url)');
@@ -504,7 +511,7 @@ for (const page of allPages) {
     if (mm) (f.warn ? warn : err)(page.url, `${f.why} : « ${hay.slice(Math.max(0, mm.index - 40), mm.index + 40).replace(/\s+/g, ' ')} »`);
   }
   for (const m of html.matchAll(RE_LIBELLE_ACTION)) {
-    const t = stripTags(m[1] || m[2] || '').replace(/\s+/g, ' ').trim();
+    const t = droites(stripTags(m[1] || m[2] || '')).replace(/\s+/g, ' ').trim();
     if (INFINITIF_ACTION.test(t)) err(page.url, `libellé d'action à l'infinitif, l'écrire à l'impératif (« Estimez vos revenus ») : « ${t.slice(0, 60)} »`);
   }
   // Un objet interpolé dans une chaîne est un défaut de génération, jamais un contenu voulu (17 pages le 03/09/2026).

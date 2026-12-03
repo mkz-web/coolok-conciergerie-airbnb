@@ -17,6 +17,8 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--header-h) + 16px)}
+/* Au clavier, l'élément qui prend le focus doit être à l'écran tout de suite : pas de défilement progressif. */
+html:has(:focus-visible){scroll-behavior:auto}
 /* L'attribut hidden doit gagner sur toute règle display (étapes et champ « autre commune » du simulateur restaient affichés, mesuré le 11/10/2026). */
 [hidden]{display:none!important}
 body{margin:0;font-family:var(--font);font-size:var(--fs-0);line-height:1.6;color:var(--ink);background:var(--white);overflow-x:hidden}
@@ -61,12 +63,12 @@ address{font-style:normal}
 .eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:.8125rem;font-weight:700;color:var(--gold-2);margin-bottom:.75rem}
 .lead{font-size:var(--fs-1);color:var(--muted)}
 .source{font-size:.85rem;color:var(--muted);margin-top:.75rem;max-width:70ch}
-.badge{display:inline-block;font-size:.8125rem;text-transform:uppercase;letter-spacing:.05em;background:var(--gold-3);color:var(--green);padding:.15em .5em;border-radius:99px;vertical-align:middle}
+.badge{display:inline-block;font-size:.8125rem;text-transform:uppercase;letter-spacing:.05em;background:var(--gold-3);color:var(--green);padding:.15em .5em;border-radius:999px;vertical-align:middle}
 .ic{display:inline-flex;width:1.25em;height:1.25em;vertical-align:-.25em;margin-right:.4em;flex:none}
 .ic svg{width:100%;height:100%;fill:currentColor}
 .ic-lg{width:2.5rem;height:2.5rem;color:var(--gold-2);margin:0 0 .75rem;padding:.5rem;background:var(--gold-soft);border-radius:12px}
 /* Boutons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:48px;padding:.7em 1.4em;border-radius:99px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:1rem;line-height:1.2;transition:transform .15s,box-shadow .15s,background .15s;font-family:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:48px;padding:.7em 1.4em;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:1rem;line-height:1.2;transition:transform .15s,box-shadow .15s,background .15s;font-family:inherit}
 .btn svg{width:1.2em;height:1.2em;fill:currentColor}
 .btn:hover{transform:translateY(-1px);box-shadow:var(--shadow-2)}
 .btn-primary{background:var(--gold);color:var(--green)}
@@ -123,7 +125,7 @@ address{font-style:normal}
 @media(max-width:767px){.breadcrumb{padding:.1rem 0}.breadcrumb a,.breadcrumb li[aria-current]{display:inline-block;padding:.8rem .15rem}}
 /* Sur deux rangées, les cibles de 44 px laissaient une bande d'environ 100 px (« › Val d'Europe » seul en dessous,
    lecture du 16/11/2026) : les liens gardent 24 px de cible au moins, les rangées se resserrent. */
-@media(max-width:767px){.breadcrumb a,.breadcrumb li[aria-current]{padding:.45rem .15rem}.breadcrumb ol{row-gap:0}}
+@media(max-width:767px){.breadcrumb a,.breadcrumb li[aria-current]{padding:.45rem .15rem}.breadcrumb ol{row-gap:0;margin-left:-.15rem}}
 /* Hero */
 .hero{padding:clamp(2rem,5vw,4rem) 0 clamp(2rem,5vw,3.5rem);background:linear-gradient(180deg,var(--cream) 0%,var(--white) 100%)}
 .hero-inner{display:grid;gap:2rem;align-items:center}
@@ -325,11 +327,17 @@ tr:last-child td{border-bottom:0}
 .logement-place{display:block;font-size:.8125rem;text-transform:uppercase;letter-spacing:.06em;color:var(--gold-2);font-weight:700}
 .logement-card strong{display:block;color:var(--green);margin:.2rem 0 .4rem}
 .logement-card p{font-size:.92rem;color:var(--muted);margin:0}
+/* Galerie complète sur tablette : trois cartes par rangée, la dernière rangée centrée (à deux, les photos de 500 px étaient floues). */
+@media(min-width:720px) and (max-width:999px){.logement-grid:has(>:nth-child(5)){display:flex;flex-wrap:wrap;justify-content:center}.logement-grid:has(>:nth-child(5))>*{flex:0 0 calc((100% - 2.5rem)/3)}}
 /* Prose (articles, sections riches) */
 .prose{max-width:860px;margin:0 auto}
 /* Le corps des guides tenait 95 à 110 caractères par ligne à 1 280 px (mesuré le 11/10/2026, seuil de confort 80) :
    les paragraphes, listes et citations du flux principal se limitent à 68ch, les titres, tableaux et encadrés gardent la colonne. */
 .prose>p,.prose>ul,.prose>ol,.prose>blockquote{max-width:68ch}
+/* Sur ordinateur, 68ch donnaient encore 85 caractères par ligne, un encadré 100 et la relance de la FAQ 95 : 80 au plus partout. */
+@media(min-width:1024px){.prose>p,.prose>ul,.prose>ol,.prose>blockquote,.callout>div>p,.callout>div>ul,.callout>div>ol,.section-intro{max-width:62ch}.section-intro{text-wrap:balance}.faq-more-question{display:block}}
+/* Un encadré posé en tête d'une bande colorée touchait le haut de sa bande. */
+.section.callout-section.bg-cream{padding-top:clamp(2rem,5vw,3rem)}
 .prose h2{margin-top:2rem}
 .prose h3{margin-top:1.5rem}
 .prose img{border-radius:var(--radius);margin:1.5rem 0}
@@ -344,7 +352,7 @@ tr:last-child td{border-bottom:0}
    mobile. Cadre blanc et puces vertes : un outil de lecture, à ne pas confondre avec les actions dorées du site. */
 .barre-ia{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem .7rem;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:.9rem 1.1rem 1rem;margin:0 0 1.25rem}
 .barre-ia-titre{flex-basis:100%;font-size:.92rem;font-weight:600;color:var(--muted)}
-.chip-ia{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line-2);background:var(--white);color:var(--green);font-weight:700;font-size:.93rem;text-decoration:none;transition:background .15s,color .15s}
+.chip-ia{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line-2);background:var(--white);color:var(--green);font-weight:700;font-size:.93rem;text-decoration:none;transition:background .15s,color .15s}
 .chip-ia:hover{background:var(--green);border-color:var(--green);color:var(--white)}
 .chip-ia:focus-visible{outline:3px solid var(--gold-3);outline-offset:2px}
 /* Sommaire en bloc : le même espace au-dessus et au-dessous du cadre, porté par le seul sommaire. Il était collé
@@ -467,6 +475,8 @@ tr:last-child td{border-bottom:0}
 @media(prefers-reduced-motion:reduce){.sticky-cta{transition:none}}
 /* Même logique pour la clé des cookies et le bouton de l'assistant : sur téléphone, ils couvraient « Contactez-nous »
    ou la note Google du héros (lecture du 16/11/2026). Ils reviennent une fois le héros passé. */
+/* La clé des cookies prend l'arrondi et l'ombre des autres boutons flottants. */
+html body .iubenda-tp-btn:not(.iubenda-floatable-tb-btn)[data-tp-float][data-tp-float="bottom-left"]{border-radius:var(--radius-sm)!important;box-shadow:0 8px 24px rgba(0,0,0,.2)!important}
 @media(max-width:767px){html.hero-a-lecran .chat-lanceur,html.hero-a-lecran body .iubenda-tp-btn[data-tp-float]{visibility:hidden!important;opacity:0!important}}
 /* Quatrième lot : sur tablette (768 px), la bulle WhatsApp et le bouton de l'assistant se posaient aussi sur le héros. */
 @media(min-width:768px) and (max-width:1023px){html.hero-a-lecran .chat-lanceur,html.hero-a-lecran .wa-bubble,html.hero-a-lecran body .iubenda-tp-btn[data-tp-float]{visibility:hidden!important;opacity:0!important}}

@@ -273,6 +273,10 @@
    "title": "Un écrin entre cultures et traditions",
    "text": "Entièrement repensé par des architectes, à deux pas du château.",
    "src": "/assets/img/logements/versailles.webp",
+   "grande": "/assets/img/logements/versailles-640w.webp",
+   "largeur": 640,
+   "petite": "/assets/img/logements/versailles-480w.webp",
+   "largeurPetite": 480,
    "alt": "Appartement rénové par des architectes à Versailles, confié à Coolok"
   },
   {
@@ -280,6 +284,9 @@
    "title": "T2 lumineux avec patio",
    "text": "Au cœur de Fontainebleau, idéal couples et télétravail.",
    "src": "/assets/img/logements/fontainebleau.webp",
+   "largeur": 800,
+   "petite": "/assets/img/logements/fontainebleau-480w.webp",
+   "largeurPetite": 480,
    "alt": "T2 lumineux avec patio intérieur à Fontainebleau, confié à Coolok"
   },
   {
@@ -287,6 +294,9 @@
    "title": "Le pied-à-terre des pros",
    "text": "Traversant, balcon et parking privé aux portes de Paris.",
    "src": "/assets/img/logements/montreuil.webp",
+   "largeur": 800,
+   "petite": "/assets/img/logements/montreuil-480w.webp",
+   "largeurPetite": 480,
    "alt": "Appartement traversant avec balcon à Montreuil, confié à Coolok"
   },
   {
@@ -294,6 +304,9 @@
    "title": "Studio apaisant en bord de Marne",
    "text": "Port de plaisance, guinguettes et RER à quelques minutes.",
    "src": "/assets/img/logements/nogent.webp",
+   "largeur": 800,
+   "petite": "/assets/img/logements/nogent-480w.webp",
+   "largeurPetite": 480,
    "alt": "Studio lumineux en bord de Marne à Nogent-sur-Marne, confié à Coolok"
   },
   {
@@ -308,6 +321,9 @@
    "title": "L'art de vivre à la française",
    "text": "À quelques minutes du château et du bois de Vincennes.",
    "src": "/assets/img/logements/boulogne.webp",
+   "largeur": 800,
+   "petite": "/assets/img/logements/boulogne-480w.webp",
+   "largeurPetite": 480,
    "alt": "Chambre au mur gris ardoise, tête de lit en cannage et serviettes pliées sur le lit"
   },
   {
@@ -315,6 +331,9 @@
    "title": "Cocon rénové à 10 min de Disney",
    "text": "Tout équipé, idéal couples, cafés et restaurants à proximité.",
    "src": "/assets/img/logements/bastille.webp",
+   "largeur": 800,
+   "petite": "/assets/img/logements/bastille-480w.webp",
+   "largeurPetite": 480,
    "alt": "Salle d'eau blanche avec douche vitrée et robinetterie noire"
   },
   {

@@ -57,7 +57,7 @@
   }
 
   // ---------- Interface
-  var lanceur = el('button', { type: 'button', 'class': 'chat-lanceur', 'aria-expanded': 'false', 'aria-controls': 'chat-panneau', html: ICONES.bulle }, [el('span', { 'class': 'chat-lanceur-texte', texte: 'Une question ?' })]);
+  var lanceur = el('button', { type: 'button', 'class': 'chat-lanceur', 'aria-expanded': 'false', 'aria-controls': 'chat-panneau', html: ICONES.bulle }, [el('span', { 'class': 'chat-lanceur-texte', texte: 'Une question\u00a0?' })]);
   var titre = el('h2', { id: 'chat-titre', 'class': 'chat-titre' }, [cfg.titre + ' ', el('span', { 'class': 'chat-badge', texte: 'IA' })]);
   var fermer = el('button', { type: 'button', 'class': 'chat-fermer', 'aria-label': "Fermer l'assistant", html: ICONES.fermer });
   // La mention renvoie au point « Assistant du site » des données personnelles (questions transmises à Anthropic). Le lien

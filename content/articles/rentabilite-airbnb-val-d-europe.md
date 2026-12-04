@@ -131,7 +131,7 @@ Coupvray et Bailly-Romainvilliers comptent peu de ventes dans l'année : leur m�
 2. **Acheter en société dans le centre urbain de Serris ou de Chessy.** La compensation y est obligatoire. Avant de signer, vérifiez à la mairie dans quelle zone se trouve l'adresse, quelle autorisation s'y applique, pour combien de temps, et si une compensation est exigée.
 3. **Oublier que l'autorisation est attachée à vous.** Un an renouvelable au Val d'Europe, trois ans et un quota à Montévrain. Un calcul de revente qui suppose un acheteur investisseur au même prix suppose aussi qu'il obtiendra la sienne.
 
-L'audit ne remplace pas ces vérifications, il les suit : notre [audit chiffré de revenus Airbnb](/simulateur-locatif) part de votre commune et de votre surface, et un expert local relit le résultat avec vous.
+Ces vérifications viennent avant le chiffrage : notre [audit chiffré de revenus Airbnb](/simulateur-locatif) part de votre commune et de votre surface, et un expert local relit le résultat avec vous.
 
 ## Cinq points à vérifier avant de louer au Val d'Europe
 

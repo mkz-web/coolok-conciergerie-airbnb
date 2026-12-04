@@ -57,7 +57,7 @@ function rappelsAction(site, page) {
     { title: 'Parlez de votre projet directement au fondateur', text: 'Un appel de 30 minutes, gratuit, pour poser vos questions sur la réglementation locale et votre logement.', ctas: [{ label: 'Réservez un appel de 30 min', href: site.org.calendly, style: 'primary', icon: 'calendar' }, Object.assign({}, simu, { style: 'ghost' })] },
     { title: `Une question sur la location courte durée ${lieu} ?`, text: 'Réponse directe par WhatsApp ou au téléphone, sans démarchage.', ctas: [{ label: 'Écrivez-nous sur WhatsApp', href: site.org.whatsappUrl, style: 'primary', icon: 'whatsapp' }, { label: 'Appelez le ' + site.org.telephoneDisplay, href: 'tel:' + site.org.telephoneRaw, style: 'ghost', icon: 'phone' }] },
     // Quatrième rappel : une page à grands tableaux en porte quatre à 375 px (Val-de-Marne, 19/10/2026).
-    { title: `Un audit chiffré de votre logement ${lieu}`, text: 'Gratuit et sans engagement, réalisé par le fondateur sous 48 h.', ctas: [simu, { label: 'Contactez-nous', href: '/contact', style: 'ghost' }] },
+    { title: `Votre audit chiffré ${lieu}`, text: 'Gratuit et sans engagement, réalisé par le fondateur sous 48 h.', ctas: [simu, { label: 'Contactez-nous', href: '/contact', style: 'ghost' }] },
   ];
 }
 
@@ -152,7 +152,7 @@ function geoPage(site, page, data) {
   if ((page.faq || []).length) blocks.push({ type: 'faq', bg: 'white', h2: page.faqTitle || `Questions fréquentes sur la location courte durée ${page.inName || 'à ' + page.name}` });
   const rel = relatedLinks(page, data);
   if (rel.length) blocks.push({ type: 'links', bg: 'cream', h2: page.relatedTitle || (page.type === 'commune' ? 'Nos conciergeries autour ' + (/^[aeiouyàâéèêîïôûh]/i.test(page.name) ? "d'" : 'de ') + page.name : page.type === 'hub' ? 'Nos zones d\'intervention' : page.type === 'departement' ? 'Nos zones d\'intervention' : 'Les communes que nous couvrons'), items: rel, cols: 3 });
-  blocks.push(Object.assign({ type: 'cta', variant: 'dark' }, page.ctaBand || { h2: `Votre bien ${page.inName || 'à ' + page.name} mérite une estimation précise`, text: 'Deux minutes pour décrire votre bien, puis un audit chiffré gratuit par le fondateur sous 48 h.', ctas: [site.defaultCta, { label: 'Discutez sur WhatsApp', href: site.org.whatsappUrl, style: 'ghost-light', icon: 'whatsapp' }] }));
+  blocks.push(Object.assign({ type: 'cta', variant: 'dark' }, page.ctaBand || { h2: `Faites chiffrer votre bien ${page.inName || 'à ' + page.name}`, text: 'Deux minutes pour décrire votre bien, puis un audit chiffré gratuit par le fondateur sous 48 h.', ctas: [site.defaultCta, { label: 'Discutez sur WhatsApp', href: site.org.whatsappUrl, style: 'ghost-light', icon: 'whatsapp' }] }));
   blocks.push({ type: 'articles', bg: 'white', limit: 3, h2: 'Pour aller plus loin' });
   const rythmes = rythmerActions(blocks, site, page, data);
   // Posé après le calcul du rythme des rappels, qu'il ne doit pas déplacer.
@@ -373,7 +373,7 @@ function articlePage(site, page, data) {
   // Les guides déjà proposés dans « À lire aussi » ne reviennent pas dans la grille : le même titre
   // listé deux fois dans une page est un bloc répété (blog/conciergerie-courte-duree, 25/09/2026).
   blocks.push({ type: 'articles', bg: 'cream', limit: 3, h2: 'Les guides à lire avant de décider', exclude: (page.related || []).map((r) => r.url) });
-  blocks.push(Object.assign({ type: 'cta', variant: 'dark' }, page.ctaBand || { h2: 'Passez du calcul à l\'action', text: 'Deux minutes pour décrire votre bien, un audit chiffré gratuit par le fondateur sous 48 h.', ctas: [site.defaultCta, { label: 'Contactez-nous', href: '/contact', style: 'ghost-light' }] }));
+  blocks.push(Object.assign({ type: 'cta', variant: 'dark' }, page.ctaBand || { h2: 'Faites chiffrer votre propre bien', text: 'Deux minutes pour décrire votre bien, un audit chiffré gratuit par le fondateur sous 48 h.', ctas: [site.defaultCta, { label: 'Contactez-nous', href: '/contact', style: 'ghost-light' }] }));
   // La page, le site, le fondateur et l'éditeur voyagent avec l'article : un @id cité doit se lire dans la page.
   const schemas = [schema.webPage(site, page), schema.article(site, page), schema.person(site), schema.editeur(site), schema.website(site), schema.breadcrumb(site, page.breadcrumb)];
   if ((page.faq || []).length) schemas.push(schema.faqPage(site, page, page.faq));

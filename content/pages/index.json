@@ -2,7 +2,7 @@
  "url": "/",
  "type": "home",
  "title": "Conciergerie Airbnb Île-de-France : 20 % HT tout compris | Coolok",
- "description": "Coolok s'occupe de votre location courte durée en Île-de-France : annonce, prix, voyageurs, ménage. Commission unique 20 % HT au résultat. Estimation gratuite.",
+ "description": "Coolok s'occupe de votre location courte durée en Île-de-France : annonce, prix, voyageurs, ménage. Commission unique 20 % HT au résultat. Audit gratuit.",
  "h1": "La conciergerie Airbnb en Île-de-France qui rend votre location simple, rentable et sereine",
  "image": "/assets/img/heros/salon-bleu.webp",
  "imageAlt": "Salon d'un appartement loué en courte durée avec Coolok en Île-de-France",
@@ -109,7 +109,7 @@
    "type": "cta",
    "variant": "dark",
    "h2": "Combien votre bien peut-il vous rapporter ?",
-   "text": "Deux minutes pour l'estimation, 48 heures pour l'audit chiffré du fondateur. Gratuit, sans engagement, sans démarchage.",
+   "text": "Deux minutes pour décrire votre bien, 48 heures pour l'audit chiffré du fondateur. Gratuit, sans engagement, sans démarchage.",
    "ctas": [
     { "label": "Demandez votre audit", "href": "/simulateur-locatif", "style": "primary", "icon": "calc" },
     { "label": "Réservez un appel de 30 min", "href": "https://calendly.com/contact-coolok/30min", "style": "ghost-light", "icon": "calendar" }

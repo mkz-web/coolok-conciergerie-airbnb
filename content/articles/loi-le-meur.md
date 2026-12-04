@@ -94,7 +94,7 @@ Dans une grande partie de la grande couronne, aucune restriction locale ne s'app
 
 Dans ces communes sans restriction, le seul cadre est le socle national : déclaration, enregistrement, fiscalité, DPE à horizon 2034. Détail qui compte, précisé par le guide pratique du ministère : même quand une commune abaisse le plafond à 90 jours, louer sa résidence principale entre 90 et 120 jours ne fait pas basculer le bien dans le changement d'usage, qui reste déclenché au-delà de 120 jours. Le dépassement du plafond fixé par la commune reste, lui, sanctionnable.
 
-Avant de trancher entre deux communes, demandez notre [audit chiffré de revenus Airbnb](/simulateur-locatif) : un expert local vous accompagnera dans l'estimation et ses explications.
+Avant de trancher entre deux communes, demandez notre [audit chiffré de revenus Airbnb](/simulateur-locatif) : un expert local vous en explique chaque chiffre.
 
 ## DPE, fiscalité, copropriété : le calendrier à retenir
 

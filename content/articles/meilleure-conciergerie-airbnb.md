@@ -84,7 +84,7 @@ D'où la méthode de cet article. Avant de comparer des noms, comparez des répo
 
 **Étape 2 : exigez deux documents.** Le contrat complet (pas la plaquette) et un audit annuel complet de votre Airbnb. Un refus sur l'un des deux est déjà une réponse. C'est même la plus fiable de toutes.
 
-**Étape 3 : faites tourner vos propres chiffres.** Avant de comparer des prestataires, sachez ce que votre bien peut produire : notre [simulateur de revenus Airbnb](/simulateur-locatif) vous donne une base de discussion en quelques minutes. Les chiffres d'abord, toujours.
+**Étape 3 : faites tourner vos propres chiffres.** Avant de comparer des prestataires, sachez ce que votre bien peut produire : notre [audit chiffré de revenus Airbnb](/simulateur-locatif) vous donne une base de discussion sous 48 h. Les chiffres d'abord, toujours.
 
 Cette grille ne désigne pas un gagnant national. C'est voulu : la meilleure conciergerie Airbnb de votre voisin lyonnais n'est pas la vôtre. La bonne réponse dépend de votre commune, de votre bien et du contrat qu'on vous propose.
 

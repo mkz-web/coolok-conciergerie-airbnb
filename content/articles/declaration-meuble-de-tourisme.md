@@ -106,7 +106,7 @@ Un logement loué à l'année n'est pas un meublé de tourisme : la loi réserve
 4. **Déclarez, puis attendez le numéro** là où il est exigé. La plateforme doit l'obtenir de vous avant de publier l'annonce (article L324-2-1).
 5. **Informez le syndic** si le logement est en copropriété.
 
-Avant de vous lancer, chiffrez ce que la courte durée rapporterait dans votre commune avec notre [simulateur de revenus locatifs](/simulateur-locatif) : la démarche ne vaut que si le calcul suit.
+Avant de vous lancer, chiffrez ce que la courte durée rapporterait dans votre commune avec notre [audit chiffré de revenus locatifs](/simulateur-locatif) : la démarche ne vaut que si le calcul suit.
 
 ## « Ma conciergerie s'en occupe » : ce qu'elle peut faire, et ce qu'elle ne peut pas
 

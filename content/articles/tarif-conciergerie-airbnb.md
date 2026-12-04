@@ -101,7 +101,7 @@ Avec une conciergerie, supposons que des prix ajustés à la demande, plus de nu
 
 Dans cet exemple, la conciergerie vous coûte donc 1 760 euros par an. Divisez par les heures récupérées : **entre 5 et 7 euros de l'heure**. Voilà le vrai prix de votre tranquillité. Selon le bien, la zone et la saison, le gain de revenus compense tout ou partie de la commission.
 
-Et chez vous ? Notre [simulateur Airbnb](/simulateur-locatif) donne les revenus observés sur votre commune quand nous les avons publiés, et l'audit chiffré qui suit fait ce calcul sur votre bien, avant toute décision.
+Et chez vous ? Notre [audit chiffré](/simulateur-locatif) fait ce calcul sur votre bien, avant toute décision.
 
 ## Le levier que l'on oublie : la fiscalité
 
@@ -178,4 +178,4 @@ Additionnez tout ce que le voyageur a payé (revenus + ménage + frais d'accueil
 
 ---
 
-**Envie de connaître votre taux tout compris et ce qu'une conciergerie changerait pour VOTRE bien ?** Commencez par notre [simulateur de revenus Airbnb](/simulateur-locatif), puis l'audit chiffré fait ce calcul sur votre bien. Pour aller plus loin, découvrez [comment fonctionne notre conciergerie](/blog/conciergerie-courte-duree).
+**Envie de connaître votre taux tout compris et ce qu'une conciergerie changerait pour VOTRE bien ?** Demandez notre [audit chiffré de revenus Airbnb](/simulateur-locatif) : il fait ce calcul sur votre bien. Pour aller plus loin, découvrez [comment fonctionne notre conciergerie](/blog/conciergerie-courte-duree).

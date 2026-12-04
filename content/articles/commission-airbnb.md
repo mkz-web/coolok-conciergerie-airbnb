@@ -111,7 +111,7 @@ Et si vous restez à 100 €, vous lui faites environ 13 % de remise. Tous les j
 
 La formule tient en une ligne : **versement que vous voulez par nuit, divisé par 0,814** (par 0,845 si vous récupérez la TVA). Sans logiciel connecté, Airbnb a aussi un outil qui ajuste d'un coup tous vos prix et vos frais, ménage compris, sur les deux prochaines années. Il reste disponible pendant une durée limitée après le passage aux frais uniques. Attention, il laisse de côté vos réductions : à la semaine, au mois, regardez-les à la main.
 
-La limite de ce calcul, c'est qu'il ne connaît pas votre marché ce mois-ci. Si vos voisins n'ont pas bougé, 118 € se verra, et une nuit vide ne rapporte rien. Un prix ne se pose pas une fois pour toutes, il se suit, date par date. Ça prend du temps, mais ça se fait. Pour situer votre bien avant de m'écrire, le [simulateur de revenus Airbnb](/simulateur-locatif) part de votre commune et de sa typologie.
+La limite de ce calcul, c'est qu'il ne connaît pas votre marché ce mois-ci. Si vos voisins n'ont pas bougé, 118 € se verra, et une nuit vide ne rapporte rien. Un prix ne se pose pas une fois pour toutes, il se suit, date par date. Ça prend du temps, mais ça se fait. Pour situer votre bien, demandez-moi l'[audit chiffré de vos revenus Airbnb](/simulateur-locatif) : il part de votre commune et de sa typologie.
 
 ## Vérifiez votre versement en trois minutes
 

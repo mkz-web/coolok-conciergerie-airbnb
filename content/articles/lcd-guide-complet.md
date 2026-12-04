@@ -39,7 +39,7 @@ La location courte durée n'est pas interdite en France : elle est encadrée. Ce
 
 *Sources : loi n° 2024-1039, articles L324-1-1 du code du tourisme et L631-7 du code de la construction et de l'habitation, guide pratique 2025 du ministère de la Transition écologique. Vérifié le 3 septembre 2026 ; déclaration relue sur Légifrance le 19 octobre 2026.*
 
-Le socle national tient en quelques lignes ; tout le reste se joue en mairie. Avant d'acheter ou de basculer un bien, regardez la fourchette observée sur votre commune avec notre [simulateur de revenus Airbnb](/simulateur-locatif), puis faites vérifier votre cas par l'audit chiffré.
+Le socle national tient en quelques lignes ; tout le reste se joue en mairie. Avant d'acheter ou de basculer un bien, faites vérifier votre cas par notre [audit chiffré de revenus Airbnb](/simulateur-locatif), gratuit.
 
 ## La règle des 90 jours pour les locations courte durée
 

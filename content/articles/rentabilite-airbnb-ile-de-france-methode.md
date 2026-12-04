@@ -58,7 +58,7 @@ Chaque ligne porte son origine : mesure sourcée, ou hypothèse de travail à re
 
 Ce tableau compte la commission hors taxes et ne retire aucun frais de plateforme. Si vous ne récupérez pas la TVA, comptez 4 896 € de commission et 4 344 € de marge, soit 362 € par mois ; si la fourchette inclut des frais de plateforme, la marge baisse encore.
 
-Lecture. Il reste 5 160 € par an (4 344 € sans récupération de la TVA) pour payer la copropriété, la taxe foncière, l'assurance, l'énergie, le linge, la comptabilité et la provision pour casse. Sous ce seuil, le cashflow est positif. Au-dessus, il ne l'est pas. Pour trancher sur votre bien, il vous faut deux choses. Les revenus : notre [simulateur Airbnb](/simulateur-locatif) affiche ceux observés dans votre commune quand nous les avons publiés. Les charges : elles sont sur vos factures.
+Lecture. Il reste 5 160 € par an (4 344 € sans récupération de la TVA) pour payer la copropriété, la taxe foncière, l'assurance, l'énergie, le linge, la comptabilité et la provision pour casse. Sous ce seuil, le cashflow est positif. Au-dessus, il ne l'est pas. Pour trancher sur votre bien, il vous faut deux choses. Les revenus : notre [audit chiffré](/simulateur-locatif) les établit pour votre bien, sous 48 h. Les charges : elles sont sur vos factures.
 
 Le même T2 recalculé sur les prix réellement signés en 2025, avec les nuits d'octobre et de janvier et les règles de chaque commune du secteur, est détaillé dans notre article sur la [rentabilité d'un Airbnb au Val d'Europe](/blog/rentabilite-airbnb-val-d-europe).
 

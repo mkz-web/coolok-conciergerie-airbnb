@@ -187,4 +187,4 @@ La conciergerie documente l'état du logement entre chaque séjour, active les g
 
 ---
 
-**Votre bien, votre commune, vos chiffres.** Avant de choisir une conciergerie (la nôtre ou une autre), faites tourner notre [simulateur de revenus Airbnb](/simulateur-locatif) : quelques questions, deux minutes, et vous voyez la fourchette observée dans votre commune quand nous l'avons publiée, avant d'en discuter sur des bases réelles.
+**Votre bien, votre commune, vos chiffres.** Avant de choisir une conciergerie (la nôtre ou une autre), demandez notre [audit chiffré de revenus Airbnb](/simulateur-locatif) : quelques questions, deux minutes, et vous recevez sous 48 h les chiffres de votre bien, pour en discuter sur des bases réelles.

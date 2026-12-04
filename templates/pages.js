@@ -47,10 +47,18 @@ function mesurerActions(html, re) {
   return { avant: longueurTexte(html.slice(0, pos[0])), apres: longueurTexte(html.slice(pos[pos.length - 1])) };
 }
 
+// Titres d'audit (04/12/2026) : un petit mot (à, au, en, dans, le, la, les, et) reste attaché au mot qui suit, sinon
+// « à » finissait la ligne (« Faites chiffrer votre bien à / Chennevières-sur-Marne » à 768 px). Souder TOUS les espaces
+// d'un lieu long empêchait la coupure naturelle et le coupait au trait d'union (« Marne- / la-Vallée » à 360 px).
+const ESPACE_INSECABLE = String.fromCharCode(160);
+const RE_MOT_COURT = new RegExp('(^|[ ' + ESPACE_INSECABLE + '])(à|au|aux|en|dans|le|la|les|et) ', 'g');
+const souderMotsCourts = (s) => s.replace(RE_MOT_COURT, (m, a, b) => a + b + ESPACE_INSECABLE).replace(RE_MOT_COURT, (m, a, b) => a + b + ESPACE_INSECABLE);
+
 function rappelsAction(site, page) {
   const lieu = page.inName || 'à ' + page.name;
-  // Titre d'encart : lieu soudé en entier (espaces et traits d'union insécables), « Val- / de-Marne » se coupait à 360 px (04/12/2026).
-  const lieuSoude = lieu.replace(/ /g, String.fromCharCode(160)).replace(/-/g, String.fromCharCode(0x2011));
+  // Titre d'encart : un lieu court est soudé en entier, traits d'union compris (« Val- / de-Marne » se coupait à
+  // 360 px) ; un lieu long garde ses traits d'union sécables, sinon il déborderait de l'encart.
+  const lieuSoude = lieu.length <= 24 ? souderMotsCourts(lieu).replace(/-/g, String.fromCharCode(0x2011)) : souderMotsCourts(lieu);
   // « Posez votre question sur WhatsApp » passait sur deux lignes à 360 px une fois l'icône ajoutée (contrôle du 16/11/2026).
   const wa = { label: 'Écrivez-nous sur WhatsApp', href: site.org.whatsappUrl, style: 'ghost', icon: 'whatsapp' };
   const simu = { label: 'Demandez votre audit', href: '/simulateur-locatif', style: 'primary', icon: 'calc' };
@@ -154,7 +162,7 @@ function geoPage(site, page, data) {
   if ((page.faq || []).length) blocks.push({ type: 'faq', bg: 'white', h2: page.faqTitle || `Questions fréquentes sur la location courte durée ${page.inName || 'à ' + page.name}` });
   const rel = relatedLinks(page, data);
   if (rel.length) blocks.push({ type: 'links', bg: 'cream', h2: page.relatedTitle || (page.type === 'commune' ? 'Nos conciergeries autour ' + (/^[aeiouyàâéèêîïôûh]/i.test(page.name) ? "d'" : 'de ') + page.name : page.type === 'hub' ? 'Nos zones d\'intervention' : page.type === 'departement' ? 'Nos zones d\'intervention' : 'Les communes que nous couvrons'), items: rel, cols: 3 });
-  blocks.push(Object.assign({ type: 'cta', variant: 'dark' }, page.ctaBand || { h2: `Faites chiffrer votre bien ${(page.inName || 'à ' + page.name).replace(/ /g, String.fromCharCode(160))}`, text: 'Deux minutes pour décrire votre bien, puis un audit chiffré gratuit par le fondateur sous 48 h.', ctas: [site.defaultCta, { label: 'Discutez sur WhatsApp', href: site.org.whatsappUrl, style: 'ghost-light', icon: 'whatsapp' }] }));
+  blocks.push(Object.assign({ type: 'cta', variant: 'dark' }, page.ctaBand || { h2: `Faites chiffrer votre bien ${souderMotsCourts(page.inName || 'à ' + page.name)}`, text: 'Deux minutes pour décrire votre bien, puis un audit chiffré gratuit par le fondateur sous 48 h.', ctas: [site.defaultCta, { label: 'Discutez sur WhatsApp', href: site.org.whatsappUrl, style: 'ghost-light', icon: 'whatsapp' }] }));
   blocks.push({ type: 'articles', bg: 'white', limit: 3, h2: 'Pour aller plus loin' });
   const rythmes = rythmerActions(blocks, site, page, data);
   // Posé après le calcul du rythme des rappels, qu'il ne doit pas déplacer.

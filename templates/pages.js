@@ -49,6 +49,8 @@ function mesurerActions(html, re) {
 
 function rappelsAction(site, page) {
   const lieu = page.inName || 'à ' + page.name;
+  // Titre d'encart : lieu soudé en entier (espaces et traits d'union insécables), « Val- / de-Marne » se coupait à 360 px (04/12/2026).
+  const lieuSoude = lieu.replace(/ /g, String.fromCharCode(160)).replace(/-/g, String.fromCharCode(0x2011));
   // « Posez votre question sur WhatsApp » passait sur deux lignes à 360 px une fois l'icône ajoutée (contrôle du 16/11/2026).
   const wa = { label: 'Écrivez-nous sur WhatsApp', href: site.org.whatsappUrl, style: 'ghost', icon: 'whatsapp' };
   const simu = { label: 'Demandez votre audit', href: '/simulateur-locatif', style: 'primary', icon: 'calc' };
@@ -57,7 +59,7 @@ function rappelsAction(site, page) {
     { title: 'Parlez de votre projet directement au fondateur', text: 'Un appel de 30 minutes, gratuit, pour poser vos questions sur la réglementation locale et votre logement.', ctas: [{ label: 'Réservez un appel de 30 min', href: site.org.calendly, style: 'primary', icon: 'calendar' }, Object.assign({}, simu, { style: 'ghost' })] },
     { title: `Une question sur la location courte durée ${lieu} ?`, text: 'Réponse directe par WhatsApp ou au téléphone, sans démarchage.', ctas: [{ label: 'Écrivez-nous sur WhatsApp', href: site.org.whatsappUrl, style: 'primary', icon: 'whatsapp' }, { label: 'Appelez le ' + site.org.telephoneDisplay, href: 'tel:' + site.org.telephoneRaw, style: 'ghost', icon: 'phone' }] },
     // Quatrième rappel : une page à grands tableaux en porte quatre à 375 px (Val-de-Marne, 19/10/2026).
-    { title: `Votre audit chiffré ${lieu}`, text: 'Gratuit et sans engagement, réalisé par le fondateur sous 48 h.', ctas: [simu, { label: 'Contactez-nous', href: '/contact', style: 'ghost' }] },
+    { title: `Votre audit chiffré ${lieuSoude}`, text: 'Gratuit et sans engagement, réalisé par le fondateur sous 48 h.', ctas: [simu, { label: 'Contactez-nous', href: '/contact', style: 'ghost' }] },
   ];
 }
 
@@ -152,7 +154,7 @@ function geoPage(site, page, data) {
   if ((page.faq || []).length) blocks.push({ type: 'faq', bg: 'white', h2: page.faqTitle || `Questions fréquentes sur la location courte durée ${page.inName || 'à ' + page.name}` });
   const rel = relatedLinks(page, data);
   if (rel.length) blocks.push({ type: 'links', bg: 'cream', h2: page.relatedTitle || (page.type === 'commune' ? 'Nos conciergeries autour ' + (/^[aeiouyàâéèêîïôûh]/i.test(page.name) ? "d'" : 'de ') + page.name : page.type === 'hub' ? 'Nos zones d\'intervention' : page.type === 'departement' ? 'Nos zones d\'intervention' : 'Les communes que nous couvrons'), items: rel, cols: 3 });
-  blocks.push(Object.assign({ type: 'cta', variant: 'dark' }, page.ctaBand || { h2: `Faites chiffrer votre bien ${page.inName || 'à ' + page.name}`, text: 'Deux minutes pour décrire votre bien, puis un audit chiffré gratuit par le fondateur sous 48 h.', ctas: [site.defaultCta, { label: 'Discutez sur WhatsApp', href: site.org.whatsappUrl, style: 'ghost-light', icon: 'whatsapp' }] }));
+  blocks.push(Object.assign({ type: 'cta', variant: 'dark' }, page.ctaBand || { h2: `Faites chiffrer votre bien ${(page.inName || 'à ' + page.name).replace(/ /g, String.fromCharCode(160))}`, text: 'Deux minutes pour décrire votre bien, puis un audit chiffré gratuit par le fondateur sous 48 h.', ctas: [site.defaultCta, { label: 'Discutez sur WhatsApp', href: site.org.whatsappUrl, style: 'ghost-light', icon: 'whatsapp' }] }));
   blocks.push({ type: 'articles', bg: 'white', limit: 3, h2: 'Pour aller plus loin' });
   const rythmes = rythmerActions(blocks, site, page, data);
   // Posé après le calcul du rythme des rappels, qu'il ne doit pas déplacer.

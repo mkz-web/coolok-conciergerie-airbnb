@@ -36,7 +36,7 @@
    "variant": "info",
    "icon": "info",
    "title": "Un audit, pas une promesse",
-   "md": "L'audit part des prix observés dans votre commune, pas d'une promesse de revenus. Thierry y ajoute ce qu'un calcul automatique ignore : l'état du logement, la réglementation de votre commune et le nombre de nuits que vous voulez vous réserver. Il reste gratuit et sans engagement."
+   "md": "L'audit part des prix observés dans votre commune, pas d'une promesse de revenus. Thierry y ajoute ce que ces prix ne disent pas : l'état du logement, la réglementation de votre commune et le nombre de nuits que vous voulez vous réserver. Il reste gratuit et sans engagement."
   },
   {
    "type": "checklist",

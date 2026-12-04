@@ -1,18 +1,18 @@
 {
  "url": "/simulateur-locatif",
  "type": "simulateur",
- "title": "Simulateur Airbnb gratuit Île-de-France | Coolok",
- "description": "Estimez les revenus de votre logement en location courte durée en Île-de-France : fourchettes par commune en 2 minutes, puis un audit chiffré sous 48 h.",
- "h1": "Simulateur de revenus Airbnb en Île-de-France",
+ "title": "Audit de revenus Airbnb gratuit en Île-de-France | Coolok",
+ "description": "Décrivez votre logement en deux minutes : Thierry Moraldo, fondateur de Coolok, vous envoie sous 48 h un audit chiffré de ses revenus en courte durée.",
+ "h1": "Votre audit de revenus Airbnb, gratuit, sous 48 h",
  "image": "/assets/img/heros/simulateur.webp",
  "imageAlt": "Tablette affichant une estimation de revenus locatifs sur une table de jardin",
  "imageWidth": 1200,
  "imageHeight": 744,
  "hero": {
-  "eyebrow": "Simulateur gratuit",
-  "lead": "Quelques questions sur votre bien, sans adresse exacte : vous voyez immédiatement les revenus observés dans votre commune. L'adresse ne vous est demandée que pour l'audit chiffré du fondateur.",
+  "eyebrow": "Audit gratuit",
+  "lead": "Deux minutes pour décrire votre bien et dire où il se trouve : Thierry Moraldo, le fondateur, l'étudie lui-même et vous envoie un audit chiffré sous 48 h ouvrées. Gratuit, sans engagement.",
   "ctas": [
-   { "label": "Lancez la simulation", "href": "#simulateur", "style": "primary", "icon": "calc" },
+   { "label": "Décrivez votre bien", "href": "#simulateur", "style": "primary", "icon": "calc" },
    { "label": "Parlez directement à Thierry", "href": "https://calendly.com/contact-coolok/30min", "style": "secondary", "icon": "calendar" }
   ]
  },
@@ -21,12 +21,12 @@
    "type": "cards",
    "bg": "white",
    "h2": "D'où viennent les chiffres",
-   "intro": "Un simulateur qui ne dit pas d'où il tire ses données ne vaut rien. Voici les nôtres.",
+   "intro": "Un audit qui ne dit pas d'où il tire ses données ne vaut rien. Voici les nôtres.",
    "cols": 3,
    "items": [
     { "icon": "chart", "title": "Données de marché par commune", "text": "Fourchettes de prix par nuit, taux d'occupation et revenus mensuels observés sur les logements entiers de 26 communes : données AirDNA croisées avec les plateformes, mise à jour de juillet 2026." },
     { "icon": "target", "title": "Contrôle sur les plateformes", "text": "Nous recoupons ces fourchettes avec les prix réellement affichés sur Airbnb. Exemple relevé le 3 septembre 2026 pour sept nuits en octobre : 125 € par nuit à Serris, 112 € à Vincennes, 79 € à Fontainebleau, frais inclus." },
-    { "icon": "users", "title": "Puis un expert regarde votre bien", "text": "L'estimation automatique donne un ordre de grandeur communal. L'audit chiffré tient compte de votre logement, de sa capacité, de vos dates d'usage personnel et de la réglementation de votre commune." }
+    { "icon": "users", "title": "Puis le fondateur regarde votre bien", "text": "Les fourchettes de la commune donnent un ordre de grandeur. L'audit chiffré tient compte de votre logement, de sa capacité, de vos dates d'usage personnel et de la réglementation de votre commune." }
    ]
   },
   {
@@ -35,8 +35,8 @@
    "tight": true,
    "variant": "info",
    "icon": "info",
-   "title": "Ce que l'estimation ne dit pas",
-   "md": "Les fourchettes affichées sont des prix observés, pas une promesse de revenus. Elles ne tiennent pas compte de vos charges, de votre fiscalité, de l'état du logement ni du nombre de nuits que vous voulez vous réserver. C'est exactement le travail de l'audit chiffré, qui reste gratuit et sans engagement."
+   "title": "Un audit, pas une promesse",
+   "md": "L'audit part des prix observés dans votre commune, pas d'une promesse de revenus. Thierry y ajoute ce qu'un calcul automatique ignore : l'état du logement, la réglementation de votre commune et le nombre de nuits que vous voulez vous réserver. Il reste gratuit et sans engagement."
   },
   {
    "type": "checklist",
@@ -53,11 +53,11 @@
   }
  ],
  "faq": [
-  { "q": "Le simulateur est-il vraiment gratuit ?", "a": "Oui, l'estimation comme l'audit chiffré. Nous ne demandons ni carte bancaire ni engagement, et vous n'entrerez pas dans une séquence de démarchage : Thierry vous rappelle une fois, avec des chiffres." },
-  { "q": "Faut-il donner l'adresse exacte de mon bien ?", "a": "Pas pour l'estimation : la commune, la typologie et la capacité suffisent à un ordre de grandeur. Pour l'audit chiffré, oui : il porte sur votre logement, pas sur la commune en général. Thierry a donc besoin de l'adresse complète, du nombre de chambres et du nombre de salles de bain, demandés avant l'envoi de la demande." },
-  { "q": "Combien rapporte un T2 en location courte durée en Île-de-France ?", "a": "Cela dépend fortement de la commune. Sur les prix de liste relevés le 3 septembre 2026 pour sept nuits en octobre, la médiane des logements entiers, toutes tailles confondues, s'affichait à 125 € par nuit à Serris, 116 € à Versailles, 112 € à Vincennes et 81 € à Melun, frais inclus. Le simulateur vous donne la fourchette de revenus mensuels correspondante." },
-  { "q": "Vos chiffres tiennent-ils compte de la réglementation ?", "a": "L'estimation automatique, non : elle donne le marché. L'audit, oui : nous vérifions le régime de votre commune, parce qu'un plafond de nuits ou une autorisation de changement d'usage change complètement le calcul. Notre guide sur la [loi Le Meur](/blog/loi-le-meur) détaille le cadre national." },
-  { "q": "Que se passe-t-il si ma commune n'est pas dans la liste ?", "a": "Choisissez « Autre commune d'Île-de-France » et précisez son nom : nous n'avons pas publié de fourchette pour toutes les communes, mais nous savons faire l'estimation à la main. C'est Thierry qui s'en charge, sous 48 h ouvrées." }
+  { "q": "L'audit chiffré est-il vraiment gratuit ?", "a": "Oui. Nous ne demandons ni carte bancaire ni engagement, et vous n'entrerez pas dans une séquence de démarchage : Thierry vous rappelle une fois, avec des chiffres." },
+  { "q": "Faut-il donner l'adresse exacte de mon bien ?", "a": "Oui : l'audit porte sur votre logement, pas sur la commune en général. Thierry a besoin de l'adresse complète, du nombre de chambres et du nombre de salles de bain. Pour un premier ordre de grandeur sans adresse, chaque page commune du site affiche la fourchette de revenus observée." },
+  { "q": "Combien rapporte un T2 en location courte durée en Île-de-France ?", "a": "Cela dépend fortement de la commune. Sur les prix de liste relevés le 3 septembre 2026 pour sept nuits en octobre, la médiane des logements entiers, toutes tailles confondues, s'affichait à 125 € par nuit à Serris, 116 € à Versailles, 112 € à Vincennes et 81 € à Melun, frais inclus. Chaque page commune donne la fourchette de revenus mensuels correspondante, et l'audit la précise pour votre logement." },
+  { "q": "Vos chiffres tiennent-ils compte de la réglementation ?", "a": "Oui : avant de chiffrer, Thierry vérifie le régime de votre commune, parce qu'un plafond de nuits ou une autorisation de changement d'usage change complètement le calcul. Notre guide sur la [loi Le Meur](/blog/loi-le-meur) détaille le cadre national." },
+  { "q": "Que se passe-t-il si ma commune n'est pas dans la liste ?", "a": "Choisissez « Autre commune d'Île-de-France » et précisez son nom : nous n'avons pas publié de fourchette pour toutes les communes, mais Thierry fait l'audit de la même façon, sous 48 h ouvrées." }
  ],
  "keywords": ["simulateur airbnb", "simulateur airbnb gratuit", "estimation revenus airbnb", "combien rapporte un airbnb"]
 }

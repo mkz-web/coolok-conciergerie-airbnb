@@ -54,10 +54,10 @@
  ],
  "ctaBand": {
   "h2": "Trouvons la clientèle de votre logement",
-  "text": "Estimation en deux minutes, audit chiffré du fondateur sous 48 h, sans engagement.",
+  "text": "Deux minutes pour décrire votre bien, audit chiffré du fondateur sous 48 h, sans engagement.",
   "ctas": [
    {
-    "label": "Estimez vos revenus",
+    "label": "Demandez votre audit",
     "href": "/simulateur-locatif",
     "style": "primary",
     "icon": "calc"

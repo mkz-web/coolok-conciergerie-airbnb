@@ -20,7 +20,7 @@
   // Barre d'actions du téléphone : masquée tant que le héros, qui porte déjà ces actions, est à l'écran
   // (à 360 px elle recouvrait les boutons du premier écran, lecture des captures du 16/11/2026).
   var barre = $('.sticky-cta');
-  // Le haut des guides est un .article-hero, qui porte lui aussi « Estimez vos revenus » (lecture du 16/11/2026, second lot).
+  // Le haut des guides est un .article-hero, qui porte lui aussi « Demandez votre audit » (lecture du 16/11/2026, second lot).
   var hero = $('.hero') || $('.article-hero');
   // Seulement si le héros porte un bouton : sans lui (mentions légales, plan du site), la barre est la seule action du premier écran.
   if (barre && hero && hero.querySelector('.btn') && 'IntersectionObserver' in window) {
@@ -89,21 +89,24 @@
     var autre = $('.sim-autre', form);
     // Un événement par étape atteinte, une fois par visite : GA4 mesure où l'on décroche, sur le site comme sur les
     // pages de campagne (depuis le 25/11/2026 ; avant, seules les pages de campagne le faisaient).
-    // Pages de campagne seulement (data-suivi) : Meta reçoit ViewContent (estimation vue), signal d'optimisation tant
-    // que les Lead sont trop rares (environ 50 par semaine et par ensemble de publicités).
+    // Depuis le 04/12/2026 (demande de Thierry : « le tunnel est beaucoup trop long »), deux étapes : le bien, puis
+    // l'adresse et les coordonnées. L'estimation n'est plus affichée ; simulateur_estimation n'est plus envoyé.
+    // Pages de campagne seulement (data-suivi) : Meta reçoit ViewContent, signal d'optimisation tant que les Lead sont
+    // trop rares (environ 50 par semaine et par ensemble de publicités) ; il part désormais à l'arrivée sur le
+    // formulaire, avec le même nom de contenu qu'avant pour ne rien changer aux réglages de la campagne.
     // gtag et fbq n'existent qu'après consentement.
     var suivi = sim.getAttribute('data-suivi');
     var signales = {};
     function signaler(n) {
-      if (signales[n] || (n !== 2 && n !== 3)) return;
+      if (signales[n] || n !== 2) return;
       signales[n] = true;
-      var nom = n === 2 ? 'simulateur_estimation' : 'simulateur_formulaire';
+      var nom = 'simulateur_formulaire';
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({ event: nom, suivi: suivi || 'site' });
       if (typeof window.gtag === 'function') window.gtag('event', nom, { suivi: suivi || 'site' });
       if (suivi && typeof window.fbq === 'function') {
-        if (n === 2) window.fbq('track', 'ViewContent', { content_name: 'estimation' });
-        else window.fbq('trackCustom', 'FormulaireAudit');
+        window.fbq('track', 'ViewContent', { content_name: 'estimation' });
+        window.fbq('trackCustom', 'FormulaireAudit');
       }
     }
     function go(n) {
@@ -132,43 +135,17 @@
         html.style.scrollBehavior = avant;
       }
       var first = $('input:not([type=hidden]),select,textarea', steps[n - 1]);
-      if (first && n !== 2) first.focus({ preventScroll: true });
+      if (first) first.focus({ preventScroll: true });
     }
-    function range(s) {
-      var m = String(s || '').replace(/\s/g, '').match(/(\d+)[^\d]+(\d+)/);
-      return m ? [Number(m[1]), Number(m[2])] : null;
-    }
-    function fmt(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+    // La fourchette de la commune n'est plus montrée au visiteur, mais elle part toujours dans le champ caché
+    // « estimation » : Thierry la retrouve dans la table et l'e-mail du lead pour préparer l'audit.
     function estimate() {
       var slug = select.value;
       var c = null;
       for (var i = 0; i < communes.length; i++) if (communes[i].s === slug) c = communes[i];
-      var out = function (k, v) { var el = $('[data-out="' + k + '"]', sim); if (el) el.textContent = v; };
       var chambres = Number($('select[name="chambres"]', form).value);
       var type = $('select[name="type_bien"]', form).value;
-      var hint = '';
-      if (!c) {
-        out('commune', autre && !autre.hidden ? ($('input[name="commune_autre"]', form).value || 'votre commune') : 'votre commune');
-        out('revenu', 'Estimation sur audit');
-        out('prix', 'à établir');
-        out('occ', 'à établir');
-        hint = 'Nous n\'avons pas encore publié de fourchette pour cette commune : Thierry vous fait l\'estimation lui-même sous 48 h.';
-        out('hint', hint);
-        out('source', '');
-        $('input[name="estimation"]', form).value = 'hors base';
-        return;
-      }
-      var r = range(c.r);
-      out('commune', c.n);
-      out('revenu', r ? 'de ' + fmt(r[0]) + ' à ' + fmt(r[1]) + ' € par mois' : c.r);
-      out('prix', c.p || 'n.c.');
-      out('occ', c.o || 'n.c.');
-      if (chambres >= 3 || type === 'maison') hint = 'Un logement de cette taille se situe le plus souvent dans le haut de la fourchette, parfois au-delà lorsque la demande familiale est forte.';
-      else if (chambres === 0) hint = 'Un studio se situe le plus souvent dans le bas de la fourchette, avec un taux d\'occupation élevé.';
-      else hint = 'Un logement d\'une ou deux chambres se situe le plus souvent au milieu de la fourchette.';
-      out('hint', hint);
-      out('source', 'Fourchettes observées par Coolok sur les logements entiers de ' + c.n + ' (données de marché AirDNA croisées avec les plateformes, mise à jour 2026). Estimation indicative, hors charges et commission.');
-      $('input[name="estimation"]', form).value = c.n + ' : ' + (c.r || '') + ' (' + type + ', ' + chambres + ' ch.)';
+      $('input[name="estimation"]', form).value = c ? c.n + ' : ' + (c.r || '') + ' (' + type + ', ' + chambres + ' ch.)' : 'hors base';
     }
     // « Autre commune » : le nom devient obligatoire dès que le champ est affiché.
     function syncAutre() {
@@ -214,7 +191,7 @@
     });
     $$('[data-prev]', form).forEach(function (b) { b.addEventListener('click', function () { go(Number(b.getAttribute('data-prev'))); }); });
     form.addEventListener('submit', function (e) {
-      if (!valide(steps[2])) e.preventDefault();
+      if (!valide(steps[steps.length - 1])) e.preventDefault();
     }, true);
   }
 

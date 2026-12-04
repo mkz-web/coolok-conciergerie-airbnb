@@ -544,7 +544,7 @@ for (const page of allPages) {
   }
   for (const m of html.matchAll(RE_LIBELLE_ACTION)) {
     const t = droites(stripTags(m[1] || m[2] || '')).replace(/\s+/g, ' ').trim();
-    if (INFINITIF_ACTION.test(t)) err(page.url, `libellé d'action à l'infinitif, l'écrire à l'impératif (« Estimez vos revenus ») : « ${t.slice(0, 60)} »`);
+    if (INFINITIF_ACTION.test(t)) err(page.url, `libellé d'action à l'infinitif, l'écrire à l'impératif (« Demandez votre audit ») : « ${t.slice(0, 60)} »`);
   }
   // Un objet interpolé dans une chaîne est un défaut de génération, jamais un contenu voulu (17 pages le 03/09/2026).
   if (mainText.includes('[object Object]')) err(page.url, 'valeur non convertie en texte : « [object Object] »');

@@ -34,7 +34,7 @@
   "text": "Posez-la directement au fondateur : réponse sous 24 h ouvrées, chiffres à l'appui.",
   "ctas": [
    { "label": "Contactez-nous", "href": "/contact", "style": "primary" },
-   { "label": "Estimez vos revenus", "href": "/simulateur-locatif", "style": "ghost-light", "icon": "calc" }
+   { "label": "Demandez votre audit", "href": "/simulateur-locatif", "style": "ghost-light", "icon": "calc" }
   ]
  }
 }

@@ -53,7 +53,7 @@ function btn(c, cls) {
   if (!c) return '';
   const style = c.style || 'primary';
   const ext = /^https?:/.test(c.href || '');
-  return `<a class="btn btn-${esc(style)}${cls ? ' ' + cls : ''}" href="${esc(c.href)}"${ext ? ' rel="noopener" target="_blank"' : ''}>${c.icon ? ic(c.icon) : ''}<span>${esc(c.label).replace(/^(Estimez vos revenus)( (?:à|au|en(?! attendant)|dans) .+)$/, '$1<span class="btn-lieu">$2</span>')}</span></a>`;
+  return `<a class="btn btn-${esc(style)}${cls ? ' ' + cls : ''}" href="${esc(c.href)}"${ext ? ' rel="noopener" target="_blank"' : ''}>${c.icon ? ic(c.icon) : ''}<span>${esc(c.label).replace(/^(Demandez votre audit)( (?:à|au|en|dans) .+)$/, '$1<span class="btn-lieu">$2</span>')}</span></a>`;
 }
 
 function sectionOpen(block, cls) {
@@ -244,24 +244,19 @@ B.simulateur = (b, ctx) => {
   const nom = b.nomFacultatif ? '<label>Nom (facultatif)<input type="text" name="nom" autocomplete="family-name"></label>' : '<label>Nom<input type="text" name="nom" required autocomplete="family-name"></label>';
   const alt = b.alt ? `\n  <p class="sim-alt">${inline(b.alt.text)} <a href="${esc(b.alt.href)}" rel="noopener" target="_blank">${inline(b.alt.label)}</a></p>` : '';
   return `${sectionOpen(b, 'simulateur-section')}<div class="sim${b.compact ? ' sim-compact' : ''}" id="simulateur"${b.suivi ? ` data-suivi="${esc(b.suivi)}"` : ''} data-communes='${esc(JSON.stringify(communes))}'>
-  <ol class="sim-progress" aria-label="Étapes"><li class="is-active" data-step="1"><span>1</span> Votre bien</li><li data-step="2"><span>2</span> Estimation</li><li data-step="3"><span>3</span> Votre audit chiffré</li></ol>
+  <ol class="sim-progress" aria-label="Étapes"><li class="is-active" data-step="1"><span>1</span> Votre bien</li><li data-step="2"><span>2</span> Votre audit chiffré</li></ol>
   <form class="lead-form sim-form" method="post" action="/api/lead" data-kind="simulateur" novalidate>
     <input type="hidden" name="kind" value="simulateur"><input type="hidden" name="page" value="${esc(ctx.page.leadPage || ctx.page.url)}"><input type="hidden" name="estimation" value=""><input type="hidden" name="duree" value=""><div class="hp" aria-hidden="true"><label>Site web<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-    <fieldset class="sim-step" data-step="1"><legend>Étape 1 sur 3 : votre bien</legend>
+    <fieldset class="sim-step" data-step="1"><legend>Étape 1 sur 2 : votre bien</legend>
       <label>Commune du bien<select name="commune" required><option value="">Choisissez</option>${options}<option value="autre">Autre commune d'Île-de-France</option></select></label>
       <label class="sim-autre" hidden>Précisez la commune<input type="text" name="commune_autre" autocomplete="address-level2"></label>
       <div class="form-row"><label>Type de bien<select name="type_bien" required><option value="appartement">Appartement</option><option value="maison">Maison</option></select></label><label>Surface (m²)<input type="number" name="surface" required min="9" max="600" inputmode="numeric"></label></div>
       <div class="form-row"><label>Chambres<select name="chambres" required><option value="">Choisissez</option><option value="0">Studio, sans chambre</option><option value="1">1 chambre</option><option value="2">2 chambres</option><option value="3">3 chambres</option><option value="4">4 chambres</option><option value="5">5 chambres et plus</option></select></label><label>Salles de bain<select name="salles_de_bain" required><option value="">Choisissez</option><option value="1">1 salle de bain</option><option value="2">2 salles de bain</option><option value="3">3 salles de bain</option><option value="4">4 salles de bain et plus</option></select></label></div>
       <label>Voyageurs maximum<select name="couchages" required><option value="2" selected>2</option><option value="4">4</option><option value="6">6</option><option value="8">8 et plus</option></select></label>
       <label>Situation actuelle<select name="situation" required><option value="vide">Le bien est vide ou en achat</option><option value="airbnb-solo">Déjà loué en courte durée, en solo</option><option value="conciergerie">Déjà confié à une autre conciergerie</option><option value="classique">Loué en location classique</option><option value="secondaire">Résidence secondaire que j'utilise parfois</option></select></label>
-      <button class="btn btn-primary btn-lg" type="button" data-next="2">Découvrez votre estimation</button>
+      <button class="btn btn-primary btn-lg" type="button" data-next="2">Passez à votre audit chiffré</button>
     </fieldset>
-    <fieldset class="sim-step" data-step="2" hidden><legend>Étape 2 sur 3 : votre estimation indicative</legend>
-      <div class="sim-result" aria-live="polite"><p class="sim-result-title">Revenus mensuels observés à <span data-out="commune"></span></p><p class="sim-result-value" data-out="revenu"></p><ul class="sim-result-details"><li>Prix par nuit observé : <strong data-out="prix"></strong></li><li>Taux d'occupation observé : <strong data-out="occ"></strong></li><li data-out="hint"></li></ul><p class="sim-result-note" data-out="source"></p></div>
-      <p class="sim-help">Cette fourchette est celle des logements entiers de la commune, toutes typologies confondues. Un audit chiffré tient compte de votre bien précis, de la réglementation de votre commune et de vos dates d'usage personnel.</p>
-      <div class="cta-row"><button class="btn btn-primary btn-lg" type="button" data-next="3">Recevez votre audit chiffré gratuit</button><button class="btn btn-ghost" type="button" data-prev="1">Modifiez votre bien</button></div>
-    </fieldset>
-    <fieldset class="sim-step" data-step="3" hidden><legend>Étape 3 sur 3 : le logement et vos coordonnées</legend>
+    <fieldset class="sim-step" data-step="2" hidden><legend>Étape 2 sur 2 : le logement et vos coordonnées</legend>
       ${preuve}<p class="sim-adresse-titre">Adresse du logement à auditer</p>
       <div class="form-row form-row-adresse"><label>Numéro<input type="text" name="numero" required maxlength="12" pattern="[0-9]{1,4}( ?([Bb][Ii][Ss]|[Tt][Ee][Rr]|[Qq][Uu][Aa][Tt][Ee][Rr]|[A-Za-z]))?" title="Numéro de rue du logement, par exemple 12 ou 12 bis" autocomplete="off" placeholder="12"></label><label>Rue et code postal<input type="text" name="adresse" required minlength="5" maxlength="200" title="Rue et code postal du logement" autocomplete="off" placeholder="rue de la Gare, 77700 Serris"></label></div>
       <div class="form-row"><label>Prénom<input type="text" name="prenom" required autocomplete="given-name"></label>${nom}</div>
@@ -270,10 +265,10 @@ B.simulateur = (b, ctx) => {
       <label class="consent"><input type="checkbox" name="consent" required> <span>J'accepte que Coolok me recontacte pour cet audit (<a href="/mentions-legales#donnees-personnelles">données personnelles</a>).</span></label>
       <button class="btn btn-primary btn-lg" type="submit">Recevez votre audit sous 48 h</button>
       <p class="form-note">Audit réalisé par Thierry Moraldo, fondateur de Coolok. Gratuit, sans engagement, sans démarchage.</p>
-      <p class="cta-inline"><button class="btn btn-ghost btn-sm" type="button" data-prev="2">Retour</button></p>
+      <p class="cta-inline"><button class="btn btn-ghost btn-sm" type="button" data-prev="1">Retour</button></p>
     </fieldset>
   </form>${alt}
-  <noscript><p class="callout callout-info">Le simulateur interactif demande JavaScript. Vous pouvez aussi <a href="/contact">nous écrire</a> ou appeler le ${esc(ctx.site.org.telephoneDisplay)} : nous faisons l'estimation avec vous.</p></noscript>
+  <noscript><p class="callout callout-info">Le simulateur interactif demande JavaScript. Vous pouvez aussi <a href="/contact">nous écrire</a> ou appeler le ${esc(ctx.site.org.telephoneDisplay)} : Thierry fait l'audit avec vous.</p></noscript>
 </div>${sectionClose}`;
 };
 

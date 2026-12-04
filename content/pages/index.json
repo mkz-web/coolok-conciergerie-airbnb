@@ -20,7 +20,7 @@
    "h2": "Coolok en trois phrases",
    "narrow": true,
    "md": "Coolok Services est une conciergerie de meublés de tourisme basée à Joinville-le-Pont, dans le Val-de-Marne, fondée par Thierry Moraldo, investisseur immobilier depuis plus de dix ans. Nous proposons les meilleurs services pour que votre logement excelle sur Airbnb et Booking.com, dans les huit départements d'Île-de-France, avec un ancrage fort autour de Disneyland Paris et du Val d'Europe, dans le Val-de-Marne et à Versailles.\n\nUne seule offre, tout compris : nous prenons 20 % HT des revenus que votre logement encaisse réellement. Pas de forfait mensuel, pas de frais d'installation, pas d'option facturée en cours de route. Tous nos clients sont Superhôtes sur Airbnb.",
-   "cta": { "label": "Estimez vos revenus", "href": "/simulateur-locatif", "style": "primary", "icon": "calc" },
+   "cta": { "label": "Demandez votre audit", "href": "/simulateur-locatif", "style": "primary", "icon": "calc" },
    "cta2": { "label": "Découvrez Coolok et son fondateur", "href": "/qui-sommes-nous", "style": "ghost" }
   },
   {
@@ -66,7 +66,7 @@
    "intro": "Studios en bord de Marne, maisons familiales près des parcs, appartements d'architecte : chaque bien a sa clientèle.",
    "limit": 4,
    "cta": { "label": "Parcourez tous les logements", "href": "/logements", "style": "secondary" },
-   "cta2": { "label": "Estimez vos revenus", "href": "/simulateur-locatif", "style": "primary" }
+   "cta2": { "label": "Demandez votre audit", "href": "/simulateur-locatif", "style": "primary" }
   },
   { "type": "testimonials", "bg": "white", "intro": "Six avis publics laissés par des propriétaires que nous accompagnons." },
   { "type": "pricing", "bg": "cream", "note": "Le ménage est facturé au voyageur selon la typologie du logement. Aucun frais d'entrée, aucun forfait mensuel." },
@@ -111,14 +111,14 @@
    "h2": "Combien votre bien peut-il vous rapporter ?",
    "text": "Deux minutes pour l'estimation, 48 heures pour l'audit chiffré du fondateur. Gratuit, sans engagement, sans démarchage.",
    "ctas": [
-    { "label": "Estimez vos revenus", "href": "/simulateur-locatif", "style": "primary", "icon": "calc" },
+    { "label": "Demandez votre audit", "href": "/simulateur-locatif", "style": "primary", "icon": "calc" },
     { "label": "Réservez un appel de 30 min", "href": "https://calendly.com/contact-coolok/30min", "style": "ghost-light", "icon": "calendar" }
    ]
   }
  ],
  "faq": [
   { "q": "Combien coûte une conciergerie Airbnb chez Coolok ?", "a": "Une commission unique de **20 % HT** des revenus encaissés. Nous sommes payés au résultat : pas de revenus, pas de commission. Le ménage est facturé au voyageur selon la typologie du logement. Sur 17 conciergeries actives en France qui publient leur tarif, relevées le 4 novembre 2026, les taux vont de 12 à 30 %, et 10 affichent 20 %. Notre grille complète est sur la page [tarifs](/tarifs)." },
-  { "q": "Combien mon logement peut-il rapporter en location courte durée ?", "a": "Cela dépend de votre commune, de la taille du bien et de son emplacement. À titre de repère, le prix de liste médian d'un logement entier relevé sur Airbnb le 3 septembre 2026 pour sept nuits en octobre était de 125 € par nuit à Serris, 112 € à Vincennes, 79 € à Fontainebleau, frais inclus. Le [simulateur Airbnb](/simulateur-locatif) vous donne une photographie du marché en deux minutes, puis Thierry vous envoie un audit chiffré sous 48 h." },
+  { "q": "Combien mon logement peut-il rapporter en location courte durée ?", "a": "Cela dépend de votre commune, de la taille du bien et de son emplacement. À titre de repère, le prix de liste médian d'un logement entier relevé sur Airbnb le 3 septembre 2026 pour sept nuits en octobre était de 125 € par nuit à Serris, 112 € à Vincennes, 79 € à Fontainebleau, frais inclus. Décrivez votre bien en deux minutes dans le [formulaire d'audit](/simulateur-locatif) : Thierry vous envoie un audit chiffré sous 48 h." },
   { "q": "Sur quelles plateformes diffusez-vous mon logement ?", "a": "Airbnb et Booking.com, qui concentrent l'essentiel de la demande en Île-de-France, avec des calendriers synchronisés pour éviter toute double réservation. La grille de prix est ajustée en temps réel à partir des données de marché de votre commune." },
   { "q": "Puis-je continuer à utiliser mon logement quand je veux ?", "a": "Oui. Vous avez accès aux dates disponibles dans le calendrier partagé et nous nous occupons du reste. Prévenez-nous simplement en amont pour faire le nécessaire à temps." },
   { "q": "Quelle est la durée d'engagement ?", "a": "Le contrat court sur douze mois, le temps d'une saison complète : c'est la durée nécessaire pour construire l'historique de réservations et les avis qui font monter en puissance une annonce. Vous gardez le contrôle de votre activité en toute sérénité, nous optimisons vos revenus." },

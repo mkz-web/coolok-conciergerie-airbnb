@@ -209,6 +209,18 @@
     if (typeof window.gtag === 'function') window.gtag('event', 'contact_telephone', { transport_type: 'beacon' });
   });
 
+  // Bouton d'action d'un guide (05/12/2026) : data-cta vaut « famille:emplacement » (reglementation, rentabilite, tarifs
+  // ou autre ; haut, corps, fin, cote ou auteur), posé par le gabarit des articles. Mesure quelle promesse fait cliquer.
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-cta]') : null;
+    if (!a) return;
+    var parts = String(a.getAttribute('data-cta')).split(':');
+    var params = { type_article: parts[0] || '', emplacement: parts[1] || '', libelle: (a.textContent || '').trim().slice(0, 60), transport_type: 'beacon' };
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: 'cta_article', type_article: params.type_article, emplacement: params.emplacement });
+    if (typeof window.gtag === 'function') window.gtag('event', 'cta_article', params);
+  });
+
   // Liens sortants : rel noopener
   $$('a[target="_blank"]').forEach(function (a) { if (!/noopener/.test(a.rel)) a.rel = (a.rel + ' noopener').trim(); });
 })();

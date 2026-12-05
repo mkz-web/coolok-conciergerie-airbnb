@@ -225,6 +225,19 @@ Une campagne publicitaire atterrit sur un sous-domaine dédié, jamais sur une p
 
 Le bloc `articles` (`templates/blocks.js`) affiche trois guides sur la plupart des pages. Il prend d'abord les adresses de `guidesPrioritaires` (`content/site.json`), puis les autres par date de publication : le troisième emplacement revient au dernier paru. Sans cette liste, chaque publication retirait les liens d'une cinquantaine de pages au guide le plus ancien des trois. Changer de guide prioritaire est donc une décision de maillage : recompter les pages sources de chaque guide avant et après.
 
+## Boutons d'action des guides, par famille
+
+Depuis le 5 décembre 2026, les boutons des guides ne disent plus tous « Demandez votre audit » : chaque famille (champ `category` du frontmatter) met en avant le point qui distingue Coolok pour ce lecteur. La table `ACTIONS_ARTICLE` de `templates/pages.js` donne le libellé et trois formulations (encart du corps, encart de fin, colonne de côté), jamais identiques dans une même page.
+
+| Catégorie | Libellé | Clé de mesure |
+|---|---|---|
+| Réglementation | Faites vérifier votre commune | `reglementation` |
+| Rentabilité et investissement | Faites chiffrer votre bien | `rentabilite` |
+| Tarifs et contrat | Comparez avec notre audit | `tarifs` |
+| Toute autre catégorie | Demandez votre audit | `autre` |
+
+Tous mènent au simulateur, comme avant. Trois emplacements gardent un libellé court, mesuré : le bandeau sombre du bas et le lien de l'encadré auteur disent « Demandez votre audit » (l'encadré fait 181 px de large à 360 px et coupait « Faites vérifier votre commune » sur deux lignes), et la colonne de côté des guides de règles dit « Faites-la vérifier » (258 px à 1 280 px). Tout libellé neuf se mesure dans ces deux colonnes. Les titres des encarts soudent leur dernier mot et leur ponctuation finale (`souderTitre`), pour qu'aucun « projet ? » ne reste seul en fin de ligne. Chaque bouton porte `data-cta="clé:emplacement"` (`haut`, `corps`, `fin`, `cote`, `auteur`, `bandeau`), et `assets/js/site.js` envoie l'événement GA4 `cta_article` avec `type_article` et `emplacement`, déclarés en dimensions personnalisées de la propriété (une dimension ne vaut que pour les événements reçus après sa déclaration). Une nouvelle catégorie d'article garde l'action par défaut tant qu'elle n'entre pas dans la table. Contrôle par l'effet : `node _build/cta-articles-2026-12-05/controler-cta-articles.js <dist> content/articles` (dossier du projet, hors dépôt), code 0 attendu.
+
 ## Barre « Résumer avec l'IA » des guides
 
 Chaque guide porte, au-dessus de « L'essentiel », une rangée de trois liens : Claude, ChatGPT, Perplexity (`barreIa()` dans `templates/pages.js`, depuis le 1er novembre 2026). Chacun ouvre l'assistant avec une invite qui contient l'adresse canonique du guide ; l'assistant va lire la page et la cite.

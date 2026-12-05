@@ -53,7 +53,8 @@ function btn(c, cls) {
   if (!c) return '';
   const style = c.style || 'primary';
   const ext = /^https?:/.test(c.href || '');
-  return `<a class="btn btn-${esc(style)}${cls ? ' ' + cls : ''}" href="${esc(c.href)}"${ext ? ' rel="noopener" target="_blank"' : ''}>${c.icon ? ic(c.icon) : ''}<span>${esc(c.label).replace(/^(Demandez votre audit)( (?:à|au|en|dans) .+)$/, '$1<span class="btn-lieu">$2</span>')}</span></a>`;
+  // c.suivi : « type:emplacement » d'un bouton d'article, lu par site.js pour l'événement GA4 cta_article.
+  return `<a class="btn btn-${esc(style)}${cls ? ' ' + cls : ''}" href="${esc(c.href)}"${ext ? ' rel="noopener" target="_blank"' : ''}${c.suivi ? ` data-cta="${esc(c.suivi)}"` : ''}>${c.icon ? ic(c.icon) : ''}<span>${esc(c.label).replace(/^(Demandez votre audit)( (?:à|au|en|dans) .+)$/, '$1<span class="btn-lieu">$2</span>')}</span></a>`;
 }
 
 function sectionOpen(block, cls) {

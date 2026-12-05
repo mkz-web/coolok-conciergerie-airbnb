@@ -305,6 +305,59 @@ function departArticle(page, tldr) {
 // page de connexion dès qu'une invite arrive par l'URL, mesuré dans deux navigateurs, et rien ne garantit que
 // l'invite revienne après connexion.
 // La barre est du chrome, pas du contenu : build.js la retire du texte des fichiers llms et de l'index de l'assistant.
+// Action propre à chaque famille de guides (05/12/2026) : jusque-là, tous les boutons des articles disaient
+// « Demandez votre audit ». Chaque famille met en avant le point qui distingue Coolok pour ce lecteur : la règle de la commune
+// vérifiée pendant l'audit (accueil : « la réglementation de votre commune » ; /services : logements refusés quand la
+// règle ne permet pas de les exploiter), le chiffrage du bien, un audit à poser à côté des autres devis. Tous mènent
+// au simulateur, comme avant. La clé part dans l'événement GA4 cta_article (site.js).
+// Une catégorie absente de la table garde l'action par défaut (les textes d'avant ce lot).
+// Trois formulations par famille : l'encart du corps, celui de fin et la colonne de côté ne disent jamais la même
+// chose mot pour mot (un encart identique deux fois dans la page est un bloc répété, vu au contrôle du 05/12/2026).
+const ACTIONS_ARTICLE = {
+  'Réglementation': {
+    cle: 'reglementation', label: 'Faites vérifier votre commune',
+    corps: ['Votre commune autorise-t-elle votre projet ?', 'Pendant l\'audit gratuit, le fondateur vérifie la règle de votre commune et vous dit, avant toute signature, si votre logement peut être loué.'],
+    fin: ['Avant d\'investir, la règle de votre commune', 'Décrivez votre logement en deux minutes : le fondateur vous rappelle sous 48 h avec la règle qui s\'applique chez vous et ce qu\'il faut préparer.'],
+    cote: ['Et dans votre commune ?', 'La règle vérifiée pendant un audit gratuit, sous 48 h.'],
+    // La colonne de côté fait 258 px à 1 280 px : le libellé complet y passait sur deux lignes (CMP-09, 05/12/2026).
+    labelCote: 'Faites-la vérifier',
+  },
+  'Rentabilité et investissement': {
+    cle: 'rentabilite', label: 'Faites chiffrer votre bien',
+    corps: ['Combien rapporterait votre bien ?', 'Décrivez votre bien en deux minutes : le fondateur vous envoie un audit chiffré sous 48 h, gratuit.'],
+    fin: ['Vous avez un bien en tête ?', 'Le fondateur, investisseur immobilier depuis plus de dix ans, chiffre votre logement réel sous 48 h, gratuitement.'],
+    cote: ['Combien rapporte votre bien ?', 'Un audit chiffré de votre logement réel, sous 48 h.'],
+  },
+  'Tarifs et contrat': {
+    cle: 'tarifs', label: 'Comparez avec notre audit',
+    corps: ['Un devis de conciergerie à comparer ?', 'Décrivez votre bien : le fondateur vous rappelle sous 48 h avec un audit chiffré gratuit, à poser à côté de vos autres devis.'],
+    fin: ['Comparez sur pièces', '20 % HT des revenus encaissés, après frais des plateformes : demandez notre audit chiffré et posez-le à côté des autres devis.'],
+    cote: ['Un devis à comparer ?', 'Notre audit chiffré gratuit, sous 48 h, à poser à côté des autres.'],
+  },
+};
+const ACTION_ARTICLE_DEFAUT = {
+  cle: 'autre', label: 'Demandez votre audit',
+  corps: ['Combien rapporterait votre bien ?', 'Décrivez votre bien en deux minutes : le fondateur vous envoie un audit chiffré sous 48 h.'],
+  fin: ['Vous avez un bien en tête ?', 'Décrivez votre bien en deux minutes : le fondateur vous envoie un audit chiffré sous 48 h, gratuit.'],
+  cote: ['Combien rapporte votre bien ?', 'Un audit chiffré de votre logement, sous 48 h.'],
+};
+// Les deux derniers mots d'un titre d'encart restent ensemble, et un petit mot reste attaché au suivant : à 360 px,
+// « projet ? » finissait seul sur sa ligne et « à » terminait une ligne (lecture des captures, 05/12/2026).
+// La ponctuation finale se détache d'abord : une seule expression gourmande soudait le seul « ? » (« projet ? » restait
+// seul à 360 px, lecture des captures de la passe apres3).
+function souderTitre(t) {
+  const m = souderMotsCourts(t).match(/^(.*?)(?: ([?!:;]))?$/);
+  // Un dernier groupe déjà soudé (« à comparer ») ne s'attache pas en plus au mot d'avant : « conciergerie à comparer »
+  // d'un bloc laissait « Un devis de » seul sur sa ligne à 360 px (passe apres4).
+  const dernier = m[1].slice(m[1].lastIndexOf(' ') + 1);
+  const base = dernier.indexOf(ESPACE_INSECABLE) >= 0 ? m[1] : m[1].replace(/ (?=[^ ]*$)/, ESPACE_INSECABLE);
+  return base + (m[2] ? ESPACE_INSECABLE + m[2] : '');
+}
+function actionArticle(page) {
+  const a = ACTIONS_ARTICLE[page.category] || ACTION_ARTICLE_DEFAUT;
+  return Object.assign({}, a, { corps: [souderTitre(a.corps[0]), a.corps[1]], fin: [souderTitre(a.fin[0]), a.fin[1]], cote: [souderTitre(a.cote[0]), a.cote[1]] });
+}
+
 const ASSISTANTS_IA = [
   ['Claude', (q) => `https://claude.ai/new?q=${q}`],
   ['ChatGPT', (q) => `https://chatgpt.com/?q=${q}`, 'noopener noreferrer nofollow'],
@@ -322,8 +375,9 @@ function insertMidCtas(html, site, page, depart) {
   const parts = html.split(/(?=<h2 |<h3 |<h4 |<p>|<ul>|<ol>|<blockquote>|<div class="table-wrap">)/);
   let acc = depart || 0;
   const out = [];
+  const action = actionArticle(page);
   const ctas = page.midCtas || [
-    { title: 'Combien rapporterait votre bien ?', text: 'Décrivez votre bien en deux minutes : le fondateur vous envoie un audit chiffré sous 48 h.', label: 'Demandez votre audit', href: '/simulateur-locatif' },
+    { title: action.corps[0], text: action.corps[1], label: action.label, href: '/simulateur-locatif', suivi: `${action.cle}:corps` },
     { title: 'Une question sur votre situation ?', text: 'Réponse directe, sans démarchage.', label: 'Écrivez-nous sur WhatsApp', href: site.org.whatsappUrl },
     // Troisième et quatrième rappels, repris des pages géographiques : un guide long en porte
     // jusqu'à quatre à 375 px, et deux encarts identiques dans une page sont un bloc répété.
@@ -353,7 +407,7 @@ function insertMidCtas(html, site, page, depart) {
     if (acc > 0 && ((acc + len > 3800 && /^<h[23] /.test(p)) || acc > 4800)) {
       const liste = rotation.length ? rotation : ctas;
       const c = liste[k % liste.length]; k++;
-      out.push(`<aside class="mid-cta"><div><strong>${inline(c.title)}</strong><p>${inline(c.text)}</p></div>${btn({ label: c.label, href: c.href, style: 'primary' }, 'btn-sm')}</aside>`);
+      out.push(`<aside class="mid-cta"><div><strong>${inline(c.title)}</strong><p>${inline(c.text)}</p></div>${btn({ label: c.label, href: c.href, style: 'primary', suivi: c.suivi }, 'btn-sm')}</aside>`);
       acc = 0;
     }
     out.push(p);
@@ -365,6 +419,8 @@ function insertMidCtas(html, site, page, depart) {
 function articlePage(site, page, data) {
   const body = page.bodyHtml;
   const f = site.founder;
+  const action = actionArticle(page);
+  const versAudit = (emplacement, style) => ({ label: action.label, href: '/simulateur-locatif', style: style || 'primary', suivi: `${action.cle}:${emplacement}` });
   // La date de mise à jour passe en premier : Google affichait la date de publication en résultat
   // (« 11 nov. 2025 » pour un guide mis à jour le 20/10/2026, mesuré le 25/10/2026).
   const temps = (iso, label) => `<time datetime="${esc(String(iso).slice(0, 10))}">${esc(label)}</time>`;
@@ -374,16 +430,16 @@ function articlePage(site, page, data) {
   // Les items viennent déjà rendus par le Markdown (build.js) : les repasser dans inline() les
   // ré-échappait, et « <strong> » s'affichait en toutes lettres au lecteur (mesuré le 03/09/2026).
   const tldr = page.tldr && page.tldr.length ? `<div class="tldr"><p class="tldr-title">L'essentiel</p><ul>${page.tldr.map((t) => `<li>${ic('check')}${t}</li>`).join('')}</ul></div>` : '';
-  const blocks = [{ type: 'breadcrumb' }, { type: 'html', html: `<header class="article-hero"><div class="container"><div class="article-hero-text"><p class="eyebrow">${esc(page.category || 'Guide')}</p><h1>${inline(page.h1)}</h1>${page.chapo ? `<p class="lead">${inline(page.chapo)}</p>` : ''}${byline}<p class="cta-row article-cta">${btn({ label: 'Demandez votre audit', href: '/simulateur-locatif', style: 'primary', icon: 'calc' }, 'btn-sm')}${btn({ label: 'Une question ? WhatsApp', href: site.org.whatsappUrl, style: 'ghost', icon: 'whatsapp' }, 'btn-sm')}</p></div>${page.image ? `<figure class="article-hero-media${page.imagePetite && page.imagePetite.largeur < 1061 ? ' image-juste' : ''}"><img src="${esc(page.image)}" alt="${esc(page.imageAlt || '')}" width="${page.imageWidth || 1200}" height="${page.imageHeight || 700}" fetchpriority="high">${creditPhoto(page.image, { data }) ? `<figcaption>${creditPhoto(page.image, { data })}</figcaption>` : ''}</figure>` : ''}</div></header>` }, { type: 'html', html: `<div class="container article-layout"><div class="prose article-body">${encartQuestions(site, page)}${barreIa(site, page)}${tldr}` }, { type: 'toc', inline: true }, { type: 'html', html: insertMidCtas(body, site, page, departArticle(page, tldr)) }];
+  const blocks = [{ type: 'breadcrumb' }, { type: 'html', html: `<header class="article-hero"><div class="container"><div class="article-hero-text"><p class="eyebrow">${esc(page.category || 'Guide')}</p><h1>${inline(page.h1)}</h1>${page.chapo ? `<p class="lead">${inline(page.chapo)}</p>` : ''}${byline}<p class="cta-row article-cta">${btn(Object.assign(versAudit('haut'), { icon: 'calc' }), 'btn-sm')}${btn({ label: 'Une question ? WhatsApp', href: site.org.whatsappUrl, style: 'ghost', icon: 'whatsapp' }, 'btn-sm')}</p></div>${page.image ? `<figure class="article-hero-media${page.imagePetite && page.imagePetite.largeur < 1061 ? ' image-juste' : ''}"><img src="${esc(page.image)}" alt="${esc(page.imageAlt || '')}" width="${page.imageWidth || 1200}" height="${page.imageHeight || 700}" fetchpriority="high">${creditPhoto(page.image, { data }) ? `<figcaption>${creditPhoto(page.image, { data })}</figcaption>` : ''}</figure>` : ''}</div></header>` }, { type: 'html', html: `<div class="container article-layout"><div class="prose article-body">${encartQuestions(site, page)}${barreIa(site, page)}${tldr}` }, { type: 'toc', inline: true }, { type: 'html', html: insertMidCtas(body, site, page, departArticle(page, tldr)) }];
   if (page.tribune) blocks.push({ type: 'html', html: `<figure class="founder-quote in-article"><img src="${esc(f.image)}" alt="${esc(f.name)}" width="120" height="120" loading="lazy"><blockquote>${ic('quote', 'ic-quote')}<p class="quote-title">${esc(page.tribuneTitle || 'Le mot de Thierry')}</p>${paragraphs(page.tribune)}</blockquote><figcaption><strong>${esc(f.name)}</strong>, ${esc(f.jobTitle)}</figcaption></figure>` });
-  blocks.push({ type: 'html', html: `<aside class="mid-cta"><div><strong>Vous avez un bien en tête ?</strong><p>Décrivez votre bien en deux minutes : le fondateur vous envoie un audit chiffré sous 48 h, gratuit.</p></div>${btn({ label: 'Demandez votre audit', href: '/simulateur-locatif', style: 'primary' }, 'btn-sm')}</aside>` });
+  blocks.push({ type: 'html', html: `<aside class="mid-cta"><div><strong>${inline(action.fin[0])}</strong><p>${inline(action.fin[1])}</p></div>${btn(versAudit('fin'), 'btn-sm')}</aside>` });
   if ((page.faq || []).length) blocks.push({ type: 'html', html: `<section class="faq in-article"><h2 id="questions-frequentes">${esc(page.faqTitle || 'Questions fréquentes')}</h2><div class="faq-list">${page.faq.map((q) => `<details class="faq-item"><summary><h3>${inline(q.q)}</h3>${icon('chevron')}</summary><div class="faq-answer">${md.render(q.a).html}</div></details>`).join('')}</div><p class="faq-more"><span class="faq-more-question">Une question qui n'est pas dans la liste ?</span> <a href="${esc(site.org.whatsappUrl)}" rel="noopener" target="_blank">Posez-la sur WhatsApp</a> ou <a href="tel:${esc(site.org.telephoneRaw)}">appelez le ${esc(site.org.telephoneDisplay)}</a>.</p></section>` });
   if ((page.sources || []).length) blocks.push({ type: 'html', html: `<section class="sources"><h2 id="sources">Sources</h2><ul>${page.sources.map((s) => `<li>${s.href ? `<a href="${esc(s.href)}" rel="noopener nofollow" target="_blank">${esc(s.label)}</a>` : esc(s.label)}${s.date ? `${/^[.,;:]/.test(s.date) ? '' : /^\(/.test(s.date) ? ' ' : ', '}${esc(s.date)}` : ''}</li>`).join('')}</ul></section>` });
-  blocks.push({ type: 'html', html: `<aside class="author-box"><img src="${esc(f.image)}" alt="${esc(f.name)}" width="96" height="96" loading="lazy"><div><p class="author-name">${esc(f.name)}</p><p>${esc(f.bio)}</p><p><a href="/qui-sommes-nous">Découvrez Coolok</a> · <a href="/simulateur-locatif">Demandez votre audit</a></p></div></aside></div><aside class="article-side"><div class="side-card"><p class="side-title">Combien rapporte votre bien ?</p><p>Fourchettes observées par commune, puis audit chiffré sous 48 h.</p>${btn({ label: 'Demandez votre audit', href: '/simulateur-locatif' })}<p class="side-alt"><a href="${esc(site.org.whatsappUrl)}" rel="noopener" target="_blank">Une question ? WhatsApp</a></p></div>${page.related && page.related.length ? `<div class="side-card side-links"><p class="side-title">À lire aussi</p><ul>${page.related.map((r) => `<li><a href="${esc(r.url)}">${esc(r.h1)}</a></li>`).join('')}</ul></div>` : ''}</aside></div>` });
+  blocks.push({ type: 'html', html: `<aside class="author-box"><img src="${esc(f.image)}" alt="${esc(f.name)}" width="96" height="96" loading="lazy"><div><p class="author-name">${esc(f.name)}</p><p>${esc(f.bio)}</p><p><a href="/qui-sommes-nous">Découvrez Coolok</a> · <a href="/simulateur-locatif" data-cta="${esc(action.cle)}:auteur">Demandez votre audit</a></p></div></aside></div><aside class="article-side"><div class="side-card"><p class="side-title">${inline(action.cote[0])}</p><p>${inline(action.cote[1])}</p>${btn(Object.assign(versAudit('cote'), action.labelCote ? { label: action.labelCote } : {}))}<p class="side-alt"><a href="${esc(site.org.whatsappUrl)}" rel="noopener" target="_blank">Une question ? WhatsApp</a></p></div>${page.related && page.related.length ? `<div class="side-card side-links"><p class="side-title">À lire aussi</p><ul>${page.related.map((r) => `<li><a href="${esc(r.url)}">${esc(r.h1)}</a></li>`).join('')}</ul></div>` : ''}</aside></div>` });
   // Les guides déjà proposés dans « À lire aussi » ne reviennent pas dans la grille : le même titre
   // listé deux fois dans une page est un bloc répété (blog/conciergerie-courte-duree, 25/09/2026).
   blocks.push({ type: 'articles', bg: 'cream', limit: 3, h2: 'Les guides à lire avant de décider', exclude: (page.related || []).map((r) => r.url) });
-  blocks.push(Object.assign({ type: 'cta', variant: 'dark' }, page.ctaBand || { h2: 'Faites chiffrer votre propre bien', text: 'Deux minutes pour décrire votre bien, un audit chiffré gratuit par le fondateur sous 48 h.', ctas: [site.defaultCta, { label: 'Contactez-nous', href: '/contact', style: 'ghost-light' }] }));
+  blocks.push(Object.assign({ type: 'cta', variant: 'dark' }, page.ctaBand || { h2: 'Faites chiffrer votre propre bien', text: 'Deux minutes pour décrire votre bien, un audit chiffré gratuit par le fondateur sous 48 h.', ctas: [Object.assign({}, site.defaultCta, { suivi: `${action.cle}:bandeau` }), { label: 'Contactez-nous', href: '/contact', style: 'ghost-light' }] }));
   // La page, le site, le fondateur et l'éditeur voyagent avec l'article : un @id cité doit se lire dans la page.
   const schemas = [schema.webPage(site, page), schema.article(site, page), schema.person(site), schema.editeur(site), schema.website(site), schema.breadcrumb(site, page.breadcrumb)];
   if ((page.faq || []).length) schemas.push(schema.faqPage(site, page, page.faq));

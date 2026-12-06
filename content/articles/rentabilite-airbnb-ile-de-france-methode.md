@@ -18,7 +18,7 @@ tribune_a_valider: true
 - **Trois chiffres, jamais un seul** : le rendement brut (recettes rapportées au prix de revient), le rendement net (après charges), le cashflow (ce qui reste une fois le crédit payé). Seul le troisième se dépense.
 - **Le rendement brut ne décide de rien.** Sur un T2 de 45 m² à Serris acheté environ 200 000 € (base 4 453 €/m², prix médian publié sur notre page commune d'après Figaro Immobilier au 1er août 2026), il va de 10,2 % à 24,6 % selon l'hypothèse de remplissage retenue.
 - **Un prix affiché n'est pas un revenu.** Prix de liste médian relevé le 3 septembre 2026 pour un logement entier, sur 7 nuits en octobre 2026, frais inclus : 125 € la nuit à Serris, 112 € à Vincennes, 79 € à Fontainebleau, 68 € à Reims.
-- **La taxe de séjour varie de 1 à 5 dans un même département** : 3,25 % du prix de la nuitée à [Melun](/conciergerie-airbnb-melun) contre 16,25 % du prix hors taxes en Val d'Europe et dans les communes taxées du Val-de-Marne (relevés du 3 septembre 2026). Elle est encaissée pour la commune, ce n'est jamais votre revenu.
+- **La taxe de séjour varie de 1 à 5 dans un même département** : 3,25 % du prix de la nuitée à Melun contre 16,25 % du prix hors taxes en Val d'Europe et dans les communes taxées du Val-de-Marne (relevés du 3 septembre 2026). Elle est encaissée pour la commune, ce n'est jamais votre revenu.
 - **Au-delà de 15 000 € de recettes annuelles**, le micro-BIC d'un meublé non classé ne s'applique plus (abattement ramené à 30 %, plafond à 15 000 € par la loi n° 2024-1039 dite loi Le Meur) : le régime réel devient le cadre par défaut.
 - **Le calcul se fait après la mairie.** Plafond de jours, changement d'usage, compensation et plan local d'urbanisme décident avant le premier tableur.
 

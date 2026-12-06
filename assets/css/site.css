@@ -371,7 +371,8 @@ tr:last-child td{border-bottom:0}
 .toc ol{margin:0;padding-left:1.25rem;columns:1}
 @media(min-width:720px){.toc ol{columns:2;column-gap:2rem}}
 .toc li{break-inside:avoid;margin:0}
-.toc li a{display:inline-flex;align-items:center;min-height:44px}
+/* Entrées du sommaire alignées en haut (06/12/2026) : centrées dans leur case de 44 px, une entrée d'une ligne démarrait 8 px plus bas qu'une entrée de deux lignes, et les deux colonnes ne commençaient pas à la même hauteur. */
+.toc li a{display:inline-flex;align-items:flex-start;min-height:44px;padding:.55rem 0;box-sizing:border-box}
 .toc a{color:var(--green)}
 .article-hero{padding:clamp(1.5rem,4vw,3rem) 0 0;background:linear-gradient(180deg,var(--cream) 0%,var(--white) 100%)}
 .article-hero .container{display:grid;gap:1.5rem}

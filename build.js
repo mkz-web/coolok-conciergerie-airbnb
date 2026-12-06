@@ -93,18 +93,31 @@ function titresLongs(html) {
   // « Nos communes en Seine-et-Marne, marché par marché » : le seul h2 réduit où le nom du département se coupait à 360 px.
   return sortie.replace(/(<h2(?:\s[^>]*)?>)([^<]*)(<\/h2>)/g, (m, o, t, f) => o + (/marché par marché$/.test(t.trim()) ? souder(t) : t) + f);
 }
+// Titres (h1, h2, h3) : un petit mot reste attaché au mot qui suit. La lecture des captures du 06/12/2026 voyait des
+// titres de guides et de cartes finir sur « au », « d'un », « les », « à », « et » ou « ce qui » (« Rentabilité d'un
+// Airbnb au / Val d'Europe : le calcul d'un / T2 »). Texte affiché seulement ; les noms composés restent sécables.
+// Liste courte voulue : avec « de », « en », « pour » et « sur », huit titres passaient à 4 ou 5 lignes sur téléphone
+// (contrôle TYP-06 du même jour, « Faut-il une autorisation pour louer en meublé de tourisme »). Si le bloc insécable qui
+// suit (jusqu'au premier trait d'union ordinaire) dépasse 14 caractères, le petit mot reste libre : « à » soudé à
+// « Marne‑la‑Vallée » (traits insécables) faisait passer le h1 du Val d'Europe de 4 à 5 lignes.
+const RE_MOT_COURT_TITRE = new RegExp('(?<=^|[\\s' + APOSTROPHE + "'])(à|au|aux|et|le|la|les|un|une|ce|qui) (?=([^\\s]+))", 'giu');
+const souderTitre = (s) => s.replace(RE_MOT_COURT_TITRE, (m, mot, suivant) => (suivant.split('-')[0].length > 14 ? m : mot + NBSP));
 function insecables(html) {
   const morceaux = html.split(/(<[^>]*>)/);
   let bloc = null;
+  let titre = 0;
   for (let i = 0; i < morceaux.length; i++) {
     const m = morceaux[i];
     if (m.charAt(0) === '<') {
       const t = m.match(/^<(\/?)([a-zA-Z][a-zA-Z0-9]*)/);
       if (t && /^(script|style|pre|code|textarea|title|option|svg)$/i.test(t[2])) bloc = t[1] ? null : t[2].toLowerCase();
+      if (t && /^h[1-3]$/i.test(t[2])) titre = Math.max(0, titre + (t[1] ? -1 : 1));
       continue;
     }
     if (bloc || !m) continue;
-    morceaux[i] = m
+    if (titre) morceaux[i] = morceaux[i].replace(/(\p{L})(?:'|&#39;)(?=\p{L})/gu, '$1' + APOSTROPHE);
+    if (titre) morceaux[i] = souderTitre(morceaux[i]);
+    morceaux[i] = morceaux[i]
       .replace(/([\p{L}\p{N}])(?:'|&#39;)(?=[\p{L}\p{N}«]|$)/gu, '$1' + APOSTROPHE)
       // Sans consommer le caractère qui précède : « » : » et une ponctuation en tête de nœud restaient sécables (03/12/2026).
       .replace(/(?<=\S|^) ([:;!?»])(?=\s|$)/g, NBSP + '$1')

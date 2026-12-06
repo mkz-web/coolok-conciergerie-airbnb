@@ -321,18 +321,26 @@ const ACTIONS_ARTICLE = {
     cote: ['Et dans votre commune ?', 'La règle vérifiée pendant un audit gratuit, sous 48 h.'],
     // La colonne de côté fait 258 px à 1 280 px : le libellé complet y passait sur deux lignes (CMP-09, 05/12/2026).
     labelCote: 'Faites-la vérifier',
+    // Le titre du bandeau sombre du bas suit la famille : « Faites chiffrer votre propre bien » contredisait le
+    // bouton du haut des guides de règles (lecture des captures en production, 05/12/2026).
+    bandeau: 'La règle de votre commune, vérifiée avant de signer',
   },
   'Rentabilité et investissement': {
     cle: 'rentabilite', label: 'Faites chiffrer votre bien',
     corps: ['Combien rapporterait votre bien ?', 'Décrivez votre bien en deux minutes : le fondateur vous envoie un audit chiffré sous 48 h, gratuit.'],
     fin: ['Vous avez un bien en tête ?', 'Le fondateur, investisseur immobilier depuis plus de dix ans, chiffre votre logement réel sous 48 h, gratuitement.'],
     cote: ['Combien rapporte votre bien ?', 'Un audit chiffré de votre logement réel, sous 48 h.'],
+    // Avec l'icône, « Faites chiffrer votre bien » passait sur deux lignes dans la colonne de côté (CMP-09, 05/12/2026).
+    labelCote: 'Faites-le chiffrer',
+    bandeau: 'Faites chiffrer votre propre bien',
   },
   'Tarifs et contrat': {
     cle: 'tarifs', label: 'Comparez avec notre audit',
     corps: ['Un devis de conciergerie à comparer ?', 'Décrivez votre bien : le fondateur vous rappelle sous 48 h avec un audit chiffré gratuit, à poser à côté de vos autres devis.'],
     fin: ['Comparez sur pièces', '20 % HT des revenus encaissés, après frais des plateformes : demandez notre audit chiffré et posez-le à côté des autres devis.'],
     cote: ['Un devis à comparer ?', 'Notre audit chiffré gratuit, sous 48 h, à poser à côté des autres.'],
+    labelCote: 'Comparez-le',
+    bandeau: 'Un audit chiffré à poser à côté de vos devis',
   },
 };
 const ACTION_ARTICLE_DEFAUT = {
@@ -340,6 +348,19 @@ const ACTION_ARTICLE_DEFAUT = {
   corps: ['Combien rapporterait votre bien ?', 'Décrivez votre bien en deux minutes : le fondateur vous envoie un audit chiffré sous 48 h.'],
   fin: ['Vous avez un bien en tête ?', 'Décrivez votre bien en deux minutes : le fondateur vous envoie un audit chiffré sous 48 h, gratuit.'],
   cote: ['Combien rapporte votre bien ?', 'Un audit chiffré de votre logement, sous 48 h.'],
+  bandeau: 'Faites chiffrer votre propre bien',
+};
+// Un guide dont la règle n'est pas d'abord communale garde sa famille (même clé GA4) mais pas la formule « votre
+// commune » : le DPE relève surtout de la loi nationale (remarque de la lecture des captures, 05/12/2026).
+const ACTIONS_PAR_GUIDE = {
+  '/blog/dpe-airbnb': {
+    label: 'Faites vérifier votre bien',
+    corps: ['Votre DPE permet-il de louer ?', "Pendant l'audit gratuit, le fondateur regarde le DPE de votre logement et vous dit, avant toute signature, s'il peut être loué en meublé de tourisme."],
+    fin: ["Avant d'investir, le DPE du logement", "Décrivez votre logement en deux minutes : le fondateur vous rappelle sous 48 h avec ce que son DPE permet et ce qu'il faut préparer."],
+    cote: ['Et votre logement ?', 'Son DPE vérifié pendant un audit gratuit, sous 48 h.'],
+    labelCote: 'Faites-le vérifier',
+    bandeau: 'Le DPE de votre bien, vérifié avant de signer',
+  },
 };
 // Les deux derniers mots d'un titre d'encart restent ensemble, et un petit mot reste attaché au suivant : à 360 px,
 // « projet ? » finissait seul sur sa ligne et « à » terminait une ligne (lecture des captures, 05/12/2026).
@@ -354,8 +375,8 @@ function souderTitre(t) {
   return base + (m[2] ? ESPACE_INSECABLE + m[2] : '');
 }
 function actionArticle(page) {
-  const a = ACTIONS_ARTICLE[page.category] || ACTION_ARTICLE_DEFAUT;
-  return Object.assign({}, a, { corps: [souderTitre(a.corps[0]), a.corps[1]], fin: [souderTitre(a.fin[0]), a.fin[1]], cote: [souderTitre(a.cote[0]), a.cote[1]] });
+  const a = Object.assign({}, ACTIONS_ARTICLE[page.category] || ACTION_ARTICLE_DEFAUT, ACTIONS_PAR_GUIDE[page.url] || {});
+  return Object.assign({}, a, { corps: [souderTitre(a.corps[0]), a.corps[1]], fin: [souderTitre(a.fin[0]), a.fin[1]], cote: [souderTitre(a.cote[0]), a.cote[1]], bandeau: souderTitre(a.bandeau) });
 }
 
 const ASSISTANTS_IA = [
@@ -377,7 +398,8 @@ function insertMidCtas(html, site, page, depart) {
   const out = [];
   const action = actionArticle(page);
   const ctas = page.midCtas || [
-    { title: action.corps[0], text: action.corps[1], label: action.label, href: '/simulateur-locatif', suivi: `${action.cle}:corps` },
+    // Tout bouton d'audit des guides porte l'icône du bouton du haut (bloc-notes coché, posée le 04/12/2026).
+    { title: action.corps[0], text: action.corps[1], label: action.label, href: '/simulateur-locatif', suivi: `${action.cle}:corps`, icon: 'calc' },
     { title: 'Une question sur votre situation ?', text: 'Réponse directe, sans démarchage.', label: 'Écrivez-nous sur WhatsApp', href: site.org.whatsappUrl },
     // Troisième et quatrième rappels, repris des pages géographiques : un guide long en porte
     // jusqu'à quatre à 375 px, et deux encarts identiques dans une page sont un bloc répété.
@@ -407,7 +429,7 @@ function insertMidCtas(html, site, page, depart) {
     if (acc > 0 && ((acc + len > 3800 && /^<h[23] /.test(p)) || acc > 4800)) {
       const liste = rotation.length ? rotation : ctas;
       const c = liste[k % liste.length]; k++;
-      out.push(`<aside class="mid-cta"><div><strong>${inline(c.title)}</strong><p>${inline(c.text)}</p></div>${btn({ label: c.label, href: c.href, style: 'primary', suivi: c.suivi }, 'btn-sm')}</aside>`);
+      out.push(`<aside class="mid-cta"><div><strong>${inline(c.title)}</strong><p>${inline(c.text)}</p></div>${btn({ label: c.label, href: c.href, style: 'primary', suivi: c.suivi, icon: c.icon }, 'btn-sm')}</aside>`);
       acc = 0;
     }
     out.push(p);
@@ -420,7 +442,7 @@ function articlePage(site, page, data) {
   const body = page.bodyHtml;
   const f = site.founder;
   const action = actionArticle(page);
-  const versAudit = (emplacement, style) => ({ label: action.label, href: '/simulateur-locatif', style: style || 'primary', suivi: `${action.cle}:${emplacement}` });
+  const versAudit = (emplacement, style) => ({ label: action.label, href: '/simulateur-locatif', style: style || 'primary', suivi: `${action.cle}:${emplacement}`, icon: 'calc' });
   // La date de mise à jour passe en premier : Google affichait la date de publication en résultat
   // (« 11 nov. 2025 » pour un guide mis à jour le 20/10/2026, mesuré le 25/10/2026).
   const temps = (iso, label) => `<time datetime="${esc(String(iso).slice(0, 10))}">${esc(label)}</time>`;
@@ -439,7 +461,7 @@ function articlePage(site, page, data) {
   // Les guides déjà proposés dans « À lire aussi » ne reviennent pas dans la grille : le même titre
   // listé deux fois dans une page est un bloc répété (blog/conciergerie-courte-duree, 25/09/2026).
   blocks.push({ type: 'articles', bg: 'cream', limit: 3, h2: 'Les guides à lire avant de décider', exclude: (page.related || []).map((r) => r.url) });
-  blocks.push(Object.assign({ type: 'cta', variant: 'dark' }, page.ctaBand || { h2: 'Faites chiffrer votre propre bien', text: 'Deux minutes pour décrire votre bien, un audit chiffré gratuit par le fondateur sous 48 h.', ctas: [Object.assign({}, site.defaultCta, { suivi: `${action.cle}:bandeau` }), { label: 'Contactez-nous', href: '/contact', style: 'ghost-light' }] }));
+  blocks.push(Object.assign({ type: 'cta', variant: 'dark' }, page.ctaBand || { h2: action.bandeau, text: 'Deux minutes pour décrire votre bien, un audit chiffré gratuit par le fondateur sous 48 h.', ctas: [Object.assign({}, site.defaultCta, { suivi: `${action.cle}:bandeau` }), { label: 'Contactez-nous', href: '/contact', style: 'ghost-light' }] }));
   // La page, le site, le fondateur et l'éditeur voyagent avec l'article : un @id cité doit se lire dans la page.
   const schemas = [schema.webPage(site, page), schema.article(site, page), schema.person(site), schema.editeur(site), schema.website(site), schema.breadcrumb(site, page.breadcrumb)];
   if ((page.faq || []).length) schemas.push(schema.faqPage(site, page, page.faq));

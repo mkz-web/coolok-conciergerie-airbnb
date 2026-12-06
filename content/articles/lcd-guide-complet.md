@@ -7,7 +7,7 @@ date: 2025-11-11
 updated: 2026-10-20
 category: "Réglementation"
 image: /assets/img/articles/lcd-guide-complet.webp
-image_alt: "Location courte durée : les nouvelles règles 2026 et la règle des 90 jours"
+image_alt: "Séjour d'une maison louée en courte durée : canapé, grande table et cheminée allumée sous les poutres"
 keywords: ["nouvelles règles location courte durée", "règle des 90 jours location courte durée", "réglementation location courte durée", "meublé de tourisme", "numéro d'enregistrement"]
 related: ["/blog/loi-le-meur", "/blog/dpe-airbnb", "/blog/tarif-conciergerie-airbnb"]
 tribune_a_valider: true

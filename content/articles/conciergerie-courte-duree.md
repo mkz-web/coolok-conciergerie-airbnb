@@ -7,7 +7,7 @@ date: 2026-07-23
 updated: 2026-11-04
 category: "Conciergerie"
 image: /assets/img/articles/conciergerie-courte-duree.webp
-image_alt: "Conciergerie location courte durée et saisonnière : le guide complet 2026"
+image_alt: "Petit-déjeuner servi sur une table ronde près de la fenêtre : croissants, confiture, jus d'orange et café"
 keywords: ["conciergerie location courte durée", "conciergerie location saisonnière", "conciergerie courte durée", "conciergerie airbnb c'est quoi", "conciergerie ou agence immobilière", "gestion par une agence immobilière airbnb", "conciergerie booking"]
 related: ["/blog/tarif-conciergerie-airbnb", "/blog/meilleure-conciergerie-airbnb", "/blog/loi-le-meur", "/conciergerie-airbnb-val-d-europe"]
 tribune_a_valider: true

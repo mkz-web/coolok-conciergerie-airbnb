@@ -7,7 +7,7 @@ date: 2026-07-14
 updated: 2026-12-03
 category: "Tarifs et contrat"
 image: /assets/img/articles/tarif-conciergerie-airbnb.webp
-image_alt: "Tarif d'une conciergerie Airbnb : ce que vous payez vraiment"
+image_alt: "Une propriétaire consulte son téléphone à sa table, ordinateur portable ouvert et tasse de thé"
 keywords: ["tarif conciergerie airbnb", "prix conciergerie airbnb", "commission conciergerie airbnb", "combien coûte une conciergerie airbnb"]
 related: ["/tarifs", "/blog/conciergerie-courte-duree", "/blog/meilleure-conciergerie-airbnb", "/blog/rentabilite-airbnb-ile-de-france-methode"]
 tribune_a_valider: true

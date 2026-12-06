@@ -7,7 +7,7 @@ date: 2025-08-14
 updated: 2026-09-26
 category: "Rentabilité et investissement"
 image: /assets/img/articles/investir-location.webp
-image_alt: "Investissement locatif Airbnb : réussir en Île-de-France en 2026"
+image_alt: "Rue de pavillons à la tombée de la nuit, une maison aux fenêtres éclairées et des immeubles à l'horizon"
 keywords: ["investissement locatif airbnb", "investir airbnb", "investissement airbnb", "investissement locatif ile de france", "acheter pour louer airbnb"]
 tribune_a_valider: true
 ---

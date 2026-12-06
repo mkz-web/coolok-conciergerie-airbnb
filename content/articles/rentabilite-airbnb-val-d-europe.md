@@ -7,7 +7,7 @@ date: 2026-10-19
 updated: 2026-12-03
 category: "Rentabilité et investissement"
 image: /assets/img/articles/rentabilite-airbnb-val-d-europe.webp
-image_alt: "Un propriétaire, clés en main, sur le balcon de son appartement dans une ville nouvelle du Val d'Europe, face à un feu d'artifice au loin"
+image_alt: "Deux voyageurs consultent un plan à la terrasse d'un café"
 keywords: ["rentabilité airbnb val d'europe", "rentabilité airbnb serris", "rentabilité airbnb chessy", "airbnb val d'europe propriétaire", "investissement locatif val d'europe", "location courte durée val d'europe"]
 related: ["/blog/rentabilite-airbnb-ile-de-france-methode", "/conciergerie-airbnb-val-d-europe", "/blog/loi-le-meur"]
 tribune_a_valider: false

@@ -7,7 +7,7 @@ date: 2026-08-17
 updated: 2026-09-26
 category: "Réglementation"
 image: /assets/img/articles/dpe-airbnb.webp
-image_alt: "DPE et Airbnb : obligatoire ou pas ? Le vrai calendrier"
+image_alt: "Façade de maison ancienne en pierre, porte verte et volets en bois, au bord d'une rue pavée"
 keywords: ["dpe airbnb", "dpe location saisonnière", "dpe location meublée", "dpe meublé de tourisme", "airbnb dpe obligatoire", "dpe location courte durée"]
 ---
 # DPE et Airbnb : obligatoire ou pas ? Le vrai calendrier

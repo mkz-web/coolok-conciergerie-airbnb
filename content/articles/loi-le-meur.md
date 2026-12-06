@@ -7,7 +7,7 @@ date: 2026-07-23
 updated: 2026-12-02
 category: "Réglementation"
 image: /assets/img/articles/loi-le-meur.webp
-image_alt: "Loi Le Meur : ce qui change vraiment pour votre location courte durée"
+image_alt: "Quartier de maisons récentes vu d'en haut, entre champs et étang, en fin de journée"
 keywords: ["loi le meur", "loi le meur 2026", "loi le meur location courte durée", "nouvelle loi airbnb", "loi le meur résidence principale"]
 ---
 # Loi Le Meur : ce qui change vraiment pour votre location courte durée

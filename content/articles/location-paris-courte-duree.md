@@ -7,7 +7,7 @@ date: 2025-09-03
 updated: 2026-12-02
 category: "Réglementation"
 image: /assets/img/articles/location-paris-courte-duree.webp
-image_alt: "Location courte durée à Paris : les règles 2026 et où va la rentabilité"
+image_alt: "Immeuble haussmannien d'angle à Paris, balcons filants et terrasse de café au rez-de-chaussée"
 keywords: ["location courte durée paris", "réglementation airbnb paris", "changement d'usage paris", "louer son appartement sur airbnb", "location saisonnière paris"]
 tribune_a_valider: true
 ---

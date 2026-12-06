@@ -7,7 +7,7 @@ date: 2026-09-03
 updated: 2026-11-04
 category: "Tarifs et contrat"
 image: /assets/img/articles/meilleure-conciergerie-airbnb.webp
-image_alt: "Meilleure conciergerie Airbnb : les 10 questions à poser avant de signer"
+image_alt: "Salon parisien préparé pour un voyageur : canapé, serviettes pliées et clés posées sur la commode"
 keywords: ["meilleure conciergerie airbnb", "avis conciergerie airbnb", "contrat conciergerie airbnb", "comparatif conciergerie airbnb", "quelle conciergerie airbnb choisir", "choisir conciergerie airbnb"]
 related: ["/blog/tarif-conciergerie-airbnb", "/blog/conciergerie-courte-duree", "/conciergerie-airbnb-clichy"]
 tribune_a_valider: false

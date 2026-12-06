@@ -7,7 +7,7 @@ date: 2026-11-12
 updated: 2026-12-03
 category: "Réglementation"
 image: /assets/img/articles/declaration-meuble-de-tourisme.webp
-image_alt: "Une propriétaire prépare le dossier de déclaration de son meublé de tourisme, chemise ouverte et clés posées sur la table"
+image_alt: "Une propriétaire remplit un document à son bureau, calculatrice, café et trousseau de clés posés près de la fenêtre"
 keywords: ["déclaration meublé de tourisme", "numéro d'enregistrement meublé de tourisme", "cerfa 14004", "numéro d'enregistrement airbnb", "téléservice national meublé de tourisme", "déclaloc"]
 related: ["/blog/lcd-guide-complet", "/blog/loi-le-meur", "/conciergerie-airbnb-versailles"]
 tribune_a_valider: false

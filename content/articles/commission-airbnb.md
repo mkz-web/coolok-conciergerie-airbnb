@@ -6,7 +6,7 @@ slug: commission-airbnb
 date: 2026-11-15
 category: "Tarifs et contrat"
 image: /assets/img/articles/commission-airbnb.webp
-image_alt: "Salon d'un appartement meublé en location courte durée, valise d'un voyageur près de la porte et clés posées sur la console"
+image_alt: "Maison en pierre aux volets blancs vue d'en haut, jardin taillé et voiture garée dans l'allée, au soleil d'automne"
 keywords: ["commission airbnb", "frais airbnb propriétaire", "frais de service airbnb", "commission airbnb 2026", "pourcentage airbnb", "combien prend airbnb"]
 related: ["/blog/tarif-conciergerie-airbnb", "/conciergerie-airbnb-vincennes", "/conciergerie-airbnb-bussy-saint-georges"]
 tribune_a_valider: false

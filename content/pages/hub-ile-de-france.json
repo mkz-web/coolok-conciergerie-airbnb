@@ -42,15 +42,15 @@
     ],
     [
      "[Val-de-Marne (94)](/conciergerie-airbnb-val-de-marne)",
-     "[Vincennes](/conciergerie-airbnb-vincennes), [Joinville-le-Pont](/conciergerie-airbnb-joinville-le-pont), [Saint-Maur-des-Fossés](/conciergerie-airbnb-saint-maur-des-fosses), [Nogent-sur-Marne](/conciergerie-airbnb-nogent-sur-marne), [Charenton-le-Pont](/conciergerie-airbnb-charenton-le-pont), [Saint-Mandé](/conciergerie-airbnb-saint-mande), [Maisons-Alfort](/conciergerie-airbnb-maisons-alfort), [Alfortville](/conciergerie-airbnb-alfortville), [Ivry-sur-Seine](/conciergerie-airbnb-ivry-sur-seine), [Villejuif](/conciergerie-airbnb-villejuif), [Saint-Maurice](/conciergerie-airbnb-saint-maurice), [Chennevières-sur-Marne](/conciergerie-airbnb-chennevieres-sur-marne)",
+     "[Vincennes](/conciergerie-airbnb-vincennes), [Joinville-le-Pont](/conciergerie-airbnb-joinville-le-pont), [Saint-Maur-des-Fossés](/conciergerie-airbnb-saint-maur-des-fosses), [Nogent-sur-Marne](/conciergerie-airbnb-nogent-sur-marne), [Charenton-le-Pont](/conciergerie-airbnb-charenton-le-pont), [Saint-Mandé](/conciergerie-airbnb-saint-mande), [Maisons-Alfort](/conciergerie-airbnb-maisons-alfort), [Alfortville](/conciergerie-airbnb-alfortville), [Ivry-sur-Seine](/conciergerie-airbnb-ivry-sur-seine), [Créteil](/conciergerie-airbnb-creteil), [Vitry-sur-Seine](/conciergerie-airbnb-vitry-sur-seine), [Saint-Maurice](/conciergerie-airbnb-saint-maurice), [Chennevières-sur-Marne](/conciergerie-airbnb-chennevieres-sur-marne)",
      "Nuitées hospitalières, missions professionnelles, familles en mobilité",
      "Autorisation dès la résidence secondaire dans la plupart de ces communes, sans compensation pour un particulier, sauf à Vincennes au-delà de deux biens"
     ],
     [
      "[Seine-et-Marne (77)](/conciergerie-airbnb-seine-et-marne)",
-     "[Chessy](/conciergerie-airbnb-chessy), [Serris](/conciergerie-airbnb-serris), [Magny-le-Hongre](/conciergerie-airbnb-magny-le-hongre), [Bailly-Romainvilliers](/conciergerie-airbnb-bailly-romainvilliers), [Bussy-Saint-Georges](/conciergerie-airbnb-bussy-saint-georges), [Chalifert](/conciergerie-airbnb-chalifert), [Fontainebleau](/conciergerie-airbnb-fontainebleau), [Melun](/conciergerie-airbnb-melun)",
+     "[Chessy](/conciergerie-airbnb-chessy), [Serris](/conciergerie-airbnb-serris), [Magny-le-Hongre](/conciergerie-airbnb-magny-le-hongre), [Bailly-Romainvilliers](/conciergerie-airbnb-bailly-romainvilliers), [Bussy-Saint-Georges](/conciergerie-airbnb-bussy-saint-georges), [Chalifert](/conciergerie-airbnb-chalifert), [Fontainebleau](/conciergerie-airbnb-fontainebleau)",
      "Séjours familiaux près des attractions, week-ends château et forêt, nuitées d'affaires",
-     "Quatre communes du Val d'Europe encadrées depuis le 1er juin 2024 ; déclaration en mairie pour les quatre autres"
+     "Quatre communes du Val d'Europe encadrées depuis le 1er juin 2024 ; déclaration en mairie pour les trois autres"
     ],
     [
      "[Yvelines (78)](/conciergerie-airbnb-yvelines)",
@@ -111,7 +111,7 @@
     {
      "icon": "train",
      "title": "La grande couronne et les villes de destination",
-     "text": "Versailles, Saint-Germain-en-Laye, Fontainebleau, Melun, plus Reims hors région. Des séjours plus longs et, le plus souvent, des règles plus souples."
+     "text": "Versailles, Saint-Germain-en-Laye, Fontainebleau, plus Reims hors région. Des séjours plus longs et, le plus souvent, des règles plus souples."
     }
    ]
   },
@@ -119,7 +119,7 @@
    "type": "rich",
    "bg": "cream",
    "h2": "La saison en Île-de-France",
-   "md": "Aucune saison unique ne vaut pour toute la région. L'est touristique vit sur les vacances scolaires européennes et sur les grandes séquences des attractions, d'Halloween aux fêtes de fin d'année. La petite couronne se remplit sur les salons, les concerts et l'activité hospitalière, à peu près toute l'année. Fontainebleau ajoute un pic équestre au printemps et un pic d'escalade à l'automne, quand Melun ne connaît guère que le creux du mois d'août. Un calendrier bien tenu combine ces rythmes au lieu d'en subir un seul.",
+   "md": "Aucune saison unique ne vaut pour toute la région. L'est touristique vit sur les vacances scolaires européennes et sur les grandes séquences des attractions, d'Halloween aux fêtes de fin d'année. La petite couronne se remplit sur les salons, les concerts et l'activité hospitalière, à peu près toute l'année. Fontainebleau ajoute un pic équestre au printemps et un pic d'escalade à l'automne. Un calendrier bien tenu combine ces rythmes au lieu d'en subir un seul.",
    "narrow": true
   }
  ],

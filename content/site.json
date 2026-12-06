@@ -528,8 +528,12 @@
       "href": "/conciergerie-airbnb-ivry-sur-seine"
      },
      {
-      "label": "Villejuif",
-      "href": "/conciergerie-airbnb-villejuif"
+      "label": "Créteil",
+      "href": "/conciergerie-airbnb-creteil"
+     },
+     {
+      "label": "Vitry-sur-Seine",
+      "href": "/conciergerie-airbnb-vitry-sur-seine"
      },
      {
       "label": "Chennevières-sur-Marne",
@@ -562,10 +566,6 @@
      {
       "label": "Saint-Germain-en-Laye",
       "href": "/conciergerie-airbnb-saint-germain-en-laye"
-     },
-     {
-      "label": "Melun",
-      "href": "/conciergerie-airbnb-melun"
      },
      {
       "label": "Reims (Marne)",

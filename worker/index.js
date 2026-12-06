@@ -21,6 +21,9 @@ const REDIRECTS = {
   '/blog/airbnb-ou-location-classique': '/blog/rentabilite-airbnb-ile-de-france-methode',
   '/lcd-2025-guide-complet-reglementation': '/blog/lcd-guide-complet',
   '/index.html': '/',
+  // Communes retirées le 05/12/2026 (remplacées par Créteil et Vitry-sur-Seine) : vers leur page département.
+  '/conciergerie-airbnb-melun': '/conciergerie-airbnb-seine-et-marne',
+  '/conciergerie-airbnb-villejuif': '/conciergerie-airbnb-val-de-marne',
 };
 
 const SECURITY = {

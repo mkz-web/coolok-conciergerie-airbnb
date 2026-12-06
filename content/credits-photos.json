@@ -471,26 +471,6 @@
     "aucune restriction déclarée, aucun modèle bloquant, aucune catégorie de suppression"
    ]
   },
-  "/assets/img/heros/melun.webp": {
-   "sujet": "Hôtel de ville de Melun",
-   "titre": "Melun - Hôtel de ville - 20051111",
-   "auteur": "Tej",
-   "auteurUrl": "https://commons.wikimedia.org/w/index.php?title=User:Tej&action=edit&redlink=1",
-   "licence": "CC BY-SA 3.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-   "source": "https://commons.wikimedia.org/wiki/File:Melun_-_H%C3%B4tel_de_ville_-_20051111.jpg",
-   "plateforme": "Wikimedia Commons",
-   "fichierSource": "File:Melun - Hôtel de ville - 20051111.jpg",
-   "modifications": "redimensionnée à 1200 px de large et convertie en WebP (qualité 78)",
-   "largeur": 1200,
-   "hauteur": 900,
-   "octets": 116636,
-   "recupereLe": "2026-09-30",
-   "verifications": [
-    "licence « CC BY-SA 3.0 » relue sur l'API Commons le 2026-09-30",
-    "aucune restriction déclarée, aucun modèle bloquant, aucune catégorie de suppression"
-   ]
-  },
   "/assets/img/heros/montreuil.webp": {
    "sujet": "Église Saint-Pierre-et-Saint-Paul, Montreuil",
    "titre": "Église Sts Pierre Paul & Justice Paix - Montreuil (FR93) - 2020-10-22 - 1",
@@ -763,30 +743,6 @@
     "aucune restriction déclarée, aucun modèle bloquant, aucune catégorie de suppression"
    ]
   },
-  "/assets/img/heros/villejuif.webp": {
-   "sujet": "Parc Pablo-Neruda, Villejuif",
-   "titre": "Villejuif parc Pablo-Neruda et mairie",
-   "auteur": "besopha",
-   "auteurUrl": "https://www.flickr.com/photos/26700188@N05",
-   "licence": "CC BY-SA 2.0",
-   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-   "source": "https://commons.wikimedia.org/wiki/File:Villejuif_parc_Pablo-Neruda_et_mairie.jpg",
-   "plateforme": "Wikimedia Commons",
-   "fichierSource": "File:Villejuif parc Pablo-Neruda et mairie.jpg",
-   "modifications": "redimensionnée à 864 px de large et convertie en WebP (qualité 78) ; variante de 1 200 px de large en WebP (qualité 78) pour les écrans haute définition",
-   "largeur": 864,
-   "hauteur": 578,
-   "octets": 121766,
-   "recupereLe": "2026-09-30",
-   "verifications": [
-    "licence « CC BY-SA 2.0 » relue sur l'API Commons le 2026-09-30",
-    "aucune restriction déclarée, aucun modèle bloquant, aucune catégorie de suppression",
-    "licence « CC BY-SA 2.0 » relue sur l'API Commons le 2026-11-12 pour la variante haute définition"
-   ],
-   "varianteHd": "/assets/img/heros/villejuif-1200w.webp",
-   "largeurHd": 1200,
-   "hauteurHd": 803
-  },
   "/assets/img/heros/vincennes.webp": {
    "sujet": "Hôtel de ville de Vincennes",
    "titre": "Hôtel Ville - Vincennes (FR94) - 2020-10-17 - 2",
@@ -810,6 +766,54 @@
    "varianteHd": "/assets/img/heros/vincennes-1200w.webp",
    "largeurHd": 1200,
    "hauteurHd": 904
+  },
+  "/assets/img/heros/creteil.webp": {
+   "sujet": "Lac de Créteil, vue aérienne",
+   "titre": "Vue aérienne du lac de Créteil",
+   "auteur": "Suaudeau",
+   "auteurUrl": "https://commons.wikimedia.org/wiki/User:Suaudeau",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Vue_a%C3%A9rienne_du_lac_de_Cr%C3%A9teil.jpg",
+   "plateforme": "Wikimedia Commons",
+   "fichierSource": "File:Vue aérienne du lac de Créteil.jpg",
+   "modifications": "redimensionnée à 864 px de large et convertie en WebP (qualité 78) ; variante de 1 200 px de large en WebP (qualité 78) pour les écrans haute définition",
+   "largeur": 864,
+   "hauteur": 646,
+   "octets": 121602,
+   "recupereLe": "2026-12-05",
+   "verifications": [
+    "licence « CC BY-SA 4.0 » relue sur l'API Commons le 2026-12-05",
+    "aucune restriction déclarée, aucun modèle bloquant, aucune catégorie de suppression",
+    "licence « CC BY-SA 4.0 » relue sur l'API Commons le 2026-12-05 pour la variante haute définition"
+   ],
+   "varianteHd": "/assets/img/heros/creteil-1200w.webp",
+   "largeurHd": 1200,
+   "hauteurHd": 897
+  },
+  "/assets/img/heros/vitry-sur-seine.webp": {
+   "sujet": "Parc du Coteau Marcel-Cosette, Vitry-sur-Seine",
+   "titre": "Parc Coteau Marcel Cosette - Vitry-sur-Seine (FR94) - 2026-04-05 - 1",
+   "auteur": "Chabe01",
+   "auteurUrl": "https://commons.wikimedia.org/wiki/User:Chabe01",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Parc_Coteau_Marcel_Cosette_-_Vitry-sur-Seine_(FR94)_-_2026-04-05_-_1.jpg",
+   "plateforme": "Wikimedia Commons",
+   "fichierSource": "File:Parc Coteau Marcel Cosette - Vitry-sur-Seine (FR94) - 2026-04-05 - 1.jpg",
+   "modifications": "redimensionnée à 864 px de large et convertie en WebP (qualité 56) ; variante de 1 200 px de large en WebP (qualité 78) pour les écrans haute définition",
+   "largeur": 864,
+   "hauteur": 648,
+   "octets": 137054,
+   "recupereLe": "2026-12-05",
+   "verifications": [
+    "licence « CC BY-SA 4.0 » relue sur l'API Commons le 2026-12-05",
+    "aucune restriction déclarée, aucun modèle bloquant, aucune catégorie de suppression",
+    "licence « CC BY-SA 4.0 » relue sur l'API Commons le 2026-12-05 pour la variante haute définition"
+   ],
+   "varianteHd": "/assets/img/heros/vitry-sur-seine-1200w.webp",
+   "largeurHd": 1200,
+   "hauteurHd": 900
   }
  }
 }

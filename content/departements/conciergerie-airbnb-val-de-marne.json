@@ -6,7 +6,7 @@
  "code": "94",
  "slug": "conciergerie-airbnb-val-de-marne",
  "title": "Conciergerie Airbnb Val-de-Marne (94) : 12 communes | Coolok",
- "description": "Coolok est une entreprise du 94, siège à Joinville-le-Pont. Douze communes exploitées, les quotas commune par commune et nos fourchettes de revenus observées.",
+ "description": "Coolok est une entreprise du 94, siège à Joinville-le-Pont. Treize communes exploitées, les quotas commune par commune et nos fourchettes de revenus observées.",
  "h1": "Conciergerie Airbnb dans le Val-de-Marne : notre département, commune par commune",
  "image": "/assets/img/heros/dept-val-de-marne.webp",
  "imageAlt": "Hôtel de ville du Perreux-sur-Marne, dans le Val-de-Marne",
@@ -14,21 +14,21 @@
  "imageHeight": 800,
  "hero": {
   "eyebrow": "Conciergerie Airbnb Val-de-Marne",
-  "lead": "Le Val-de-Marne n'est pas un territoire de plus sur notre carte : c'est celui où nous sommes installés, au 4 avenue Oudinot à Joinville-le-Pont. Douze communes y sont couvertes, réparties sur trois territoires qui appliquent chacun leur règlement. Et la vraie question, ici, n'est pas l'autorisation : c'est le nombre de logements que vous avez le droit d'exploiter."
+  "lead": "Le Val-de-Marne n'est pas un territoire de plus sur notre carte : c'est celui où nous sommes installés, au 4 avenue Oudinot à Joinville-le-Pont. Treize communes y sont couvertes, réparties sur trois territoires qui appliquent chacun leur règlement. Et la vraie question, ici, n'est pas l'autorisation : c'est le nombre de logements que vous avez le droit d'exploiter."
  },
- "linkText": "Douze communes, trois règlements, des quotas",
+ "linkText": "Treize communes, trois règlements, des quotas",
  "sections": [
   {
    "type": "rich",
    "bg": "white",
    "h2": "Ce qui fait tourner le marché val-de-marnais",
-   "md": "La demande vient d'un empilement de moteurs très différents, tous mesurés. Le donjon et le château de Vincennes ont accueilli 164 004 visiteurs en 2025 selon le Centre des monuments nationaux, en bordure d'un bois que la Ville de Paris crédite de 11 millions de visiteurs par an. À Charenton-le-Pont, la grande salle de spectacle voisine, à 2,6 km à vol d'oiseau de la station Liberté, annonce environ 140 événements et 1,5 million de spectateurs par an. À Villejuif, Gustave Roussy a suivi 52 257 patients et réalisé 277 092 consultations en 2024, dont 24 000 nouveaux patients. Et la Marne est redevenue baignable : 50 000 baigneurs recensés à l'été 2025 sur les deux sites de Joinville-le-Pont et de Maisons-Alfort.\n\nPour un propriétaire, l'amplitude des prix d'achat est frappante à l'intérieur d'un même département. Les estimations Figaro Immobilier au 1er juillet 2026 vont de 9 178 € le mètre carré à Saint-Mandé à 4 160 € à Chennevières-sur-Marne, en passant par 7 364 € à Charenton-le-Pont et 5 068 € à Ivry-sur-Seine. Le niveau de vie médian suit la même courbe, de 37 610 € à Nogent-sur-Marne à 22 210 € à Ivry-sur-Seine au recensement INSEE 2023.\n\nEn exploitation, la contrainte dominante n'est pas l'autorisation, qui s'obtient sans compensation dans la quasi-totalité du département : ce sont les plafonds. Vincennes limite à 30 % la part de meublés par immeuble et exige une compensation à partir du troisième bien d'un particulier, dès le premier pour une société ; Charenton-le-Pont autorise un seul logement par foyer fiscal ; Villejuif en autorise deux, à condition d'être propriétaire depuis plus de cinq ans."
+   "md": "La demande vient d'un empilement de moteurs très différents, tous mesurés. Le donjon et le château de Vincennes ont accueilli 164 004 visiteurs en 2025 selon le Centre des monuments nationaux, en bordure d'un bois que la Ville de Paris crédite de 11 millions de visiteurs par an. À Charenton-le-Pont, la grande salle de spectacle voisine, à 2,6 km à vol d'oiseau de la station Liberté, annonce environ 140 événements et 1,5 million de spectateurs par an. À Créteil, l'hôpital Henri-Mondor accueille chaque année 42 000 patients en hospitalisation complète et 72 000 en ambulatoire (AP-HP). Et la Marne est redevenue baignable : 50 000 baigneurs recensés à l'été 2025 sur les deux sites de Joinville-le-Pont et de Maisons-Alfort.\n\nPour un propriétaire, l'amplitude des prix d'achat est frappante à l'intérieur d'un même département. Les estimations Figaro Immobilier au 1er juillet 2026 vont de 9 178 € le mètre carré à Saint-Mandé à 4 160 € à Chennevières-sur-Marne, en passant par 7 364 € à Charenton-le-Pont et 5 068 € à Ivry-sur-Seine. Le niveau de vie médian suit la même courbe, de 37 610 € à Nogent-sur-Marne à 22 210 € à Ivry-sur-Seine au recensement INSEE 2023.\n\nEn exploitation, la contrainte dominante n'est pas l'autorisation, qui s'obtient sans compensation dans la quasi-totalité du département : ce sont les plafonds. Vincennes limite à 30 % la part de meublés par immeuble et exige une compensation à partir du troisième bien d'un particulier, dès le premier pour une société ; Charenton-le-Pont autorise un seul logement par foyer fiscal ; Créteil et Vitry-sur-Seine en autorisent deux par loueur, Vitry exigeant en plus un immeuble livré depuis plus de cinq ans."
   },
   {
    "type": "table",
    "bg": "cream",
    "h2": "Nos communes dans le Val-de-Marne, marché par marché",
-   "intro": "Douze communes, du bois de Vincennes au plateau de Chennevières. Les fourchettes viennent de nos observations sur les logements entiers, la colonne Régime de notre relevé réglementaire du 3 septembre 2026.",
+   "intro": "Treize communes, du bois de Vincennes au plateau de Chennevières. Les fourchettes viennent de nos observations sur les logements entiers, la colonne Régime de notre relevé réglementaire du 3 septembre 2026.",
    "head": [
     "Commune",
     "Prix par nuit",
@@ -87,10 +87,17 @@
      "Modéré"
     ],
     [
-     "[Villejuif](/conciergerie-airbnb-villejuif)",
-     "70 à 140 €",
-     "70 à 80 %",
-     "1 400 à 3 300 €",
+     "[Créteil](/conciergerie-airbnb-creteil)",
+     "sur audit",
+     "sur audit",
+     "sur audit",
+     "Modéré"
+    ],
+    [
+     "[Vitry-sur-Seine](/conciergerie-airbnb-vitry-sur-seine)",
+     "sur audit",
+     "sur audit",
+     "sur audit",
      "Modéré"
     ],
     [
@@ -122,7 +129,7 @@
      "Modéré"
     ]
    ],
-   "source": "Fourchettes observées par Coolok sur les logements entiers de la commune : données de marché AirDNA croisées avec les plateformes de réservation, extraction du 9 juillet 2026. Estimations indicatives, hors charges et commission. Colonne Régime : relevé réglementaire Coolok du 3 septembre 2026."
+   "source": "Fourchettes observées par Coolok sur les logements entiers de la commune : données de marché AirDNA croisées avec les plateformes de réservation, extraction du 9 juillet 2026 ; Créteil et Vitry-sur-Seine, sans fourchette publiée, sont chiffrées sur audit. Estimations indicatives, hors charges et commission. Colonne Régime : relevé réglementaire Coolok du 3 septembre 2026."
   },
   {
    "type": "callout",
@@ -130,7 +137,7 @@
    "variant": "info",
    "icon": "law",
    "title": "Ce que dit la loi dans le Val-de-Marne",
-   "md": "Dans le Val-de-Marne, trois établissements publics territoriaux appliquent chacun leur règlement, et, dans les douze communes que nous couvrons, aucun n'impose de compensation à une personne physique en dehors de Vincennes à partir du troisième bien : l'autorisation de changement d'usage est en revanche exigée partout pour un logement autre que votre résidence principale. Les vrais verrous sont les quotas, d'un logement par foyer fiscal à Charenton-le-Pont à deux autorisations par loueur à Alfortville, à Chennevières-sur-Marne et à Villejuif, et ce sont eux que nous contrôlons en premier lors de l'étude de votre dossier.",
+   "md": "Dans le Val-de-Marne, trois établissements publics territoriaux appliquent chacun leur règlement, et, dans les treize communes que nous couvrons, aucun n'impose de compensation à une personne physique en dehors de Vincennes à partir du troisième bien : l'autorisation de changement d'usage est en revanche exigée partout pour un logement autre que votre résidence principale. Les vrais verrous sont les quotas, d'un logement par foyer fiscal à Charenton-le-Pont à deux autorisations par loueur à Alfortville, à Chennevières-sur-Marne, à Créteil et à Vitry-sur-Seine, et ce sont eux que nous contrôlons en premier lors de l'étude de votre dossier.",
    "cta": {
     "label": "Comprenez la loi Le Meur",
     "href": "/blog/loi-le-meur",
@@ -185,8 +192,14 @@
      "120 jours par année civile"
     ],
     [
-     "Villejuif",
-     "Deux logements par propriétaire, réservés aux propriétaires depuis plus de 5 ans d'un logement construit depuis au moins 5 ans",
+     "Créteil",
+     "Deux autorisations temporaires par loueur, pour une personne physique et une résidence secondaire (relevé du 5 décembre 2026)",
+     "2 ans",
+     "120 jours par année civile"
+    ],
+    [
+     "Vitry-sur-Seine",
+     "Deux logements par propriétaire, personne physique ou morale, dans un immeuble livré depuis plus de 5 ans, la moitié de sa surface d'habitation au plus (relevé du 5 décembre 2026)",
      "5 ans renouvelables deux fois, soit 15 ans au maximum",
      "120 jours par année civile"
     ],
@@ -226,7 +239,7 @@
     {
      "icon": "euro",
      "title": "Une commune sans taxe de séjour",
-     "text": "Chennevières-sur-Marne n'apparaît dans aucune délibération du fichier de la direction générale des finances publiques : vos voyageurs n'y paient aucune taxe de séjour, contrairement aux onze autres communes."
+     "text": "Chennevières-sur-Marne n'apparaît dans aucune délibération du fichier de la direction générale des finances publiques : vos voyageurs n'y paient aucune taxe de séjour, contrairement aux douze autres communes."
     },
     {
      "icon": "train",
@@ -261,11 +274,11 @@
   },
   {
    "q": "Faut-il une autorisation pour louer en meublé de tourisme dans le Val-de-Marne ?",
-   "a": "Oui, pour tout logement autre que votre résidence principale, dans les douze communes que nous couvrons. Pour une personne physique, elle s'obtient sans compensation partout, sauf à Vincennes à partir du troisième bien ; une société y compense dès le premier. Le point à vérifier en priorité n'est donc pas l'autorisation elle-même mais le quota communal, qui peut limiter votre projet à un seul logement."
+   "a": "Oui, pour tout logement autre que votre résidence principale, dans les treize communes que nous couvrons. Pour une personne physique, elle s'obtient sans compensation partout, sauf à Vincennes à partir du troisième bien ; une société y compense dès le premier. Le point à vérifier en priorité n'est donc pas l'autorisation elle-même mais le quota communal, qui peut limiter votre projet à un seul logement."
   },
   {
    "q": "Combien de logements puis-je louer en courte durée dans le Val-de-Marne ?",
-   "a": "Cela dépend de la commune. Charenton-le-Pont autorise un logement par foyer fiscal, Alfortville, Chennevières-sur-Marne et Villejuif en autorisent deux, et Vincennes plafonne la part de meublés à 30 % par immeuble. Six communes n'ont publié aucun plafond, ce qui n'en garantit pas l'absence : nous interrogeons le service urbanisme avant de vous engager."
+   "a": "Cela dépend de la commune. Charenton-le-Pont autorise un logement par foyer fiscal, Alfortville, Chennevières-sur-Marne, Créteil et Vitry-sur-Seine en autorisent deux, et Vincennes plafonne la part de meublés à 30 % par immeuble. Six communes n'ont publié aucun plafond, ce qui n'en garantit pas l'absence : nous interrogeons le service urbanisme avant de vous engager."
   },
   {
    "q": "Pourquoi le siège de Coolok est-il à Joinville-le-Pont ?",
@@ -273,7 +286,7 @@
   },
   {
    "q": "Quelle taxe de séjour paie-t-on dans le Val-de-Marne ?",
-   "a": "Un meublé non classé supporte 5 % du coût hors taxes de la nuitée par personne, porté à 16,25 % avec les taxes additionnelles franciliennes, dans les onze communes qui l'ont instituée. Un meublé classé trois étoiles est taxé entre 3,25 et 5,53 € par personne et par nuit. Chennevières-sur-Marne n'applique aucune taxe de séjour."
+   "a": "Un meublé non classé supporte 5 % du coût hors taxes de la nuitée par personne, porté à 16,25 % avec les taxes additionnelles franciliennes, dans les douze communes qui l'ont instituée. Un meublé classé trois étoiles est taxé entre 3,25 et 5,53 € par personne et par nuit. Chennevières-sur-Marne n'applique aucune taxe de séjour."
   }
  ],
  "keywords": [

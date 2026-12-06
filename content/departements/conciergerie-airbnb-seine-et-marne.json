@@ -5,8 +5,8 @@
  "inName": "en Seine-et-Marne",
  "code": "77",
  "slug": "conciergerie-airbnb-seine-et-marne",
- "title": "Conciergerie Airbnb Seine-et-Marne (77) : Disney, Melun | Coolok",
- "description": "Huit communes suivies en Seine-et-Marne, du Val d'Europe à Melun : régimes d'autorisation, taxe de séjour et fourchettes de revenus. Commission 20 % HT.",
+ "title": "Conciergerie Airbnb Seine-et-Marne (77) près de Disney | Coolok",
+ "description": "Sept communes suivies en Seine-et-Marne, du Val d'Europe à Fontainebleau : régimes d'autorisation, taxe de séjour et fourchettes de revenus. Commission 20 % HT.",
  "h1": "Conciergerie Airbnb en Seine-et-Marne : deux marchés, deux réglementations",
  "image": "/assets/img/heros/dept-seine-et-marne.webp",
  "imageAlt": "Bords du Loing à Moret-sur-Loing, en Seine-et-Marne, avec l'église et le vieux pont au fond",
@@ -14,9 +14,9 @@
  "imageHeight": 680,
  "hero": {
   "eyebrow": "Conciergerie Airbnb Seine-et-Marne",
-  "lead": "La Seine-et-Marne est le département le plus contrasté de notre couverture. Au nord, la couronne des parcs impose une autorisation dès le premier logement mis en location. Au sud, Melun et Fontainebleau n'exigent rien de plus que la loi nationale, et prélèvent jusqu'à cinq fois moins de taxe de séjour."
+  "lead": "La Seine-et-Marne est le département le plus contrasté de notre couverture. Au nord, la couronne des parcs impose une autorisation dès le premier logement mis en location. Au sud, Fontainebleau n'exige rien de plus que la loi nationale."
  },
- "linkText": "Du Val d'Europe à Melun, huit communes",
+ "linkText": "Du Val d'Europe à Fontainebleau, sept communes",
  "sections": [
   {
    "type": "rich",
@@ -28,7 +28,7 @@
    "type": "table",
    "bg": "cream",
    "h2": "Nos communes en Seine-et-Marne, marché par marché",
-   "intro": "Huit communes suivies, du pied des parcs jusqu'au sud du département. Les fourchettes viennent de nos observations de marché, la colonne Régime de notre relevé réglementaire du 3 septembre 2026.",
+   "intro": "Sept communes suivies, du pied des parcs jusqu'au sud du département. Les fourchettes viennent de nos observations de marché, la colonne Régime de notre relevé réglementaire du 3 septembre 2026.",
    "head": [
     "Commune",
     "Prix par nuit",
@@ -85,13 +85,6 @@
      "sur audit",
      "sur audit",
      "Favorable"
-    ],
-    [
-     "[Melun](/conciergerie-airbnb-melun)",
-     "sur audit",
-     "sur audit",
-     "sur audit",
-     "Favorable"
     ]
    ],
    "source": "Fourchettes observées par Coolok sur les logements entiers de la commune : données de marché AirDNA croisées avec les plateformes de réservation, extraction du 9 juillet 2026. Estimations indicatives, hors charges et commission. Colonne Régime : relevé réglementaire Coolok du 3 septembre 2026."
@@ -102,7 +95,7 @@
    "variant": "info",
    "icon": "law",
    "title": "Ce que dit la loi en Seine-et-Marne",
-   "md": "En Seine-et-Marne, aucune règle départementale ne s'applique : les quatre communes du Val d'Europe que nous couvrons (Chessy, Serris, Magny-le-Hongre, Bailly-Romainvilliers) exigent une autorisation de changement d'usage depuis le 1er juin 2024, avec compensation pour les sociétés à Chessy et à Serris, alors que Bussy-Saint-Georges, Chalifert, Fontainebleau et Melun n'imposent aucune autorisation de ce type au 3 septembre 2026. Le plafond de la résidence principale reste fixé à 120 jours dans tout le département, et notre équipe interroge le service urbanisme concerné avant chaque publication d'annonce.",
+   "md": "En Seine-et-Marne, aucune règle départementale ne s'applique : les quatre communes du Val d'Europe que nous couvrons (Chessy, Serris, Magny-le-Hongre, Bailly-Romainvilliers) exigent une autorisation de changement d'usage depuis le 1er juin 2024, avec compensation pour les sociétés à Chessy et à Serris, alors que Bussy-Saint-Georges, Chalifert et Fontainebleau n'imposent aucune autorisation de ce type au 3 septembre 2026. Le plafond de la résidence principale reste fixé à 120 jours dans tout le département, et notre équipe interroge le service urbanisme concerné avant chaque publication d'annonce.",
    "cta": {
     "label": "Comprenez la loi Le Meur",
     "href": "/blog/loi-le-meur",
@@ -169,12 +162,6 @@
      "13 % du coût HT par personne et par nuit (4 % voté), plafond 13,00 €",
      "tarif voté par l'agglomération",
      "Fontainebleau"
-    ],
-    [
-     "Melun Val de Seine",
-     "3,25 % du coût de la nuitée, soit le minimum légal majoré",
-     "tarif voté par l'agglomération",
-     "Melun"
     ]
    ],
    "source": "Délibérations des collectivités et fichier DELTA de la DGFiP au 1er janvier 2026, relevés le 3 septembre 2026. En Seine-et-Marne, trois taxes additionnelles s'ajoutent partout au tarif voté (département 10 %, Société du Grand Paris 15 %, Île-de-France Mobilités 200 %), soit un multiplicateur de 3,25."
@@ -185,7 +172,7 @@
    "h2": "Cinq vérifications avant d'acheter pour louer en Seine-et-Marne",
    "intro": "Dans ce département, la même somme investie ne produit pas le même résultat à vingt kilomètres près. Voici l'ordre dans lequel nous instruisons un dossier.",
    "items": [
-    "Le régime de la commune : autorisation exigée dans les quatre villes du Val d'Europe depuis le 1er juin 2024, rien de tel à Bussy-Saint-Georges, Chalifert, Fontainebleau et Melun au 3 septembre 2026",
+    "Le régime de la commune : autorisation exigée dans les quatre villes du Val d'Europe depuis le 1er juin 2024, rien de tel à Bussy-Saint-Georges, Chalifert et Fontainebleau au 3 septembre 2026",
     "Votre statut de détention : à Chessy et à Serris, une société qui achète dans certaines zones d'aménagement se voit imposer une compensation, un particulier non",
     "Le zonage du plan local d'urbanisme, décisif à Bussy-Saint-Georges où la location d'une résidence secondaire n'est permise que dans certaines zones",
     "La classe du diagnostic de performance énergétique : A à E exigée pour toute nouvelle autorisation de changement d'usage, A à D à compter du 1er janvier 2034",
@@ -210,7 +197,7 @@
   },
   {
    "q": "Faut-il une autorisation pour louer en meublé de tourisme en Seine-et-Marne ?",
-   "a": "Cela dépend uniquement de votre commune. Chessy, Serris, Magny-le-Hongre et Bailly-Romainvilliers l'exigent depuis le 1er juin 2024 pour tout logement autre que votre résidence principale. À Bussy-Saint-Georges, Chalifert, Fontainebleau et Melun, aucune délibération de ce type n'a été trouvée au 3 septembre 2026, mais la déclaration en mairie reste due."
+   "a": "Cela dépend uniquement de votre commune. Chessy, Serris, Magny-le-Hongre et Bailly-Romainvilliers l'exigent depuis le 1er juin 2024 pour tout logement autre que votre résidence principale. À Bussy-Saint-Georges, Chalifert et Fontainebleau, aucune délibération de ce type n'a été trouvée au 3 septembre 2026, mais la déclaration en mairie reste due."
   },
   {
    "q": "Vaut-il mieux investir près des parcs ou au sud de la Seine-et-Marne ?",
@@ -218,11 +205,11 @@
   },
   {
    "q": "Quelle taxe de séjour paie-t-on en Seine-et-Marne ?",
-   "a": "Elle est fixée par votre intercommunalité, puis majorée de 225 % de taxes additionnelles franciliennes. Un meublé non classé supporte 16,25 % du coût hors taxes de la nuitée en Val d'Europe, plafonné à 15,93 € par personne, contre 11,375 % à Marne et Gondoire et 3,25 % à Melun Val de Seine (relevé du 3 septembre 2026)."
+   "a": "Elle est fixée par votre intercommunalité, puis majorée de 225 % de taxes additionnelles franciliennes. Un meublé non classé supporte 16,25 % du coût hors taxes de la nuitée en Val d'Europe, plafonné à 15,93 € par personne, contre 11,375 % à Marne et Gondoire et 13 % au Pays de Fontainebleau (relevé du 3 septembre 2026)."
   },
   {
-   "q": "Coolok intervient-il à Fontainebleau et à Melun ?",
-   "a": "Oui, ces deux communes font partie de notre couverture et disposent de leur propre page. Nos équipes rayonnent depuis Joinville-le-Pont et le Val d'Europe. Pour une commune du département qui ne figure pas dans notre tableau, nous étudions la faisabilité au cas par cas et nous vous répondons avant de vous engager."
+   "q": "Coolok intervient-il à Fontainebleau et dans le sud du département ?",
+   "a": "Oui, Fontainebleau fait partie de notre couverture et dispose de sa propre page. Nos équipes rayonnent depuis Joinville-le-Pont et le Val d'Europe. Pour une commune du département qui ne figure pas dans notre tableau, nous étudions la faisabilité au cas par cas et nous vous répondons avant de vous engager."
   }
  ],
  "keywords": [

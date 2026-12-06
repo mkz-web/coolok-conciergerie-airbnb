@@ -1,0 +1,203 @@
+{
+ "url": "/conciergerie-airbnb-vitry-sur-seine",
+ "type": "commune",
+ "name": "Vitry-sur-Seine",
+ "slug": "vitry-sur-seine",
+ "dept": "94",
+ "title": "Conciergerie Airbnb Vitry-sur-Seine (94), Sanofi et T9 | Coolok",
+ "description": "Coolok exploite votre logement à Vitry-sur-Seine : un seul hôtel en ville, Sanofi qui s'agrandit, tram T9 vers Orly. Commission 20 % HT tout compris.",
+ "h1": "Conciergerie Airbnb à Vitry-sur-Seine, entre Seine et tram T9",
+ "image": "/assets/img/heros/vitry-sur-seine.webp",
+ "imageAlt": "Allée du parc du Coteau Marcel-Cosette à Vitry-sur-Seine au printemps",
+ "imageWidth": 864,
+ "imageHeight": 648,
+ "hero": {
+  "eyebrow": "Val-de-Marne, tram T9 et future ligne 15",
+  "lead": "Vitry-sur-Seine compte 93 963 habitants et un seul hôtel, non classé, de 80 chambres au 1er janvier 2026 (INSEE). Pour une ville de cette taille, c'est presque rien : le meublé y tient lieu d'hôtellerie pour les salariés en mission, les stagiaires et les voyageurs d'Orly."
+ },
+ "linkText": "Sanofi, tram T9, un seul hôtel en ville",
+ "sections": [
+  {
+   "type": "rich",
+   "bg": "white",
+   "h2": "Une ville industrielle qui grandit, et presque pas d'hôtels",
+   "md": "Vitry n'est pas une ville de tourisme, c'est une ville de travail. Sanofi y construit une nouvelle usine de biomédicaments et prévoit d'y regrouper une partie des équipes de son site de Gentilly d'ici l'été 2027, et le tram T9 relie la ville à la Porte de Choisy comme à Orly : le tableau ci-dessous donne les chiffres et leurs sources.\n\nPour un propriétaire, la demande ressemble à celle d'un quartier d'affaires : des missions de quelques jours à quelques semaines, en semaine surtout, des voyageurs qui passent par Orly, des stagiaires et des prestataires de l'industrie. Ils attendent un logement fonctionnel, une cuisine, une connexion fiable et un prix sobre, plutôt qu'un décor.\n\nLe cadre local est strict mais lisible : toute location d'un logement autre que la résidence principale demande une autorisation préalable du maire, personnelle, accordée pour cinq ans et renouvelable deux fois, dans la limite de deux logements par propriétaire, sans compensation (délibération de l'établissement public territorial Grand-Orly Seine Bièvre du 8 octobre 2019). Certains logements en sont exclus d'office : nous les écartons avant toute démarche."
+  },
+  {
+   "type": "table",
+   "bg": "white",
+   "h2": "Ce qui fait venir les voyageurs à Vitry-sur-Seine",
+   "intro": "Les chiffres qui expliquent la demande locale, relevés sur des sources officielles.",
+   "head": [
+    "Ce qui compte",
+    "Le chiffre",
+    "Source"
+   ],
+   "rows": [
+    [
+     "Sanofi à Vitry : nouvelle usine de biomédicaments annoncée le 13/05/2024",
+     "1 milliard d'euros d'investissement ; production d'anticorps monoclonaux doublée ; 350 emplois directs",
+     "Sanofi, communiqué de presse du 13/05/2024"
+    ],
+    [
+     "Regroupement des équipes de Sanofi Gentilly",
+     "700 à 1 000 salariés transférés à Vitry d'ici l'été 2027",
+     "Les Echos (08/11/2024)"
+    ],
+    [
+     "Tram T9, de la Porte de Choisy à Orly-Gaston Viens par Vitry",
+     "19 stations ; 6 communes desservies ; environ 30 minutes de bout en bout ; plus de 70 000 voyageurs par jour",
+     "Île-de-France Mobilités (consulté le 05/12/2026)"
+    ],
+    [
+     "Ligne 15 Sud : gares Vitry Centre et Les Ardoines",
+     "mise en service reportée à l'automne 2027",
+     "Société des grands projets, communiqués des 25/06/2026 et 24/09/2026"
+    ],
+    [
+     "Prix de l'immobilier",
+     "4 198 €/m² (prix médian tous biens au 01/11/2026) ; 3 833 €/m² pour les appartements vendus en 2025 (389 ventes)",
+     "Figaro Immobilier (01/11/2026) ; DVF, DGFiP (ventes 2025)"
+    ],
+    [
+     "Population 2023, logements, emplois, hôtellerie",
+     "93 963 habitants ; 41 651 logements dont 79,3 % d'appartements et 93,5 % de résidences principales ; 28 235 emplois ; 1 hôtel non classé de 80 chambres au 01/01/2026",
+     "INSEE, dossier complet de la commune (consulté le 05/12/2026)"
+    ]
+   ],
+   "source": "Relevé Coolok, décembre 2026. Chaque chiffre provient de la source citée."
+  },
+  {
+   "type": "callout",
+   "bg": "white",
+   "tight": true,
+   "variant": "info",
+   "icon": "euro",
+   "title": "Les prix affichés à Vitry-sur-Seine pour une semaine de janvier 2027",
+   "md": "Sur Airbnb, le prix médian d'un appartement entier à Vitry-sur-Seine pour 7 nuits du 11 au 18 janvier 2027 était de 92 € par nuit, soit 641 € au total affiché pour le séjour, avec une fourchette de 53 à 114 € par nuit, sur 12 annonces situées dans la commune relevées le 5 décembre 2026 (21 annonces en première page, communes voisines comprises). Ce chiffre est un prix affiché en hiver, pas un revenu réalisé : votre audit chiffré part de votre logement, de sa capacité et de son taux d'occupation réel.",
+   "cta": {
+    "label": "Demandez votre audit",
+    "href": "/simulateur-locatif",
+    "style": "primary",
+    "icon": "calc"
+   }
+  },
+  {
+   "type": "callout",
+   "bg": "white",
+   "variant": "info",
+   "icon": "law",
+   "title": "Ce que dit la loi à Vitry-sur-Seine",
+   "md": "- **Changement d'usage** : oui, autorisation préalable du maire sur tout le territoire pour tout logement autre que la résidence principale : personnelle, accordée pour cinq ans, renouvelable deux fois par décision expresse, soit quinze ans au plus (délibération de Grand-Orly Seine Bièvre n° 2019-10-08_1585 du 08/10/2019)\n- **Compensation** : non, écartée par la délibération\n- **Sociétés** : oui, l'autorisation peut être demandée par une personne physique ou morale\n- **Limites** : deux logements au plus par propriétaire ; immeuble livré depuis plus de cinq ans ; au plus la moitié de la surface d'habitation d'un même immeuble\n- **Logements exclus** : logements conventionnés, logements de fonction ou de gardien, logements en foyer\n- **Si vous louez votre résidence principale** : pas d'autorisation en dessous de 120 jours par an\n- **Numéro d'enregistrement** : oui, déclaration obligatoire avec numéro à Vitry depuis le 01/02/2020, sur le portail de la taxe de séjour de la ville\n- **Taxe de séjour 2026** (meublé non classé) : 5 % du prix HT par personne et par nuitée ; 16,25 % avec les taxes additionnelles ; plafond communal de 3,64 €, soit 11,83 € toutes taxes\n- **Où déposer le dossier** : service Habitat de la Ville, 2 avenue Youri-Gagarine.\n\nRelevé Coolok du 5 décembre 2026 auprès des sources officielles ([Ville de Vitry-sur-Seine](https://www.vitry94.fr/locations-saisonnieres-et-taxe-de-sejour-a-vitry-sur-seine/) et [portail de la taxe de séjour](https://vitry94.taxesejour.fr/)). Nous vérifions votre adresse avant toute mise en ligne.",
+   "cta": {
+    "label": "Comprenez la loi Le Meur",
+    "href": "/blog/loi-le-meur",
+    "style": "secondary"
+   }
+  },
+  {
+   "type": "cards",
+   "bg": "cream",
+   "h2": "Ce qu'il faut vérifier avant de louer à Vitry",
+   "intro": "Trois points écartent un logement d'emblée. Mieux vaut les regarder avant d'acheter ou de meubler.",
+   "cols": 3,
+   "items": [
+    {
+     "icon": "home",
+     "title": "Le statut du logement",
+     "text": "Un logement conventionné, de fonction, de gardien ou en foyer ne peut pas être autorisé. À Vitry, 35,0 % des résidences principales sont des HLM (INSEE) : le statut d'un appartement se vérifie avant tout."
+    },
+    {
+     "icon": "doc",
+     "title": "L'âge de l'immeuble",
+     "text": "L'immeuble doit être livré depuis plus de cinq ans. Un appartement neuf acheté dans un programme récent devra attendre avant de pouvoir être loué en courte durée."
+    },
+    {
+     "icon": "map",
+     "title": "La part de l'immeuble",
+     "text": "La location de courte durée ne peut pas dépasser la moitié de la surface d'habitation d'un même immeuble. Dans une petite copropriété déjà louée, la place peut manquer."
+    }
+   ]
+  },
+  {
+   "type": "cards",
+   "bg": "white",
+   "h2": "Qui loue à Vitry-sur-Seine",
+   "intro": "",
+   "cols": 3,
+   "items": [
+    {
+     "icon": "users",
+     "title": "Salariés en mission",
+     "text": "Les chantiers et l'extension du site de Sanofi, comme les entreprises de la ville (28 235 emplois selon l'INSEE), font venir des professionnels pour quelques jours ou quelques semaines, du lundi au vendredi."
+    },
+    {
+     "icon": "train",
+     "title": "Voyageurs d'Orly",
+     "text": "Le tram T9 rejoint Orly : une clientèle de passage, qui arrive tard ou repart tôt et apprécie une arrivée autonome et des consignes claires."
+    },
+    {
+     "icon": "bed",
+     "title": "Stagiaires et nouveaux arrivants",
+     "text": "Ceux qui cherchent un pied-à-terre le temps de trouver un logement à l'année. Ils restent plusieurs semaines et regardent d'abord le prix total du séjour."
+    }
+   ]
+  },
+  {
+   "type": "rich",
+   "bg": "cream",
+   "h2": "La saison à Vitry-sur-Seine",
+   "md": "À Vitry, la demande suit le calendrier du travail plus que celui des vacances. Les semaines sont plus pleines que les week-ends, l'activité ralentit en août et entre Noël et le jour de l'an, et repart à la rentrée. Le prix se pilote donc autrement qu'à Paris : un tarif stable en semaine, une remise pour les séjours longs, et des week-ends proposés aux voyageurs de passage par Orly.",
+   "narrow": true
+  },
+  {
+   "type": "checklist",
+   "bg": "white",
+   "h2": "Ce que Coolok fait pour votre logement à Vitry-sur-Seine",
+   "intro": "Notre façon de travailler à Vitry tient compte de la règle locale et de qui vient dormir ici.",
+   "items": [
+    "Vérification du statut du logement, de l'âge de l'immeuble et de la part déjà louée avant toute démarche",
+    "Demande d'autorisation préalable montée avec vous et déposée au service Habitat de la Ville",
+    "Déclaration du logement et numéro d'enregistrement reporté sur chaque annonce",
+    "Tarification pensée pour les séjours en semaine et les missions de plusieurs semaines",
+    "Message d'arrivée avec l'itinéraire depuis le tram T9 et Orly, écrit noir sur blanc"
+   ],
+   "cta": {
+    "label": "Découvrez nos services en détail",
+    "href": "/services",
+    "style": "secondary"
+   }
+  }
+ ],
+ "quote": {
+  "text": "Vitry, c'est une ville où l'on vient travailler. Nos voyageurs arrivent le lundi, repartent le vendredi, et ce qu'ils veulent est simple : un logement propre, une bonne connexion, une cuisine et un prix honnête. La règle locale est exigeante, alors on la regarde avant tout le reste : un logement qui ne peut pas être autorisé, on le dit tout de suite au propriétaire.",
+  "pending": true
+ },
+ "faq": [
+  {
+   "q": "Combien rapporte un logement en location courte durée à Vitry-sur-Seine ?",
+   "a": "Nous n'affichons pas de fourchette de revenus pour Vitry tant qu'elle n'est pas mesurée sur assez de logements comparables. Le seul repère publié ici est un prix affiché : 92 € par nuit en médiane pour un appartement entier, sur une semaine de janvier 2027 (relevé Airbnb du 5 décembre 2026, 12 annonces). Votre audit chiffré part de votre logement, de sa capacité et de son emplacement, sous 48 heures."
+  },
+  {
+   "q": "Faut-il une autorisation pour louer en courte durée à Vitry-sur-Seine ?",
+   "a": "Oui, pour tout logement autre que votre résidence principale : une autorisation préalable du maire, personnelle, accordée pour cinq ans et renouvelable deux fois, dans la limite de deux logements par propriétaire (délibération de Grand-Orly Seine Bièvre du 8 octobre 2019). Votre résidence principale louée moins de 120 jours par an n'en demande pas. La déclaration avec numéro d'enregistrement est obligatoire dans tous les cas."
+  },
+  {
+   "q": "Un appartement neuf peut-il être loué en courte durée à Vitry ?",
+   "a": "Pas tout de suite : la délibération exige un immeuble livré depuis plus de cinq ans. Un logement conventionné, de fonction ou de gardien est exclu, quelle que soit sa date. Nous vérifions ces points avec vous avant toute démarche, pour ne pas monter un dossier qui serait refusé."
+  },
+  {
+   "q": "Peut-on louer à Vitry par une société ?",
+   "a": "Oui : la délibération ouvre l'autorisation aux personnes physiques comme aux personnes morales, dans la même limite de deux logements par propriétaire. Une SCI peut donc déposer la demande, avec les mêmes conditions sur l'immeuble et le statut du logement."
+  },
+  {
+   "q": "Quelle taxe de séjour s'applique à Vitry-sur-Seine ?",
+   "a": "Pour un meublé non classé, 5 % du prix HT par personne et par nuitée, soit 16,25 % avec les taxes additionnelles, dans la limite d'un plafond de 11,83 € toutes taxes par personne et par nuit (portail de la taxe de séjour de Vitry, 2026)."
+  }
+ ],
+ "keywords": [
+  "conciergerie airbnb vitry sur seine",
+  "conciergerie vitry sur seine",
+  "location courte duree vitry sur seine"
+ ]
+}

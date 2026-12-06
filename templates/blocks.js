@@ -234,7 +234,9 @@ B.contactForm = (b, ctx) => {
 };
 
 B.simulateur = (b, ctx) => {
-  const communes = ctx.data.communes.filter((c) => c.data && c.data.revenu_mensuel).map((c) => ({ n: c.name, s: c.slug, d: c.dept, r: c.data.revenu_mensuel, p: c.data.prix_nuitee, o: c.data.taux_occupation, u: c.url }));
+  // Toutes les pages communes, avec ou sans fourchette publiée (Créteil, Vitry-sur-Seine et Fontainebleau n'en ont pas) :
+  // la fourchette ne sert plus qu'au champ caché « estimation » lu par Thierry.
+  const communes = ctx.data.communes.map((c) => { const d = c.data || {}; return { n: c.name, s: c.slug, d: c.dept, r: d.revenu_mensuel, p: d.prix_nuitee, o: d.taux_occupation, u: c.url }; });
   const options = communes.map((c) => `<option value="${esc(c.s)}">${esc(c.n)} (${esc(c.d)})</option>`).join('');
   // Options des pages de campagne : preuve (le fondateur et la note Google à l'étape où l'on demande le téléphone),
   // nomFacultatif (le Worker n'exige que le prénom), suivi (événements d'étape GA4 et Meta, assets/js/site.js),

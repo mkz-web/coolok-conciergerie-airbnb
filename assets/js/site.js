@@ -145,7 +145,7 @@
       for (var i = 0; i < communes.length; i++) if (communes[i].s === slug) c = communes[i];
       var chambres = Number($('select[name="chambres"]', form).value);
       var type = $('select[name="type_bien"]', form).value;
-      $('input[name="estimation"]', form).value = c ? c.n + ' : ' + (c.r || '') + ' (' + type + ', ' + chambres + ' ch.)' : 'hors base';
+      $('input[name="estimation"]', form).value = c ? c.n + ' : ' + (c.r || 'sans fourchette publiée') + ' (' + type + ', ' + chambres + ' ch.)' : 'hors base';
     }
     // « Autre commune » : le nom devient obligatoire dès que le champ est affiché.
     function syncAutre() {

@@ -1,0 +1,203 @@
+{
+ "url": "/conciergerie-airbnb-creteil",
+ "type": "commune",
+ "name": "Créteil",
+ "slug": "creteil",
+ "dept": "94",
+ "title": "Conciergerie Airbnb Créteil (94), Mondor et UPEC | Coolok",
+ "description": "Coolok exploite votre logement à Créteil : hôpital Henri-Mondor, université UPEC, métro 8 et câble C1. Commission 20 % HT tout compris, audit sous 48 h.",
+ "h1": "Conciergerie Airbnb à Créteil, préfecture du Val-de-Marne",
+ "image": "/assets/img/heros/creteil.webp",
+ "imageAlt": "Vue aérienne de Créteil et de son lac, entouré par les quartiers de la ville",
+ "imageWidth": 864,
+ "imageHeight": 646,
+ "hero": {
+  "eyebrow": "Val-de-Marne, Henri-Mondor, UPEC et métro 8",
+  "lead": "Créteil compte 93 397 habitants et seulement 6 hôtels pour 530 chambres au 1er janvier 2026 (INSEE). Entre l'hôpital Henri-Mondor, plus de 42 000 étudiants à l'UPEC et les services de la préfecture, la ville fait venir des patients, des soignants et des professionnels qui ont besoin de dormir sur place."
+ },
+ "linkText": "Henri-Mondor, UPEC, lac et métro 8",
+ "sections": [
+  {
+   "type": "rich",
+   "bg": "white",
+   "h2": "Une ville de soins et d'études, avec peu d'hôtels",
+   "md": "L'hôpital universitaire Henri-Mondor (AP-HP) soigne des dizaines de milliers de patients chaque année et l'Université Paris-Est Créteil réunit des dizaines de milliers d'étudiants : le tableau ci-dessous donne leurs chiffres et leurs sources. En face, l'offre hôtelière de la commune reste très mince.\n\nPour un propriétaire, cela dessine une clientèle précise : des proches de patients, des soignants en renfort, des enseignants invités et des professionnels en mission, qui réservent pour une raison et non pour le plaisir. Ils veulent un logement calme, une cuisine, une connexion fiable et des dates qui peuvent bouger. Depuis le 13 décembre 2025, le câble C1 relie aussi Villeneuve-Saint-Georges à la station Créteil-Pointe du Lac du métro 8 en 18 minutes (Département du Val-de-Marne), ce qui élargit la zone d'où l'on vient travailler à Créteil.\n\nLe cadre local est clair et assez souple pour une résidence secondaire : une autorisation temporaire de changement d'usage, accordée pour deux ans à une personne physique, dans la limite de deux autorisations par loueur (délibération de Grand Paris Sud Est Avenir du 19 juin 2019). Nous montons ce dossier avec vous avant toute mise en ligne."
+  },
+  {
+   "type": "table",
+   "bg": "white",
+   "h2": "Ce qui fait venir les voyageurs à Créteil",
+   "intro": "Les chiffres qui expliquent la demande locale, relevés sur des sources officielles.",
+   "head": [
+    "Ce qui compte",
+    "Le chiffre",
+    "Source"
+   ],
+   "rows": [
+    [
+     "Hôpital universitaire Henri-Mondor (AP-HP) : personnel, lits et patients par an",
+     "4 500 professionnels ; plus de 750 lits ; 42 000 patients en hospitalisation complète et 72 000 en ambulatoire chaque année",
+     "AP-HP, page de l'hôpital Henri-Mondor (consultée le 05/12/2026)"
+    ],
+    [
+     "Université Paris-Est Créteil (UPEC) : étudiants, formations, composantes",
+     "plus de 42 000 étudiants ; 500 formations ; 14 facultés ; 28 laboratoires",
+     "UPEC, espace presse (mis à jour le 24/11/2026)"
+    ],
+    [
+     "Câble C1, premier téléphérique d'Île-de-France, mis en service le 13/12/2025",
+     "Villeneuve-Saint-Georges à Créteil-Pointe du Lac (métro 8) en 18 minutes ; 11 000 voyageurs par jour attendus",
+     "Département du Val-de-Marne (07/11/2025) et Île-de-France Mobilités"
+    ],
+    [
+     "Ligne 15 Sud : gare Créteil L'Échat",
+     "mise en service reportée à l'automne 2027",
+     "Société des grands projets, communiqués des 25/06/2026 et 24/09/2026"
+    ],
+    [
+     "Prix de l'immobilier",
+     "4 426 €/m² (prix médian tous biens au 01/11/2026) ; 3 531 €/m² pour les appartements vendus en 2025 (553 ventes)",
+     "Figaro Immobilier (01/11/2026) ; DVF, DGFiP (ventes 2025)"
+    ],
+    [
+     "Population 2023, logements, emplois, niveau de vie",
+     "93 397 habitants ; +0,5 % par an entre 2017 et 2023 ; 41 569 logements dont 95,2 % de résidences principales et 1,0 % de résidences secondaires ; 59 987 emplois ; niveau de vie médian 23 720 €",
+     "INSEE, dossier complet de la commune (consulté le 05/12/2026)"
+    ]
+   ],
+   "source": "Relevé Coolok, décembre 2026. Chaque chiffre provient de la source citée."
+  },
+  {
+   "type": "callout",
+   "bg": "white",
+   "tight": true,
+   "variant": "info",
+   "icon": "euro",
+   "title": "Les prix affichés à Créteil pour une semaine de janvier 2027",
+   "md": "Sur Airbnb, le prix médian d'un appartement entier à Créteil pour 7 nuits du 11 au 18 janvier 2027 était de 104 € par nuit, soit 729 € au total affiché pour le séjour, avec une fourchette de 80 à 140 € par nuit, sur 9 annonces situées dans la commune relevées le 5 décembre 2026 (24 annonces en première page, communes voisines comprises). Ce chiffre est un prix affiché en hiver, pas un revenu réalisé : votre audit chiffré part de votre logement, de sa capacité et de son taux d'occupation réel.",
+   "cta": {
+    "label": "Demandez votre audit",
+    "href": "/simulateur-locatif",
+    "style": "primary",
+    "icon": "calc"
+   }
+  },
+  {
+   "type": "callout",
+   "bg": "white",
+   "variant": "info",
+   "icon": "law",
+   "title": "Ce que dit la loi à Créteil",
+   "md": "- **Changement d'usage** : oui pour une résidence secondaire : autorisation temporaire accordée pour deux ans à une personne physique, deux autorisations au plus par loueur (délibération de Grand Paris Sud Est Avenir n° CT2019.3/055 du 19/06/2019), demande instruite par la commune\n- **Compensation** : non, la délibération n'en prévoit pas\n- **Sociétés** : l'autorisation temporaire vise les personnes physiques ; la délibération ne prévoit rien pour une société\n- **Si vous louez votre résidence principale** : 120 jours par année civile, plafond national\n- **Numéro d'enregistrement** : oui, déclaration en ligne sur le portail de la taxe de séjour de Créteil, numéro délivré immédiatement, à mentionner sur toutes les annonces\n- **Taxe de séjour 2026** (meublé non classé) : 5 % du prix HT par personne et par nuitée ; 16,25 % avec les taxes additionnelles ; plafond communal de 4,00 €, soit 13,00 € toutes taxes\n- **À prévoir dans votre dossier** : attestation de décence du logement ; règlement de copropriété qui ne s'oppose pas à cet usage ; si vous êtes locataire, l'accord écrit de votre bailleur ; [DPE](/blog/dpe-airbnb).\n\nRelevé Coolok du 5 décembre 2026 auprès des sources officielles ([délibération du 19 juin 2019](https://sudestavenir.fr/wp-content/uploads/2019/07/raa-n17-avrl-juillet-2019.pdf) et [portail de la taxe de séjour de Créteil](https://creteil.taxesejour.fr/)). Nous vérifions votre adresse avant toute mise en ligne.",
+   "cta": {
+    "label": "Comprenez la loi Le Meur",
+    "href": "/blog/loi-le-meur",
+    "style": "secondary"
+   }
+  },
+  {
+   "type": "cards",
+   "bg": "cream",
+   "h2": "Où la location de courte durée fonctionne à Créteil",
+   "intro": "Ici, la bonne adresse se juge à la station de métro la plus proche.",
+   "cols": 3,
+   "items": [
+    {
+     "icon": "home",
+     "title": "L'Échat et Henri-Mondor",
+     "text": "Les rues autour de l'hôpital, recherchées par les proches de patients et les soignants. La future gare de la ligne 15 Sud, annoncée pour l'automne 2027, renforcera ce secteur sans qu'il faille compter dessus aujourd'hui."
+    },
+    {
+     "icon": "doc",
+     "title": "Créteil-Université",
+     "text": "Le campus centre de l'UPEC et ses abords : enseignants invités, jurys, chercheurs de passage et stagiaires, pour des séjours de quelques nuits à quelques semaines, surtout hors été."
+    },
+    {
+     "icon": "train",
+     "title": "Pointe du Lac et le lac",
+     "text": "Le terminus du métro 8, relié depuis décembre 2025 au câble C1. Le cadre du lac plaît aux familles et aux séjours plus longs, avec un accès direct à Paris sans changement."
+    }
+   ]
+  },
+  {
+   "type": "cards",
+   "bg": "white",
+   "h2": "Qui loue à Créteil",
+   "intro": "",
+   "cols": 3,
+   "items": [
+    {
+     "icon": "users",
+     "title": "Proches de patients",
+     "text": "Une partie de la demande vient de familles qui doivent rester près de l'hôpital Henri-Mondor pendant une hospitalisation. Elles attendent de la souplesse sur les dates et un logement où l'on peut vraiment se reposer."
+    },
+    {
+     "icon": "doc",
+     "title": "Monde universitaire",
+     "text": "Enseignants invités, membres de jury, chercheurs et stagiaires de l'UPEC réservent en semaine, avec des besoins sobres : un bureau ou une table, une bonne connexion et le calme."
+    },
+    {
+     "icon": "calendar",
+     "title": "Professionnels en mission",
+     "text": "Préfecture, services du Département, hôpital et entreprises : la commune compte 59 987 emplois (INSEE). Ces voyageurs remplissent les nuits du lundi au jeudi que les touristes laissent libres."
+    }
+   ]
+  },
+  {
+   "type": "rich",
+   "bg": "cream",
+   "h2": "La saison à Créteil",
+   "md": "Créteil ne vit pas au rythme du tourisme de loisirs. L'hôpital tourne toute l'année, l'université suit son calendrier de cours, d'examens et de soutenances, et les missions professionnelles se concentrent en semaine. Le calendrier se remplit donc plutôt du lundi au jeudi, avec un creux possible en été quand le campus se vide. Le prix se pilote en conséquence : un tarif juste en semaine, des séjours longs encouragés par une remise dégressive, et les week-ends ouverts aux familles et aux voyageurs de passage.",
+   "narrow": true
+  },
+  {
+   "type": "checklist",
+   "bg": "white",
+   "h2": "Ce que Coolok fait pour votre logement à Créteil",
+   "intro": "Notre façon de travailler à Créteil tient compte de qui vient dormir ici.",
+   "items": [
+    "Demande d'autorisation temporaire de changement d'usage montée avec vous : attestation de décence, règlement de copropriété, accord du bailleur si vous êtes locataire",
+    "Déclaration du logement et numéro d'enregistrement reporté sur chaque annonce",
+    "Conditions souples pour les proches de patients : prolongation acceptée en cours de séjour, arrivée autonome",
+    "Équipement de séjour long contrôlé : cuisine complète, lave-linge, espace de travail, connexion vérifiée",
+    "Itinéraire à pied et en métro jusqu'à Henri-Mondor et au campus de l'UPEC, écrit noir sur blanc dans le message d'arrivée"
+   ],
+   "cta": {
+    "label": "Découvrez nos services en détail",
+    "href": "/services",
+    "style": "secondary"
+   }
+  }
+ ],
+ "quote": {
+  "text": "À Créteil, on ne loue pas à des touristes, on loue à des gens qui ont une raison d'être là : un proche à l'hôpital, un cours à donner, une mission de trois semaines. Ce qu'ils attendent, c'est un logement qui fonctionne du premier soir, un lit correct, une cuisine et quelqu'un qui répond. Si on fait ça bien, ils reviennent, et ils en parlent autour d'eux.",
+  "pending": true
+ },
+ "faq": [
+  {
+   "q": "Combien rapporte un logement en location courte durée à Créteil ?",
+   "a": "Nous n'affichons pas de fourchette de revenus pour Créteil tant qu'elle n'est pas mesurée sur assez de logements comparables. Le seul repère publié ici est un prix affiché : 104 € par nuit en médiane pour un appartement entier, sur une semaine de janvier 2027 (relevé Airbnb du 5 décembre 2026, 9 annonces). Votre audit chiffré part de votre logement, de sa capacité et de son emplacement, sous 48 heures."
+  },
+  {
+   "q": "Faut-il une autorisation pour louer en courte durée à Créteil ?",
+   "a": "Pour une résidence secondaire, oui : une autorisation temporaire de changement d'usage, accordée pour deux ans à une personne physique, dans la limite de deux autorisations par loueur (délibération de Grand Paris Sud Est Avenir du 19 juin 2019). Le dossier comprend une attestation de décence, et l'accord du bailleur si vous êtes locataire. Pour votre résidence principale, le plafond national de 120 jours par an s'applique."
+  },
+  {
+   "q": "Peut-on louer à Créteil par une société ?",
+   "a": "La délibération de 2019 ne prévoit d'autorisation temporaire que pour les personnes physiques et ne dit rien des sociétés. Si votre logement appartient à une SCI ou à une autre société, nous vérifions avec le service de la commune la démarche applicable à votre cas avant de lancer quoi que ce soit."
+  },
+  {
+   "q": "Quels quartiers de Créteil se louent le mieux ?",
+   "a": "Ceux qui sont proches d'une station du métro 8 : Créteil-L'Échat pour l'hôpital Henri-Mondor, Créteil-Université pour le campus de l'UPEC, Pointe du Lac pour le cadre du lac et le câble C1. Ce qui fait la différence est le temps de trajet réel jusqu'à l'hôpital ou au campus, annoncé honnêtement dans l'annonce."
+  },
+  {
+   "q": "Quelle taxe de séjour s'applique à Créteil ?",
+   "a": "Pour un meublé non classé, 5 % du prix HT par personne et par nuitée, soit 16,25 % avec les taxes additionnelles, dans la limite d'un plafond de 13,00 € toutes taxes par personne et par nuit (portail de la taxe de séjour de Créteil, 2026)."
+  }
+ ],
+ "keywords": [
+  "conciergerie airbnb creteil",
+  "conciergerie creteil",
+  "location courte duree creteil"
+ ]
+}

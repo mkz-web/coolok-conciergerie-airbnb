@@ -78,8 +78,8 @@
    "cols": 3,
    "items": [
     { "title": "Val d'Europe et Disneyland Paris", "href": "/conciergerie-airbnb-val-d-europe", "text": "Chessy, Serris, Magny-le-Hongre, Bailly, Bussy, Chalifert" },
-    { "title": "Val-de-Marne (94)", "href": "/conciergerie-airbnb-val-de-marne", "text": "Vincennes, Saint-Mandé, Vitry, Ivry, Nogent, Saint-Maur, Maisons-Alfort, Alfortville, Saint-Maurice" },
-    { "title": "Seine-et-Marne (77)", "href": "/conciergerie-airbnb-seine-et-marne", "text": "Val d'Europe, Fontainebleau, Melun" },
+    { "title": "Val-de-Marne (94)", "href": "/conciergerie-airbnb-val-de-marne", "text": "Vincennes, Saint-Mandé, Créteil, Vitry, Ivry, Nogent, Saint-Maur, Maisons-Alfort, Alfortville, Saint-Maurice" },
+    { "title": "Seine-et-Marne (77)", "href": "/conciergerie-airbnb-seine-et-marne", "text": "Val d'Europe et Fontainebleau" },
     { "title": "Yvelines (78)", "href": "/conciergerie-airbnb-yvelines", "text": "Versailles, Saint-Germain-en-Laye" },
     { "title": "Hauts-de-Seine (92)", "href": "/conciergerie-airbnb-hauts-de-seine", "text": "Clichy, Vanves, Asnières-sur-Seine" },
     { "title": "Seine-Saint-Denis (93)", "href": "/conciergerie-airbnb-seine-saint-denis", "text": "Montreuil, Pantin" },
@@ -97,7 +97,7 @@
    "items": [
     { "title": "Conciergerie Airbnb à Versailles", "href": "/conciergerie-airbnb-versailles", "text": "Château, spectacles et clientèle internationale" },
     { "title": "Conciergerie Airbnb à Fontainebleau", "href": "/conciergerie-airbnb-fontainebleau", "text": "Château, forêt et INSEAD, trois demandes distinctes" },
-    { "title": "Conciergerie Airbnb à Melun", "href": "/conciergerie-airbnb-melun", "text": "Nuitées de semaine, un seul hôtel" },
+    { "title": "Conciergerie Airbnb à Créteil", "href": "/conciergerie-airbnb-creteil", "text": "Henri-Mondor, UPEC, peu d'hôtels" },
     { "title": "Conciergerie Airbnb à Montreuil", "href": "/conciergerie-airbnb-montreuil", "text": "Hôpital, salons et bureaux, la semaine" },
     { "title": "Conciergerie Airbnb à Vincennes", "href": "/conciergerie-airbnb-vincennes", "text": "90 jours, 30 % de meublés par immeuble au plus" },
     { "title": "Conciergerie Airbnb à Chessy", "href": "/conciergerie-airbnb-chessy", "text": "Le parc, la gare, les arrivées tardives" }

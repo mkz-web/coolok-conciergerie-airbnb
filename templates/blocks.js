@@ -160,7 +160,7 @@ B.quote = (b, ctx) => {
 B.testimonials = (b, ctx) => {
   const items = (b.items || ctx.site.testimonials).slice(0, b.limit || 6);
   const r = ctx.site.org.rating;
-  return `${sectionOpen(b, 'testimonials')}${heading(Object.assign({ h2: 'Ce que disent les propriétaires' }, b), 2, 'section-title')}<p class="section-intro">${r ? `<a class="rating-link" href="${esc(r.url)}" rel="noopener nofollow" target="_blank"><span class="stars" aria-hidden="true">★★★★★</span> ${esc(String(r.value).replace('.', ','))}/5 sur ${r.count} avis Google</a>` : ''}${b.intro ? ' ' + inline(b.intro) : ''}</p><div class="grid grid-3 testimonial-grid">${items.map((t) => `<blockquote class="testimonial"><p>${inline(t.text)}</p><footer><span><strong>${esc(t.name)}</strong>${t.place ? `, ${esc(t.place)}` : ''}</span><span class="stars" aria-label="${t.stars || 5} étoiles sur 5">${'★'.repeat(t.stars || 5)}</span></footer></blockquote>`).join('')}</div>${sectionClose}`;
+  return `${sectionOpen(b, 'testimonials')}${heading(Object.assign({ h2: 'Ce que disent les propriétaires' }, b), 2, 'section-title')}<p class="section-intro">${r ? `${b.ratingLink === false ? '<span class="rating-link">' : `<a class="rating-link" href="${esc(r.url)}" rel="noopener nofollow" target="_blank">`}<span class="stars" aria-hidden="true">★★★★★</span> ${esc(String(r.value).replace('.', ','))}/5 sur ${r.count} avis Google${b.ratingLink === false ? '</span>' : '</a>'}` : ''}${b.intro ? ' ' + inline(b.intro) : ''}</p><div class="grid grid-3 testimonial-grid">${items.map((t) => `<blockquote class="testimonial"><p>${inline(t.text)}</p><footer><span><strong>${esc(t.name)}</strong>${t.place ? `, ${esc(t.place)}` : ''}</span><span class="stars" aria-label="${t.stars || 5} étoiles sur 5">${'★'.repeat(t.stars || 5)}</span></footer></blockquote>`).join('')}</div>${sectionClose}`;
 };
 
 B.logos = (b, ctx) => {
@@ -265,7 +265,7 @@ B.simulateur = (b, ctx) => {
       <div class="form-row"><label>Prénom<input type="text" name="prenom" required autocomplete="given-name"></label>${nom}</div>
       <div class="form-row"><label>Email<input type="email" name="email" required autocomplete="email"></label><label>Téléphone<input type="tel" name="telephone" required autocomplete="tel" inputmode="tel"></label></div>
       <label>Un détail utile ? (facultatif)<textarea name="message" rows="3" placeholder="État du bien, dates où vous l'utilisez"></textarea></label>
-      <label class="consent"><input type="checkbox" name="consent" required> <span>J'accepte que Coolok me recontacte pour cet audit (<a href="/mentions-legales#donnees-personnelles">données personnelles</a>).</span></label>
+      <label class="consent"><input type="checkbox" name="consent" required> <span>J'accepte que Coolok me recontacte pour cet audit (<a href="/mentions-legales#donnees-personnelles"${ctx.page.host ? ' rel="noopener" target="_blank"' : ''}>données personnelles</a>).</span></label>
       <button class="btn btn-primary btn-lg" type="submit">Recevez votre audit sous 48 h</button>
       <p class="form-note">Audit réalisé par Thierry Moraldo, fondateur de Coolok. Gratuit, sans engagement, sans démarchage.</p>
       <p class="cta-inline"><button class="btn btn-ghost btn-sm" type="button" data-prev="1">Retour</button></p>

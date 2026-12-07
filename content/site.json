@@ -667,7 +667,8 @@
   "facebookPixelsParHote": {
    "estimation.coolok.co": ["27825822507114137"]
   },
-  "metaSansConsentement": ["estimation.coolok.co"],
+  "metaSansConsentement": [],
+  "metaScriptUnique": ["estimation.coolok.co"],
   "metaPixelDuGtm": "4154567908134479",
   "googleSiteVerification": "Ss5jUBP1ffn3caCIn9xwqBGkd3qFQpyrr3PHVg9fNdE",
   "iubendaSiteId": 3557022,

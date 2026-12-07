@@ -555,4 +555,9 @@ html body .iubenda-tp-btn[data-tp-float]:hover{filter:brightness(1.08)!important
 /* Page de campagne : à partir de 720 px, la première étape tient sur trois rangées, son bouton reste dans le premier écran. */
 @media(min-width:720px){.sim-compact .sim-step[data-step="1"]:not([hidden]){grid-template-columns:repeat(6,minmax(0,1fr))}.sim-compact .sim-step[data-step="1"] .form-row{display:contents}.sim-compact .sim-step[data-step="1"]>label,.sim-compact .sim-step[data-step="1"] .form-row>label{grid-column:span 2;min-width:0}.sim-compact .sim-step[data-step="1"]>.sim-autre{grid-column:1/-1}.sim-compact .sim-step[data-step="1"]>label:has([name="situation"]),.sim-compact .sim-step[data-step="1"]>.btn{grid-column:span 3}.sim-compact .sim-step[data-step="1"]>.btn{align-self:end;min-height:48px;padding-top:.5em;padding-bottom:.5em}}
 @media(max-width:1023px){.sim-compact .sim-progress{display:none}}
+/* Page d'atterrissage de campagne, sans aucune sortie (07/12/2026) : le bouton d'en-tête vers le formulaire n'existe
+   qu'à partir de 768 px, où la barre collante disparaît ; la note Google y est un texte, sans effet de survol. */
+.header-cta{display:none}
+@media(min-width:768px){.header-cta{display:inline-flex}}
+span.rating-link:hover{text-decoration:none}
 @media print{.site-header,.sticky-cta,.wa-bubble,.cta-band,.mid-cta{display:none}}

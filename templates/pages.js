@@ -220,17 +220,24 @@ function simulateurPage(site, page, data) {
 // Page d'atterrissage d'une campagne publicitaire (sous-domaine dédié, noindex) : le simulateur et ses explications,
 // sans fil d'Ariane ni grille de guides, pour que le visiteur reste sur l'action et que chaque demande reste attribuable.
 // Mobile d'abord (mesuré à 375 × 812 le 14/10/2026 : héros de 869 px, premier champ du simulateur à 1 109 px) : héros
-// resserré sans photo ni boutons, le simulateur juste dessous et compact, l'appel avec le fondateur en lien sous le
-// formulaire, puis les avis Google choisis (champ avis).
+// resserré sans photo ni boutons, le simulateur juste dessous et compact, puis les avis Google choisis (champ avis).
+// Depuis le 07/12/2026 (demande de Thierry Moraldo : rien qui distrait), aucune sortie : plus de lien de rendez-vous sous
+// le formulaire, note Google en texte, FAQ sans relance WhatsApp ni téléphone, et les liens du contenu repris de la page
+// d'origine (champ base) sont réduits à leur texte. build.js (controlerSorties) refuse tout lien qui resterait.
+function sansLiens(v) {
+  if (typeof v === 'string') return v.replace(/\[([^\]]+)\]\([^)\s]+\)/g, '$1').replace(/<a\b[^>]*>([\s\S]*?)<\/a>/g, '$1');
+  if (Array.isArray(v)) return v.map(sansLiens);
+  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, sansLiens(x)]));
+  return v;
+}
 function campagnePage(site, page, data) {
   const hero = Object.assign(heroFor(site, page), { variant: 'campagne', image: null, ctas: [] });
-  const alt = { text: 'Vous préférez en parler ?', label: 'Réservez 30 minutes avec Thierry', href: site.org.calendly };
-  const blocks = [hero, { type: 'simulateur', bg: 'cream', tight: true, compact: true, preuve: true, nomFacultatif: true, suivi: 'campagne', alt }];
+  const blocks = [hero, { type: 'simulateur', bg: 'cream', tight: true, compact: true, preuve: true, nomFacultatif: true, suivi: 'campagne' }];
   const avis = (page.avis || []).map((n) => site.testimonials.find((t) => t.name === n)).filter(Boolean);
-  if (avis.length) blocks.push({ type: 'testimonials', bg: 'white', items: avis, limit: avis.length });
-  blocks.push(...(page.sections || []));
-  if (page.quote) blocks.push(Object.assign({ type: 'quote', bg: 'cream' }, page.quote));
-  if ((page.faq || []).length) blocks.push({ type: 'faq', bg: 'white' });
+  if (avis.length) blocks.push({ type: 'testimonials', bg: 'white', items: avis, limit: avis.length, ratingLink: false });
+  blocks.push(...sansLiens(page.sections || []));
+  if (page.quote) blocks.push(Object.assign({ type: 'quote', bg: 'cream' }, sansLiens(page.quote)));
+  if ((page.faq || []).length) blocks.push({ type: 'faq', bg: 'white', items: sansLiens(page.faq), more: false });
   return { blocks, schemas: [] };
 }
 

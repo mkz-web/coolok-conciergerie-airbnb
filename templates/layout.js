@@ -23,8 +23,23 @@ function icon(name) {
   return I[name] || '';
 }
 
+// Page d'atterrissage d'une campagne (type campagne, sur son sous-domaine) : aucune sortie hors du formulaire. Demande de
+// Thierry Moraldo transmise par Mickaël le 07/12/2026 : « enlever tout ce qui distrait : WhatsApp, autre lien, téléphone ».
+// Restent le bouton vers le formulaire de la page et les liens légaux, ouverts dans un nouvel onglet pour ne pas perdre
+// la saisie ; build.js (controlerSorties) refuse tout autre lien. La page merci de campagne garde ses moyens de contact.
+function sansSortie(page) {
+  return !!(page && page.host && page.type === 'campagne');
+}
+
 function header(site, page) {
-  // Page de campagne (sous-domaine) : ni menu ni bouton vers le simulateur du site, le logo et le téléphone seulement.
+  // Logo sans lien ; à partir de 768 px, où la barre collante n'existe pas, le bouton vers le formulaire (classe header-cta).
+  if (sansSortie(page)) return `<header class="site-header" id="haut">
+  <div class="container header-inner">
+    <span class="brand"><img src="${esc(site.assets.logo)}" alt="${esc(site.org.name)}" width="${site.assets.logoW}" height="${site.assets.logoH}"></span>
+    <a class="btn btn-primary header-cta" href="#simulateur">${icon('calc')}<span>${esc(site.nav.cta.shortLabel || site.nav.cta.label)}</span></a>
+  </div>
+</header>`;
+  // Page merci de campagne (sous-domaine) : ni menu ni bouton vers le simulateur du site, le logo et le téléphone seulement.
   if (page.host) return `<header class="site-header" id="haut">
   <div class="container header-inner">
     <a class="brand" href="/" aria-label="${esc(site.org.name)}, le site de Coolok"><img src="${esc(site.assets.logo)}" alt="${esc(site.org.name)}" width="${site.assets.logoW}" height="${site.assets.logoH}"></a>
@@ -66,6 +81,25 @@ function footer(site, page) {
     const n = /facebook/.test(u) ? 'Facebook' : /linkedin/.test(u) ? 'LinkedIn' : /instagram/.test(u) ? 'Instagram' : 'Site';
     return `<a href="${esc(u)}" rel="noopener nofollow" target="_blank">${n}</a>`;
   }).join(' · ');
+  // Page d'atterrissage de campagne : identité sans lien, liens légaux en nouvel onglet, barre réduite au bouton du formulaire.
+  if (sansSortie(page)) return `<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about">
+        <span class="footer-brand"><img src="${esc(site.assets.logoLight || site.assets.logo)}" alt="${esc(site.org.name)}" width="${site.assets.logoW}" height="${site.assets.logoH}" loading="lazy"></span>
+        <p>${esc(site.org.tagline)}</p>
+        <address>${esc(site.org.legalName)}<br>${esc(site.org.address.street)}<br>${esc(site.org.address.postalCode)} ${esc(site.org.address.locality)}</address>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>${esc(site.org.disclaimer)}</p>
+      <nav aria-label="Liens légaux"><p>© ${site.buildYear} ${esc(site.org.name)} · <a href="/mentions-legales" rel="noopener" target="_blank">Mentions légales</a> · <a href="/mentions-legales#donnees-personnelles" rel="noopener" target="_blank">Données personnelles</a>${site.env === 'prod' && site.tracking ? ' · <button type="button" class="iubenda-cs-preferences-link footer-linkbtn">Préférences cookies</button>' : ''}</p></nav>
+    </div>
+  </div>
+</footer>
+<div class="sticky-cta" aria-label="Action rapide">
+  <a class="btn btn-primary" href="${esc(collant.href)}">${icon(collant.icon)}<span>${esc(collant.label)}</span></a>
+</div>`;
   return `<footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
@@ -104,29 +138,35 @@ function tracking(site, page) {
   const conf = page && page.bandeauEnBas ? Object.assign({}, t.iubendaConfig, { banner: Object.assign({}, t.iubendaConfig.banner, { position: 'float-bottom-center' }) }) : t.iubendaConfig;
   // Hôte où le pixel Meta part SANS attendre le consentement (tracking.metaSansConsentement) : décision de Thierry Moraldo,
   // transmise par Mickaël le 30/11/2026, pour le seul sous-domaine de campagne, contre l'avis écrit donné le même jour
-  // (article 82 de la loi Informatique et Libertés). Sur ces pages :
-  // - le script de blocage AUTOMATIQUE d'iubenda n'est pas chargé : il arrêtait le pixel jusqu'à « Accepter » (mesuré le
-  //   30/11/2026 par _build/pixel-campagne-2026-11-29/sonde-pixel-sans-consentement-cdp.mjs). Le bandeau et le blocage
-  //   MANUEL (classe _iub_cs_activate) restent : GA4, Clarity et Hotjar attendent toujours le choix du visiteur ;
-  // - GTM n'est pas chargé : il ne porte qu'une balise, le pixel tracking.metaPixelDuGtm (PageView, et Lead sur
-  //   /merci-simulateur), repris dans le script Meta ci-dessous. Si le conteneur reçoit une autre balise, la relire avant.
+  // (article 82 de la loi Informatique et Libertés). LISTE VIDE depuis le 07/12/2026 : Thierry a demandé de remettre tous
+  // les cookies derrière le bandeau ; le mécanisme reste, éteint. Sur les pages d'un hôte listé, le script de blocage
+  // AUTOMATIQUE d'iubenda n'est pas chargé (il arrêtait le pixel jusqu'à « Accepter », mesuré le 30/11/2026) et le script
+  // Meta n'est pas bloqué ; le bandeau et le blocage MANUEL restent pour GA4, Clarity et Hotjar.
   const sansConsentement = !!(page && page.host && (t.metaSansConsentement || []).includes(page.host));
+  // Hôte à script Meta UNIQUE (tracking.metaScriptUnique, le sous-domaine de campagne) : GTM n'y est pas chargé. Il ne porte
+  // qu'une balise, le pixel tracking.metaPixelDuGtm (PageView, et Lead sur /merci-simulateur ; relu le 07/12/2026 par
+  // _build/estimation-sans-distraction-2026-12-07/lire-conteneur-gtm.mjs, à rejouer avant tout changement du conteneur),
+  // repris dans le script Meta ci-dessous, sous la finalité 5. Raison, mesurée le 07/12/2026 avec le vrai bandeau : quand
+  // GTM et le script Meta sont activés au même moment par « Accepter », la balise GTM passe devant et son Lead n'atteint
+  // ni le pixel du site ni celui de la campagne (0 Lead sur 1 pour chacun, visiteur qui accepte sur la page merci). Un
+  // seul script fixe l'ordre : chaque pixel reçoit chaque événement une fois, et le Lead ne demande que Marketing.
+  const scriptUnique = sansConsentement || !!(page && page.host && (t.metaScriptUnique || []).includes(page.host));
   const iub = `<script type="text/javascript">var _iub = _iub || []; _iub.csConfiguration = ${JSON.stringify(conf)};</script>
 ${sansConsentement ? '' : `<script type="text/javascript" src="https://cs.iubenda.com/autoblocking/${t.iubendaSiteId}.js"></script>\n`}<script type="text/javascript" src="https://cdn.iubenda.com/cs/iubenda_cs.js" charset="UTF-8" async></script>`;
   const ga =`<script data-iub-purposes="4" class="_iub_cs_activate" type="text/plain" async src="https://www.googletagmanager.com/gtag/js?id=${t.ga4}"></script>
 <script data-iub-purposes="4" class="_iub_cs_activate" type="text/plain">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${t.ga4}',{'anonymize_ip':true});</script>`;
-  const gtm =t.gtm && !sansConsentement ? `<script data-iub-purposes="4,5" class="_iub_cs_activate" type="text/plain">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${t.gtm}');</script>` : '';
+  const gtm =t.gtm && !scriptUnique ? `<script data-iub-purposes="4,5" class="_iub_cs_activate" type="text/plain">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${t.gtm}');</script>` : '';
   const clarity = t.clarity ? `<script data-iub-purposes="4" class="_iub_cs_activate" type="text/plain">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${t.clarity}");</script>` : '';
   const hotjar = t.hotjar ? `<script data-iub-purposes="4" class="_iub_cs_activate" type="text/plain">(function(h,o,t,j,a,r){h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};h._hjSettings={hjid:${t.hotjar},hjsv:6};a=o.getElementsByTagName('head')[0];r=o.createElement('script');r.async=1;r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;a.appendChild(r);})(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');</script>` : '';
   // Pixels Meta : celui du site partout, plus ceux d'un hôte de campagne (tracking.facebookPixelsParHote, demandé le
   // 29/11/2026 par le gérant de la campagne Meta d'estimation.coolok.co). Tous sont initialisés dans le même script, sous la
-  // finalité 5 : chaque fbq('track') qui suit (PageView ici, ViewContent et FormulaireAudit de site.js, Lead de la balise GTM
-  // sur /merci-simulateur) part vers chacun d'eux, sans code d'événement en plus et sans Lead en double.
-  const pixels = [t.facebookPixel].concat((page && page.host && (t.facebookPixelsParHote || {})[page.host]) || [], sansConsentement ? [t.metaPixelDuGtm] : []).filter(Boolean);
+  // finalité 5 : chaque fbq('track') qui suit (PageView ici, ViewContent et FormulaireAudit de site.js, Lead ci-dessous sur
+  // un hôte à script unique, Lead de la balise GTM ailleurs) part vers chacun d'eux, sans Lead en double.
+  const pixels = [t.facebookPixel].concat((page && page.host && (t.facebookPixelsParHote || {})[page.host]) || [], scriptUnique ? [t.metaPixelDuGtm] : []).filter(Boolean);
   pixels.forEach((id) => { if (!/^\d{12,20}$/.test(String(id))) throw new Error(`site.json tracking : identifiant de pixel Meta invalide « ${id} »`); });
-  if (sansConsentement && !t.metaPixelDuGtm) throw new Error('site.json tracking.metaSansConsentement exige tracking.metaPixelDuGtm (le GTM n\'est pas chargé sur ces pages)');
+  if (scriptUnique && !t.metaPixelDuGtm) throw new Error('site.json tracking.metaScriptUnique et metaSansConsentement exigent tracking.metaPixelDuGtm (le GTM n\'est pas chargé sur ces pages)');
   // Lead : sans GTM, il part d'ici, une fois, sur la page merci de l'hôte (type merci = demande d'audit envoyée).
-  const lead = sansConsentement && page.type === 'merci' ? "fbq('track','Lead');" : '';
+  const lead = scriptUnique && page.type === 'merci' ? "fbq('track','Lead');" : '';
   const ouvrante = sansConsentement ? '<script data-meta-sans-consentement>' : '<script data-iub-purposes="5" class="_iub_cs_activate" type="text/plain">';
   const fb = pixels.length ? `${ouvrante}!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');${pixels.map((id) => `fbq('init','${id}');`).join('')}fbq('track','PageView');${lead}</script>` : '';
   return [iub, ga, gtm, clarity, hotjar, fb].join('\n');

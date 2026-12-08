@@ -510,20 +510,21 @@ const JOURNAL_CONSERVATION_JOURS = 183; // six mois
 // tourne toutes les heures, très au-dessus du rythme des questions : ce qui reste part au passage suivant.
 const PURGE_MAX_SUPPRESSIONS = 40;
 const PURGE_PAGE = 50;
-let journalTable = null; // { id, champs: { cle: identifiant du champ } }, lue une fois par isolat
-let journalEchec = 0; // heure du dernier échec de lecture : pas de nouvel essai avant 5 minutes
-
+// Tables Softr retrouvées par leur nom : { id, champs: { cle: identifiant du champ } }, lues une fois par isolat, et
+// pas de nouvel essai avant 5 minutes après un échec de lecture.
+const tablesLues = {};
 const nfc = (s) => String(s == null ? '' : s).normalize('NFC');
-async function tableJournal(env) {
-  if (journalTable) return journalTable;
-  if (Date.now() - journalEchec < 5 * 60000) throw new Error('table non relue depuis un échec récent');
+async function tableNommee(env, nomTable, CHAMPS) {
+  const memo = tablesLues[nomTable] || (tablesLues[nomTable] = { table: null, echec: 0 });
+  if (memo.table) return memo.table;
+  if (Date.now() - memo.echec < 5 * 60000) throw new Error('table non relue depuis un échec récent');
   try {
     const H = { 'Softr-Api-Key': env.SOFTR_API_KEY };
     const r = await fetch(`${SOFTR_API}/databases/${env.SOFTR_DB}/tables`, { headers: H });
     if (!r.ok) throw new Error('liste des tables : ' + r.status);
     const j = await r.json();
-    const t = (j.data || []).find((x) => nfc(x.name) === nfc(JOURNAL_TABLE));
-    if (!t) throw new Error(`table « ${JOURNAL_TABLE} » absente de la base`);
+    const t = (j.data || []).find((x) => nfc(x.name) === nfc(nomTable));
+    if (!t) throw new Error(`table « ${nomTable} » absente de la base`);
     let champs = t.fields;
     if (!Array.isArray(champs)) {
       const r2 = await fetch(`${SOFTR_API}/databases/${env.SOFTR_DB}/tables/${t.id}`, { headers: H });
@@ -531,15 +532,16 @@ async function tableJournal(env) {
       champs = ((await r2.json()).data || {}).fields || [];
     }
     const ids = {};
-    for (const [cle, nom] of Object.entries(JOURNAL_CHAMPS)) {
+    for (const [cle, nom] of Object.entries(CHAMPS)) {
       const f = champs.find((x) => nfc(x.name) === nfc(nom));
       if (!f) throw new Error(`champ « ${nom} » absent de la table`);
       ids[cle] = f.id;
     }
-    journalTable = { id: t.id, champs: ids };
-    return journalTable;
-  } catch (e) { journalEchec = Date.now(); throw e; }
+    memo.table = { id: t.id, champs: ids };
+    return memo.table;
+  } catch (e) { memo.echec = Date.now(); throw e; }
 }
+const tableJournal = (env) => tableNommee(env, JOURNAL_TABLE, JOURNAL_CHAMPS);
 
 // Masquage avant écriture : adresse e-mail, numéro français (06 12 34 56 78, 0612345678, +33 6 12 34 56 78) ou
 // international écrit avec son indicatif. Un code postal, une surface, un montant ou une date ne sont pas touchés. Les
@@ -591,11 +593,15 @@ async function journaliser(env, e) {
 // Purge : lignes dont la date est antérieure de plus de six mois, et lignes sans date (le Worker en écrit toujours une,
 // mais une ligne ajoutée à la main sans date ne serait sinon jamais effacée) jugées sur leur date de création. Une date
 // illisible compte comme ancienne : une valeur dégénérée ne doit pas échapper à la purge.
-async function purgerJournal(env, maintenant) {
-  const bilan = { event: 'chat-purge', supprimees: 0, echecs: 0, gardees: 0, reste: false };
+const purgerJournal = (env, maintenant) => purgerTable(env, maintenant, 'chat-purge', () => tableJournal(env));
+// Même purge pour les étapes de la page de campagne, sur sa propre planification (deux purges dans une même invocation
+// dépasseraient les 50 sous-requêtes permises).
+const purgerEtapes = (env, maintenant) => purgerTable(env, maintenant, 'etapes-purge', () => tableEtapes(env));
+async function purgerTable(env, maintenant, evenement, lireTable) {
+  const bilan = { event: evenement, supprimees: 0, echecs: 0, gardees: 0, reste: false };
   if (!env.SOFTR_API_KEY || !env.SOFTR_DB) { bilan.erreur = 'secrets Softr absents'; console.log(JSON.stringify(bilan)); return bilan; }
   try {
-    const t = await tableJournal(env);
+    const t = await lireTable();
     const limite = maintenant - JOURNAL_CONSERVATION_JOURS * 86400000;
     bilan.limite = new Date(limite).toISOString();
     const base = `${SOFTR_API}/databases/${env.SOFTR_DB}/tables/${t.id}/records`;
@@ -622,6 +628,89 @@ async function purgerJournal(env, maintenant) {
   } catch (err) { bilan.erreur = String((err && err.message) || err).slice(0, 200); }
   console.log(JSON.stringify(bilan));
   return bilan;
+}
+
+// --- Étapes de la page de campagne (08/12/2026) ---------------------------------------------------------------------
+// Pourquoi : GA4 et Clarity ne voient que les visiteurs qui acceptent les cookies, soit 7 sur environ 410 pages ouvertes
+// depuis Facebook et Instagram du 30/11 au 08/12/2026 ; on ne savait pas où les autres partaient. La page signale
+// chaque étape franchie (POST /api/etape, sendBeacon), une fois par ouverture de page, et le Worker en écrit une ligne
+// dans la table Softr « Étapes campagne ». Rien n'est lu ni écrit sur l'appareil du visiteur (ni cookie ni stockage
+// local) : le numéro de visite est tiré au hasard par la page et oublié à sa fermeture. Ne sont gardés que l'étape, le
+// temps écoulé, la page, l'origine (calculée ici depuis l'adresse et le référent, qui ne sont pas gardés), un type
+// d'appareil (calculé depuis le navigateur, qui n'est pas gardé) et le pays donné par Cloudflare ; jamais l'adresse IP
+// ni une saisie. Durée et finalité annoncées au point 5.9 des mentions légales ; purge à six mois.
+const ETAPES_TABLE = 'Étapes campagne';
+const ETAPES_CHAMPS = { visite: 'Visite', date: 'Date', etape: 'Étape', ordre: 'Ordre', secondes: 'Secondes', hote: 'Hôte', page: 'Page', origine: 'Origine', appareil: 'Appareil', pays: 'Pays' };
+// Ordre du parcours : la lecture compte, pour chaque étape, les visites qui l'ont atteinte.
+// bouton_vu : bouton « suivant » de la première étape à l'écran (le haut du formulaire est déjà au premier écran).
+const ETAPES = { affichee: 1, lue_10s: 2, bouton_vu: 3, premier_champ: 4, etape_2: 5, envoi: 6 };
+const MAX_CORPS_ETAPE = 2048;
+const RE_VISITE = /^(?:essai-)?[a-z0-9]{8,24}$/;
+// Robots déclarés : pas de ligne (les robots de vérification des annonces Meta, venus des États-Unis, se reconnaissent
+// aussi au pays à la lecture).
+const RE_ROBOT = /bot|crawl|spider|slurp|facebookexternalhit|meta-externalagent|preview|headless|lighthouse/i;
+const tableEtapes = (env) => tableNommee(env, ETAPES_TABLE, ETAPES_CHAMPS);
+const CRON_PURGE_ETAPES = '47 * * * *'; // même valeur dans PLANIFICATIONS de deploy.js
+
+function appareilDe(ua) {
+  const s = String(ua || '');
+  const app = /Instagram/.test(s) ? 'Instagram' : /FBAN|FBAV|FB_IAB|FBIOS/.test(s) ? 'Facebook' : '';
+  const type = /iPad|Tablet/i.test(s) || (/Android/i.test(s) && !/Mobi/i.test(s)) ? 'tablette'
+    : /Mobi|Android|iPhone/i.test(s) ? 'téléphone' : 'ordinateur';
+  return app ? type + ', ' + app : type;
+}
+
+async function handleEtape(request, env, url, ctx) {
+  const vide = (statut) => new Response(null, { status: statut, headers: { 'cache-control': 'no-store' } });
+  if (request.method !== 'POST') return vide(405);
+  const origine = request.headers.get('origin');
+  if (origine && origine !== url.origin) return vide(403);
+  if (RE_ROBOT.test(request.headers.get('user-agent') || '')) return vide(204);
+  if (env.ETAPE_LIMITE) {
+    const { success } = await env.ETAPE_LIMITE.limit({ key: 'etape:' + (request.headers.get('cf-connecting-ip') || 'inconnue') });
+    if (!success) return vide(429);
+  }
+  let o;
+  try {
+    const octets = await lireOctets(request, MAX_CORPS_ETAPE);
+    o = JSON.parse(new TextDecoder().decode(octets));
+  } catch (e) { return vide(e && e.trop ? 413 : 400); }
+  if (!o || typeof o !== 'object' || Array.isArray(o)) return vide(400);
+  const etape = String(o.etape || '');
+  const visite = String(o.visite || '');
+  if (!Object.prototype.hasOwnProperty.call(ETAPES, etape) || !RE_VISITE.test(visite)) return vide(400);
+  const page = clean(o.page, 100);
+  if (!/^\/[a-z0-9/_-]*$/i.test(page)) return vide(400);
+  const secondes = Math.min(86400, Math.max(0, Math.round(Number(o.secondes) || 0)));
+  const ligne = {
+    visite, etape, ordre: ETAPES[etape], secondes, page, hote: url.hostname, date: new Date().toISOString(),
+    origine: origineLead(clean(o.adresse, 2000), clean(o.referent, 2000)),
+    appareil: appareilDe(request.headers.get('user-agent')),
+    pays: request.headers.get('cf-ipcountry') || '',
+  };
+  if (ctx && ctx.waitUntil) ctx.waitUntil(ecrireEtape(env, ligne)); else await ecrireEtape(env, ligne);
+  return vide(204);
+}
+
+// Écrit une ligne ; ne lève jamais (appelée après la réponse).
+async function ecrireEtape(env, e) {
+  if (!env.SOFTR_API_KEY || !env.SOFTR_DB) return { ecrit: false, raison: 'secrets' };
+  try {
+    const t = await tableEtapes(env);
+    const fields = {};
+    for (const cle of Object.keys(ETAPES_CHAMPS)) fields[t.champs[cle]] = e[cle];
+    const r = await fetch(`${SOFTR_API}/databases/${env.SOFTR_DB}/tables/${t.id}/records`, {
+      method: 'POST',
+      headers: { 'Softr-Api-Key': env.SOFTR_API_KEY, 'content-type': 'application/json' },
+      body: JSON.stringify({ fields }),
+    });
+    const detail = r.ok ? '' : (await r.text()).slice(0, 200);
+    console.log(JSON.stringify({ event: 'etape', statut: r.status, etape: e.etape, detail }));
+    return { ecrit: r.ok, statut: r.status };
+  } catch (err) {
+    console.log(JSON.stringify({ event: 'etape', erreur: String((err && err.message) || err).slice(0, 200) }));
+    return { ecrit: false, raison: 'erreur' };
+  }
 }
 
 async function handleChat(request, env, url, dev, ctx) {
@@ -748,9 +837,12 @@ async function handleChat(request, env, url, dev, ctx) {
 }
 
 export default {
-  // Purge du journal des conversations, planifiée par deploy.js sur le Worker de production.
+  // Purges planifiées par deploy.js sur le Worker de production : à la 47e minute les étapes de la page de campagne,
+  // à toute autre heure (la 17e) le journal des conversations.
   async scheduled(controller, env, ctx) {
-    ctx.waitUntil(purgerJournal(env, (controller && controller.scheduledTime) || Date.now()));
+    const quand = (controller && controller.scheduledTime) || Date.now();
+    if (controller && controller.cron === CRON_PURGE_ETAPES) ctx.waitUntil(purgerEtapes(env, quand));
+    else ctx.waitUntil(purgerJournal(env, quand));
   },
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -764,6 +856,7 @@ export default {
       if (path === '/robots.txt') return new Response('User-agent: *\nDisallow: /api/\n', { headers: Object.assign({ 'content-type': 'text/plain; charset=utf-8' }, ferme) });
       // Redirections temporaires : une campagne change souvent de page, un 301 resterait dans le cache des navigateurs.
       if (PAGE_CAMPAGNE[path]) return Response.redirect(PAGE_CAMPAGNE[path] + url.search, 302);
+      if (path === '/api/etape') return handleEtape(request, env, url, ctx);
       const interne = campagne[path];
       if (!interne && !servieSurCampagne(path)) return Response.redirect(SITE + (REDIRECTS[path] || path) + url.search, 302);
       if (path === '/api/lead') {
@@ -789,6 +882,8 @@ export default {
       if (request.method !== 'POST') return json({ ok: false, error: 'POST attendu' }, 405);
       return handleLead(request, env, url);
     }
+    // Étapes de la page de campagne : sur son sous-domaine (plus haut), et sur les hôtes techniques pour la recette.
+    if (path === '/api/etape' && dev) return handleEtape(request, env, url, ctx);
     if (path === '/api/chat') {
       if (request.method !== 'POST') return json({ ok: false, erreur: 'POST attendu' }, 405);
       return handleChat(request, env, url, isDiagnosticHost(host), ctx);

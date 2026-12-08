@@ -135,8 +135,52 @@
         window.fbq('trackCustom', 'FormulaireAudit');
       }
     }
+    // Étapes de la page de campagne (data-suivi), signalées au serveur du site SANS cookie ni stockage sur l'appareil :
+    // GA4 ne voyait que les visiteurs qui acceptent les cookies (7 sur environ 410 pages ouvertes du 30/11 au
+    // 08/12/2026). Numéro de visite tiré au hasard à l'ouverture, gardé en mémoire, préfixé « essai- » quand l'adresse
+    // porte #essai (recettes de la maison). Chaque étape part une fois par ouverture de page (mentions légales, 5.9).
+    var etape = function () {};
+    if (suivi) {
+      var visite = (/essai/.test(location.hash) ? 'essai-' : '') + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-6);
+      var envoyees = {};
+      etape = function (nom) {
+        if (envoyees[nom]) return;
+        envoyees[nom] = true;
+        var corps = JSON.stringify({ visite: visite, etape: nom, secondes: Math.round((Date.now() - t0) / 1000), page: location.pathname, adresse: location.href, referent: document.referrer || '' });
+        try {
+          if (navigator.sendBeacon && navigator.sendBeacon('/api/etape', new Blob([corps], { type: 'text/plain' }))) return;
+          fetch('/api/etape', { method: 'POST', body: corps, keepalive: true, credentials: 'omit' }).catch(function () {});
+        } catch (e) { /* une étape perdue ne doit jamais gêner le visiteur */ }
+      };
+      // Page affichée : à l'écran pour de vrai (pas un onglet ouvert en arrière-plan).
+      var quandVisible = function (f) {
+        if (document.visibilityState !== 'hidden') return f();
+        var g = function () { if (document.visibilityState !== 'hidden') { document.removeEventListener('visibilitychange', g); f(); } };
+        document.addEventListener('visibilitychange', g);
+      };
+      quandVisible(function () { etape('affichee'); });
+      // Dix secondes de page à l'écran, onglet caché non compté.
+      var vues = 0;
+      var minuteur = setInterval(function () {
+        if (document.visibilityState === 'hidden') return;
+        if (++vues >= 10) { clearInterval(minuteur); etape('lue_10s'); }
+      }, 1000);
+      // Bouton de la première étape à l'écran : le visiteur a vu tout le premier bloc du formulaire. Le haut du
+      // formulaire est déjà dans le premier écran du téléphone (un quart visible dès l'arrivée, mesuré le 08/12/2026) :
+      // c'était une étape que tout le monde franchissait, elle ne disait rien.
+      var bouton = $('[data-next="2"]', form);
+      if (bouton && 'IntersectionObserver' in window) {
+        var obs = new IntersectionObserver(function (entrees) {
+          if (entrees.some(function (e) { return e.isIntersecting; })) { obs.disconnect(); etape('bouton_vu'); }
+        }, { threshold: 1 });
+        obs.observe(bouton);
+      }
+      // Premier geste dans le formulaire : toucher, clic, focus ou choix dans une liste.
+      ['pointerdown', 'focusin', 'change'].forEach(function (t) { form.addEventListener(t, function () { etape('premier_champ'); }); });
+    }
     function go(n) {
       signaler(n);
+      if (n === 2) { etape('bouton_vu'); etape('premier_champ'); etape('etape_2'); }
       steps.forEach(function (s) { s.hidden = s.getAttribute('data-step') !== String(n); });
       progress.forEach(function (p) {
         var k = Number(p.getAttribute('data-step'));
@@ -218,6 +262,7 @@
     $$('[data-prev]', form).forEach(function (b) { b.addEventListener('click', function () { go(Number(b.getAttribute('data-prev'))); }); });
     form.addEventListener('submit', function (e) {
       if (!valide(steps[steps.length - 1])) e.preventDefault();
+      else etape('envoi');
     }, true);
   }
 

@@ -47,8 +47,9 @@ function liaisonsSecretsStore() {
   });
 }
 const SECRETS_STORE = liaisonsSecretsStore();
-// Planifications par Worker (format cron, heure UTC) : purge du journal des conversations à la 17e minute de chaque heure.
-const PLANIFICATIONS = { coolok: ['17 * * * *'] };
+// Planifications par Worker (format cron, heure UTC) : purge du journal des conversations à la 17e minute de chaque heure,
+// purge des étapes de la page de campagne à la 47e (CRON_PURGE_ETAPES de worker/index.js, même valeur).
+const PLANIFICATIONS = { coolok: ['17 * * * *', '47 * * * *'] };
 const TOKEN = process.env.CLOUDFLARE_API_TOKEN_COOLOK;
 const secrets = [];
 args.forEach((a, i) => { if (a === '--secret' && args[i + 1]) { const [k, ...v] = args[i + 1].split('='); secrets.push({ name: k, text: v.join('=') }); } });
@@ -129,7 +130,8 @@ async function cf(method, url, body, headers) {
     // reste celui de l'espace de travail de la clé Anthropic.
     // LEAD_LIMITE : 5 envois de formulaire par minute et par adresse IP (POST /api/lead) ; chaque envoi accepté écrit
     // une ligne dans la table Softr et envoie un e-mail à Thierry (durcissement du 27/10/2026).
-    bindings: [{ type: 'assets', name: 'ASSETS' }, { type: 'ratelimit', name: 'CHAT_LIMITE', namespace_id: '2610', simple: { limit: 8, period: 60 } }, { type: 'ratelimit', name: 'LEAD_LIMITE', namespace_id: '2611', simple: { limit: 5, period: 60 } }, ...SECRETS_STORE],
+    // ETAPE_LIMITE : 30 étapes par minute et par adresse IP (POST /api/etape) ; une visite complète en envoie six au plus.
+    bindings: [{ type: 'assets', name: 'ASSETS' }, { type: 'ratelimit', name: 'CHAT_LIMITE', namespace_id: '2610', simple: { limit: 8, period: 60 } }, { type: 'ratelimit', name: 'LEAD_LIMITE', namespace_id: '2611', simple: { limit: 5, period: 60 } }, { type: 'ratelimit', name: 'ETAPE_LIMITE', namespace_id: '2612', simple: { limit: 30, period: 60 } }, ...SECRETS_STORE],
     observability: { enabled: true },
   };
   const fd = new FormData();

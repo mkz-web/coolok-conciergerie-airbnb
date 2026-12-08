@@ -472,6 +472,8 @@ tr:last-child td{border-bottom:0}
 /* La clé des cookies prend l'arrondi et l'ombre des autres boutons flottants. */
 html body .iubenda-tp-btn:not(.iubenda-floatable-tb-btn)[data-tp-float][data-tp-float="bottom-left"]{border-radius:var(--radius-sm)!important;box-shadow:0 8px 24px rgba(0,0,0,.2)!important}
 @media(max-width:767px){html.hero-a-lecran .chat-lanceur,html.hero-a-lecran body .iubenda-tp-btn[data-tp-float]{visibility:hidden!important;opacity:0!important}}
+/* Page d'atterrissage de campagne : sur téléphone, la clé des cookies se posait sur un libellé du formulaire (classe posée par site.js). */
+@media(max-width:767px){html.formulaire-a-lecran body .iubenda-tp-btn[data-tp-float]{visibility:hidden!important;opacity:0!important}}
 /* Quatrième lot : sur tablette (768 px), la bulle WhatsApp et le bouton de l'assistant se posaient aussi sur le héros. */
 @media(min-width:768px) and (max-width:1023px){html.hero-a-lecran .chat-lanceur,html.hero-a-lecran .wa-bubble,html.hero-a-lecran body .iubenda-tp-btn[data-tp-float]{visibility:hidden!important;opacity:0!important}}
 .sticky-cta .btn-ghost,.sticky-cta .btn-whatsapp{width:48px;padding:0;flex:none}

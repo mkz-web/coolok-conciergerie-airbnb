@@ -38,6 +38,32 @@
     barre.observateurHero.observe(hero);
   }
 
+  // Page d'atterrissage de campagne : la barre ne porte qu'un bouton, vers le formulaire de la page. Dès que le visiteur
+  // s'en sert (bouton de la barre, toucher ou focus dans le formulaire), elle se range tant que le formulaire est à
+  // l'écran : elle recouvrait les champs pendant la saisie (lecture des captures du 07/12/2026). Avant ce premier geste
+  // elle reste : sur téléphone, c'est le seul bouton du premier écran. La clé des cookies, elle, se range sur téléphone
+  // dès que le formulaire est à l'écran (elle se posait sur un libellé de champ) ; le lien « Préférences cookies » du
+  // pied reste. Mesure : _build/estimation-sans-distraction-2026-12-07/sonde-barre-saisie-cdp.mjs.
+  var lienBarre = barre && barre.querySelectorAll('a').length === 1 ? barre.querySelector('a[href^="#"]') : null;
+  var formulaireVise = lienBarre ? document.getElementById(lienBarre.getAttribute('href').slice(1)) : null;
+  if (formulaireVise && 'IntersectionObserver' in window) {
+    var saisieCommencee = false;
+    var formulaireVisible = false;
+    var rangerBarre = function () {
+      barre.classList.toggle('is-masquee', saisieCommencee && formulaireVisible);
+      document.documentElement.classList.toggle('formulaire-a-lecran', formulaireVisible);
+    };
+    var commencerSaisie = function () { if (!saisieCommencee) { saisieCommencee = true; rangerBarre(); } };
+    barre.observateurFormulaire = new IntersectionObserver(function (e) {
+      formulaireVisible = e[e.length - 1].isIntersecting;
+      rangerBarre();
+    });
+    barre.observateurFormulaire.observe(formulaireVise);
+    formulaireVise.addEventListener('focusin', commencerSaisie);
+    formulaireVise.addEventListener('pointerdown', commencerSaisie);
+    lienBarre.addEventListener('click', commencerSaisie);
+  }
+
   // Formulaires : envoi en JSON avec repli sur l'envoi natif
   function serialize(form) {
     var data = {};

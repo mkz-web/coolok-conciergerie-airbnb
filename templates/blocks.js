@@ -254,11 +254,8 @@ B.simulateur = (b, ctx) => {
   const q = (n, titre, corps, aide) => `<fieldset class="sim-step" data-step="${n}"${n > 1 ? ' hidden' : ''}><legend class="sim-q" tabindex="-1">${titre}</legend>${aide ? `<p class="sim-aide">${aide}</p>` : ''}
       ${corps}
     </fieldset>`;
-  const r = ctx.site.org.rating;
-  const note = r ? `<p class="sim-note"><span class="stars" aria-hidden="true">★★★★★</span> ${esc(String(r.value).replace('.', ','))}/5 sur ${r.count} avis Google · gratuit, sans engagement</p>` : '';
   return `${sectionOpen(b, 'simulateur-section')}<div class="sim sim-quiz${b.compact ? ' sim-compact' : ''}" id="simulateur" data-nb="${NB}"${b.suivi ? ` data-suivi="${esc(b.suivi)}"` : ''}${b.suivi || b.etapes ? ' data-etapes' : ''} data-communes='${esc(JSON.stringify(communes))}'>
   <div class="sim-tete"><button class="sim-retour" type="button" data-prev hidden>‹ Retour</button><p class="sim-compteur" aria-live="polite">Question <span class="sim-n">1</span> sur ${NB}</p><div class="sim-barre" aria-hidden="true"><span style="width:${Math.round(100 / (NB + 1))}%"></span></div></div>
-  ${note}
   <form class="lead-form sim-form" method="post" action="/api/lead" data-kind="simulateur" novalidate>
     <input type="hidden" name="kind" value="simulateur"><input type="hidden" name="page" value="${esc(ctx.page.leadPage || ctx.page.url)}"><input type="hidden" name="estimation" value=""><input type="hidden" name="duree" value=""><div class="hp" aria-hidden="true"><label>Site web<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
     ${q(1, 'Où se trouve votre logement ?', `${vedettes.length ? `<div class="sim-tuiles sim-tuiles-3 sim-communes">${vedettes.map((c) => `<button class="sim-tuile" type="button" data-commune="${esc(c.s)}"><span><strong>${esc(c.n)}</strong><small>${esc(c.d)}</small></span></button>`).join('')}</div>` : ''}

@@ -557,8 +557,6 @@ html body .iubenda-tp-btn[data-tp-float]:hover{filter:brightness(1.08)!important
 .sim-compteur{grid-column:2;grid-row:1;justify-self:end;margin:0;font-weight:700;color:var(--green)}
 .sim-barre{grid-column:1/-1;height:8px;border-radius:999px;background:var(--line);overflow:hidden}
 .sim-barre span{display:block;height:100%;background:var(--gold);border-radius:inherit;transition:width .3s ease}
-.sim-note{margin:0 0 1rem;color:var(--muted)}
-.sim-note .stars{color:var(--gold-2)}
 .sim-quiz .sim-step{gap:.875rem}
 .sim-quiz .sim-q{font-size:clamp(1.4rem,5vw,1.8rem);font-weight:800;color:var(--green);line-height:1.2;margin:0 0 1rem;padding:0}
 .sim-quiz .sim-q:focus{outline:none}
@@ -579,9 +577,9 @@ button.sim-tuile{font:inherit;padding:0;border:0;background:none;text-align:inhe
 .sim-tuile input:checked+span{border-color:var(--gold);background:var(--cream);box-shadow:inset 0 0 0 1px var(--gold)}
 .sim-tuile input:focus-visible+span,button.sim-tuile:focus-visible>span{outline:3px solid var(--green);outline-offset:2px}
 .sim-tuile:active>span{transform:scale(.98)}
-/* Page de campagne sur téléphone : la première question dans le premier écran (le titre reste, la note Google passe
-   au-dessus du simulateur). */
-@media(max-width:639px){.hero-campagne .lead,.hero-campagne .trust-list,.hero-campagne .eyebrow{display:none}.hero-campagne{padding:1rem 0 .75rem}}
+/* Page de campagne sur téléphone : la première question dans le premier écran (le titre et la liste de confiance restent,
+   la note Google y figure déjà). */
+@media(max-width:639px){.hero-campagne .lead,.hero-campagne .eyebrow{display:none}.hero-campagne{padding:1rem 0 .75rem}}
 /* Page d'atterrissage de campagne, sans aucune sortie (07/12/2026) : le bouton d'en-tête vers le formulaire n'existe
    qu'à partir de 768 px, où la barre collante disparaît ; la note Google y est un texte, sans effet de survol. */
 .header-cta{display:none}

@@ -268,14 +268,14 @@ B.simulateur = (b, ctx) => {
   <form class="lead-form sim-form" method="post" action="/api/lead" data-kind="simulateur" novalidate>
     <input type="hidden" name="kind" value="simulateur"><input type="hidden" name="page" value="${esc(ctx.page.leadPage || ctx.page.url)}"><input type="hidden" name="estimation" value=""><input type="hidden" name="duree" value=""><div class="hp" aria-hidden="true"><label>Site web<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
     ${q(1, 'Où se trouve votre logement ?', `<input type="hidden" name="commune" value=""><input type="hidden" name="commune_insee" value="">
-      ${combo('sim-commune', 'Commune du logement', 'Nom ou code postal, par exemple Serris ou 77700')}
+      ${combo('sim-commune', 'Commune du logement', 'Nom ou code postal')}
       <button class="btn btn-primary btn-lg" type="button" data-next="2">Continuez</button>`)}
     ${q(2, 'Quel type de logement ?', tuiles('type_bien', [['appartement', 'Appartement'], ['maison', 'Maison']], 2))}
     ${q(3, 'Combien de chambres ?', tuiles('chambres', [['0', 'Studio', 'sans chambre'], ['1', '1', 'chambre'], ['2', '2', 'chambres'], ['3', '3', 'chambres'], ['4', '4', 'chambres'], ['5', '5 et +', 'chambres']], 3))}
     ${q(4, 'Combien de salles de bain ?', tuiles('salles_de_bain', [['1', '1'], ['2', '2'], ['3', '3'], ['4', '4 et +']], 4))}
     ${q(5, 'Où en est le logement aujourd’hui ?', tuiles('situation', [['vide', 'Vide ou en cours d’achat'], ['secondaire', 'Résidence secondaire', 'que j’utilise parfois'], ['classique', 'Loué à l’année', 'location classique'], ['airbnb-solo', 'Déjà en courte durée', 'je m’en occupe seul'], ['conciergerie', 'Confié à une conciergerie', 'je veux changer']], 1))}
     ${q(6, 'Quelle est son adresse ?', `<input type="hidden" name="adresse" value=""><input type="hidden" name="adresse_id" value=""><input type="hidden" name="adresse_libre" value="">
-      ${combo('sim-adresse', 'Numéro et rue', 'Commencez par le numéro : 12 rue…')}
+      ${combo('sim-adresse', 'Numéro et rue', 'Numéro puis nom de la rue')}
       <label class="consent sim-libre"><input type="checkbox"> <span>Mon adresse n’est pas proposée</span></label>
       <button class="btn btn-primary btn-lg" type="button" data-next="7">Continuez</button>`, 'Thierry compare votre logement aux annonces de votre quartier. Elle ne sert qu’à cet audit.')}
     ${q(7, 'Où vous envoyer votre audit ?', `<div class="sim-preuve"><img src="${esc(f.image)}" alt="${esc(f.name)}" width="56" height="56" loading="lazy"><p><strong>${esc(f.name)}, le fondateur, étudie votre logement lui-même.</strong> Il vous appelle une fois pour vous présenter l’audit, jamais pour du démarchage.</p></div>

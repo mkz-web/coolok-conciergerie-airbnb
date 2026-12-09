@@ -660,7 +660,10 @@ function appareilDe(ua) {
   return app ? type + ', ' + app : type;
 }
 
-async function handleEtape(request, env, url, ctx) {
+// Sur www.coolok.co (09/12/2026), seul le simulateur du site compte ses étapes : une autre page est refusée (400).
+const PAGES_ETAPES_SITE = ['/simulateur-locatif'];
+
+async function handleEtape(request, env, url, ctx, pagesPermises) {
   const vide = (statut) => new Response(null, { status: statut, headers: { 'cache-control': 'no-store' } });
   if (request.method !== 'POST') return vide(405);
   const origine = request.headers.get('origin');
@@ -681,6 +684,7 @@ async function handleEtape(request, env, url, ctx) {
   if (!Object.prototype.hasOwnProperty.call(ETAPES, etape) || !RE_VISITE.test(visite)) return vide(400);
   const page = clean(o.page, 100);
   if (!/^\/[a-z0-9/_-]*$/i.test(page)) return vide(400);
+  if (pagesPermises && !pagesPermises.includes(page)) return vide(400);
   const secondes = Math.min(86400, Math.max(0, Math.round(Number(o.secondes) || 0)));
   const ligne = {
     visite, etape, ordre: ETAPES[etape], secondes, page, hote: url.hostname, date: new Date().toISOString(),
@@ -882,8 +886,10 @@ export default {
       if (request.method !== 'POST') return json({ ok: false, error: 'POST attendu' }, 405);
       return handleLead(request, env, url);
     }
-    // Étapes de la page de campagne : sur son sous-domaine (plus haut), et sur les hôtes techniques pour la recette.
+    // Étapes du simulateur : page de campagne sur son sous-domaine (plus haut), /simulateur-locatif sur www.coolok.co
+    // (09/12/2026), toute page sur les hôtes techniques pour la recette.
     if (path === '/api/etape' && dev) return handleEtape(request, env, url, ctx);
+    if (path === '/api/etape' && host === 'www.coolok.co') return handleEtape(request, env, url, ctx, PAGES_ETAPES_SITE);
     if (path === '/api/chat') {
       if (request.method !== 'POST') return json({ ok: false, erreur: 'POST attendu' }, 405);
       return handleChat(request, env, url, isDiagnosticHost(host), ctx);

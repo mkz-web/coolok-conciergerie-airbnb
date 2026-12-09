@@ -241,12 +241,13 @@ B.simulateur = (b, ctx) => {
   // Options des pages de campagne : preuve (le fondateur et la note Google à l'étape où l'on demande le téléphone),
   // nomFacultatif (le Worker n'exige que le prénom), suivi (événements d'étape GA4 et Meta, assets/js/site.js),
   // compact (barre de progression masquée sur mobile, l'intitulé de l'étape suffit), alt (lien de rendez-vous sous le formulaire).
+  // etapes (ou suivi) : compteur d'étapes sans cookie vers /api/etape (data-etapes, assets/js/site.js, mentions légales 5.9).
   const f = ctx.site.founder;
   const r = ctx.site.org.rating;
   const preuve = b.preuve ? `<div class="sim-preuve"><img src="${esc(f.image)}" alt="${esc(f.name)}" width="56" height="56" loading="lazy"><p><strong>${esc(f.name)}, le fondateur, étudie votre bien lui-même et vous rappelle.</strong>${r ? ` <span class="stars" aria-hidden="true">★★★★★</span> ${esc(String(r.value).replace('.', ','))}/5 sur ${r.count} avis Google` : ''}</p></div>` : '';
   const nom = b.nomFacultatif ? '<label>Nom (facultatif)<input type="text" name="nom" autocomplete="family-name"></label>' : '<label>Nom<input type="text" name="nom" required autocomplete="family-name"></label>';
   const alt = b.alt ? `\n  <p class="sim-alt">${inline(b.alt.text)} <a href="${esc(b.alt.href)}" rel="noopener" target="_blank">${inline(b.alt.label)}</a></p>` : '';
-  return `${sectionOpen(b, 'simulateur-section')}<div class="sim${b.compact ? ' sim-compact' : ''}" id="simulateur"${b.suivi ? ` data-suivi="${esc(b.suivi)}"` : ''} data-communes='${esc(JSON.stringify(communes))}'>
+  return `${sectionOpen(b, 'simulateur-section')}<div class="sim${b.compact ? ' sim-compact' : ''}" id="simulateur"${b.suivi ? ` data-suivi="${esc(b.suivi)}"` : ''}${b.suivi || b.etapes ? ' data-etapes' : ''} data-communes='${esc(JSON.stringify(communes))}'>
   <ol class="sim-progress" aria-label="Étapes"><li class="is-active" data-step="1"><span>1</span> Votre bien</li><li data-step="2"><span>2</span> Votre audit chiffré</li></ol>
   <form class="lead-form sim-form" method="post" action="/api/lead" data-kind="simulateur" novalidate>
     <input type="hidden" name="kind" value="simulateur"><input type="hidden" name="page" value="${esc(ctx.page.leadPage || ctx.page.url)}"><input type="hidden" name="estimation" value=""><input type="hidden" name="duree" value=""><div class="hp" aria-hidden="true"><label>Site web<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>

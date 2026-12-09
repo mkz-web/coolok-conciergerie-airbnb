@@ -135,12 +135,13 @@
         window.fbq('trackCustom', 'FormulaireAudit');
       }
     }
-    // Étapes de la page de campagne (data-suivi), signalées au serveur du site SANS cookie ni stockage sur l'appareil :
+    // Étapes du simulateur (data-etapes : page de campagne depuis le 08/12/2026, /simulateur-locatif depuis le
+    // 09/12/2026), signalées au serveur du site SANS cookie ni stockage sur l'appareil :
     // GA4 ne voyait que les visiteurs qui acceptent les cookies (7 sur environ 410 pages ouvertes du 30/11 au
     // 08/12/2026). Numéro de visite tiré au hasard à l'ouverture, gardé en mémoire, préfixé « essai- » quand l'adresse
     // porte #essai (recettes de la maison). Chaque étape part une fois par ouverture de page (mentions légales, 5.9).
     var etape = function () {};
-    if (suivi) {
+    if (sim.hasAttribute('data-etapes')) {
       var visite = (/essai/.test(location.hash) ? 'essai-' : '') + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-6);
       var envoyees = {};
       etape = function (nom) {

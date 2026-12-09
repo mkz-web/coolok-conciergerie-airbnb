@@ -206,7 +206,8 @@ function homePage(site, page, data) {
 }
 
 function simulateurPage(site, page, data) {
-  const blocks = [{ type: 'breadcrumb' }, heroFor(site, page), { type: 'simulateur', bg: 'cream' }, ...(page.sections || [])];
+  // etapes : compteur d'étapes sans cookie (09/12/2026), comme sur la page de campagne, sans les événements Meta.
+  const blocks = [{ type: 'breadcrumb' }, heroFor(site, page), { type: 'simulateur', bg: 'cream', etapes: true }, ...(page.sections || [])];
   if (page.quote) blocks.push(Object.assign({ type: 'quote', bg: 'cream' }, page.quote));
   if ((page.faq || []).length) blocks.push({ type: 'faq', bg: 'white' });
   blocks.push({ type: 'articles', bg: 'cream', limit: 3, h2: 'Comprendre les chiffres' });

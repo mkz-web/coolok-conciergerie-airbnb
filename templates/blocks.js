@@ -238,39 +238,45 @@ B.simulateur = (b, ctx) => {
   // la fourchette ne sert plus qu'au champ caché « estimation » lu par Thierry.
   const communes = ctx.data.communes.map((c) => { const d = c.data || {}; return { n: c.name, s: c.slug, d: c.dept, r: d.revenu_mensuel, p: d.prix_nuitee, o: d.taux_occupation, u: c.url }; });
   const options = communes.map((c) => `<option value="${esc(c.s)}">${esc(c.n)} (${esc(c.d)})</option>`).join('');
-  // Options des pages de campagne : preuve (le fondateur et la note Google à l'étape où l'on demande le téléphone),
-  // nomFacultatif (le Worker n'exige que le prénom), suivi (événements d'étape GA4 et Meta, assets/js/site.js),
-  // compact (barre de progression masquée sur mobile, l'intitulé de l'étape suffit), alt (lien de rendez-vous sous le formulaire).
+  // Options : nomFacultatif (le Worker n'exige que le prénom), suivi (événements d'étape GA4 et Meta, assets/js/site.js),
+  // compact (page de campagne), alt (lien de rendez-vous sous le formulaire).
   // etapes (ou suivi) : compteur d'étapes sans cookie vers /api/etape (data-etapes, assets/js/site.js, mentions légales 5.9).
+  // Depuis le 09/12/2026, le fondateur et la note Google sont sur tous les simulateurs (l'option preuve n'a plus d'effet).
   const f = ctx.site.founder;
-  const r = ctx.site.org.rating;
-  const preuve = b.preuve ? `<div class="sim-preuve"><img src="${esc(f.image)}" alt="${esc(f.name)}" width="56" height="56" loading="lazy"><p><strong>${esc(f.name)}, le fondateur, étudie votre bien lui-même et vous rappelle.</strong>${r ? ` <span class="stars" aria-hidden="true">★★★★★</span> ${esc(String(r.value).replace('.', ','))}/5 sur ${r.count} avis Google` : ''}</p></div>` : '';
   const nom = b.nomFacultatif ? '<label>Nom (facultatif)<input type="text" name="nom" autocomplete="family-name"></label>' : '<label>Nom<input type="text" name="nom" required autocomplete="family-name"></label>';
   const alt = b.alt ? `\n  <p class="sim-alt">${inline(b.alt.text)} <a href="${esc(b.alt.href)}" rel="noopener" target="_blank">${inline(b.alt.label)}</a></p>` : '';
-  return `${sectionOpen(b, 'simulateur-section')}<div class="sim${b.compact ? ' sim-compact' : ''}" id="simulateur"${b.suivi ? ` data-suivi="${esc(b.suivi)}"` : ''}${b.suivi || b.etapes ? ' data-etapes' : ''} data-communes='${esc(JSON.stringify(communes))}'>
-  <ol class="sim-progress" aria-label="Étapes"><li class="is-active" data-step="1"><span>1</span> Votre bien</li><li data-step="2"><span>2</span> Votre audit chiffré</li></ol>
+  // Tunnel à une question par écran (09/12/2026, d'après les meilleurs tunnels relevés : HostnFly, Airbnb, Venture Harbour,
+  // NN/g ; note _build/tunnel-parfait-2026-12-09/) : la commune, puis quatre réponses au toucher, l'adresse, enfin les
+  // coordonnées. Une tuile est un bouton radio habillé ; un toucher passe à la question suivante (assets/js/site.js).
+  const tuiles = (name, items, cols) => `<div class="sim-tuiles sim-tuiles-${cols}" role="radiogroup">${items.map(([v, grand, petit]) => `<label class="sim-tuile"><input type="radio" name="${name}" value="${esc(v)}" required><span><strong>${esc(grand)}</strong>${petit ? `<small>${esc(petit)}</small>` : ''}</span></label>`).join('')}</div>`;
+  const vedettes = (ctx.site.simulateurCommunes || []).map((s) => communes.find((c) => c.s === s)).filter(Boolean);
+  const NB = 7;
+  const q = (n, titre, corps, aide) => `<fieldset class="sim-step" data-step="${n}"${n > 1 ? ' hidden' : ''}><legend class="sim-q" tabindex="-1">${titre}</legend>${aide ? `<p class="sim-aide">${aide}</p>` : ''}
+      ${corps}
+    </fieldset>`;
+  const r = ctx.site.org.rating;
+  const note = r ? `<p class="sim-note"><span class="stars" aria-hidden="true">★★★★★</span> ${esc(String(r.value).replace('.', ','))}/5 sur ${r.count} avis Google · gratuit, sans engagement</p>` : '';
+  return `${sectionOpen(b, 'simulateur-section')}<div class="sim sim-quiz${b.compact ? ' sim-compact' : ''}" id="simulateur" data-nb="${NB}"${b.suivi ? ` data-suivi="${esc(b.suivi)}"` : ''}${b.suivi || b.etapes ? ' data-etapes' : ''} data-communes='${esc(JSON.stringify(communes))}'>
+  <div class="sim-tete"><button class="sim-retour" type="button" data-prev hidden>‹ Retour</button><p class="sim-compteur" aria-live="polite">Question <span class="sim-n">1</span> sur ${NB}</p><div class="sim-barre" aria-hidden="true"><span style="width:${Math.round(100 / (NB + 1))}%"></span></div></div>
+  ${note}
   <form class="lead-form sim-form" method="post" action="/api/lead" data-kind="simulateur" novalidate>
     <input type="hidden" name="kind" value="simulateur"><input type="hidden" name="page" value="${esc(ctx.page.leadPage || ctx.page.url)}"><input type="hidden" name="estimation" value=""><input type="hidden" name="duree" value=""><div class="hp" aria-hidden="true"><label>Site web<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-    <fieldset class="sim-step" data-step="1"><legend>Étape 1 sur 2 : votre bien</legend>
-      <label>Commune du bien<select name="commune" required><option value="">Choisissez</option>${options}<option value="autre">Autre commune d'Île-de-France</option></select></label>
+    ${q(1, 'Où se trouve votre logement ?', `${vedettes.length ? `<div class="sim-tuiles sim-tuiles-3 sim-communes">${vedettes.map((c) => `<button class="sim-tuile" type="button" data-commune="${esc(c.s)}"><span><strong>${esc(c.n)}</strong><small>${esc(c.d)}</small></span></button>`).join('')}</div>` : ''}
+      <label>${vedettes.length ? 'Ou choisissez votre commune' : 'Commune du bien'}<select name="commune" required><option value="">Choisissez</option>${options}<option value="autre">Autre commune d'Île-de-France</option></select></label>
       <label class="sim-autre" hidden>Précisez la commune<input type="text" name="commune_autre" autocomplete="address-level2"></label>
-      <div class="form-row"><label>Type de bien<select name="type_bien" required><option value="appartement">Appartement</option><option value="maison">Maison</option></select></label><label>Surface (m²)<input type="number" name="surface" required min="9" max="600" inputmode="numeric"></label></div>
-      <div class="form-row"><label>Chambres<select name="chambres" required><option value="">Choisissez</option><option value="0">Studio, sans chambre</option><option value="1">1 chambre</option><option value="2">2 chambres</option><option value="3">3 chambres</option><option value="4">4 chambres</option><option value="5">5 chambres et plus</option></select></label><label>Salles de bain<select name="salles_de_bain" required><option value="">Choisissez</option><option value="1">1 salle de bain</option><option value="2">2 salles de bain</option><option value="3">3 salles de bain</option><option value="4">4 salles de bain et plus</option></select></label></div>
-      <label>Voyageurs maximum<select name="couchages" required><option value="2" selected>2</option><option value="4">4</option><option value="6">6</option><option value="8">8 et plus</option></select></label>
-      <label>Situation actuelle<select name="situation" required><option value="vide">Le bien est vide ou en achat</option><option value="airbnb-solo">Déjà loué en courte durée, en solo</option><option value="conciergerie">Déjà confié à une autre conciergerie</option><option value="classique">Loué en location classique</option><option value="secondaire">Résidence secondaire que j'utilise parfois</option></select></label>
-      <button class="btn btn-primary btn-lg" type="button" data-next="2">Passez à votre audit chiffré</button>
-    </fieldset>
-    <fieldset class="sim-step" data-step="2" hidden><legend>Étape 2 sur 2 : le logement et vos coordonnées</legend>
-      ${preuve}<p class="sim-adresse-titre">Adresse du logement à auditer</p>
-      <div class="form-row form-row-adresse"><label>Numéro<input type="text" name="numero" required maxlength="12" pattern="[0-9]{1,4}( ?([Bb][Ii][Ss]|[Tt][Ee][Rr]|[Qq][Uu][Aa][Tt][Ee][Rr]|[A-Za-z]))?" title="Numéro de rue du logement, par exemple 12 ou 12 bis" autocomplete="off" placeholder="12"></label><label>Rue et code postal<input type="text" name="adresse" required minlength="5" maxlength="200" title="Rue et code postal du logement" autocomplete="off" placeholder="rue de la Gare, 77700 Serris"></label></div>
+      <button class="btn btn-primary btn-lg sim-suite" type="button" data-next="2" hidden>Continuez</button>`)}
+    ${q(2, 'Quel type de logement ?', tuiles('type_bien', [['appartement', 'Appartement'], ['maison', 'Maison']], 2))}
+    ${q(3, 'Combien de chambres ?', tuiles('chambres', [['0', 'Studio', 'sans chambre'], ['1', '1', 'chambre'], ['2', '2', 'chambres'], ['3', '3', 'chambres'], ['4', '4', 'chambres'], ['5', '5 et +', 'chambres']], 3))}
+    ${q(4, 'Combien de salles de bain ?', tuiles('salles_de_bain', [['1', '1'], ['2', '2'], ['3', '3'], ['4', '4 et +']], 4))}
+    ${q(5, 'Où en est le logement aujourd’hui ?', tuiles('situation', [['vide', 'Vide ou en cours d’achat'], ['secondaire', 'Résidence secondaire', 'que j’utilise parfois'], ['classique', 'Loué à l’année', 'location classique'], ['airbnb-solo', 'Déjà en courte durée', 'je m’en occupe seul'], ['conciergerie', 'Confié à une conciergerie', 'je veux changer']], 1))}
+    ${q(6, 'Quelle est son adresse ?', `<div class="form-row form-row-adresse"><label>Numéro<input type="text" name="numero" required maxlength="12" pattern="[0-9]{1,4}( ?([Bb][Ii][Ss]|[Tt][Ee][Rr]|[Qq][Uu][Aa][Tt][Ee][Rr]|[A-Za-z]))?" title="Numéro de rue du logement, par exemple 12 ou 12 bis" autocomplete="off" placeholder="12"></label><label>Rue et code postal<input type="text" name="adresse" required minlength="5" maxlength="200" title="Rue et code postal du logement" autocomplete="off" placeholder="rue de la Gare, 77700 Serris"></label></div>
+      <button class="btn btn-primary btn-lg" type="button" data-next="7">Continuez</button>`, 'Thierry compare votre logement aux annonces de votre quartier. Elle ne sert qu’à cet audit.')}
+    ${q(7, 'Où vous envoyer votre audit ?', `<div class="sim-preuve"><img src="${esc(f.image)}" alt="${esc(f.name)}" width="56" height="56" loading="lazy"><p><strong>${esc(f.name)}, le fondateur, étudie votre logement lui-même.</strong> Il vous appelle une fois pour vous présenter l’audit, jamais pour du démarchage.</p></div>
       <div class="form-row"><label>Prénom<input type="text" name="prenom" required autocomplete="given-name"></label>${nom}</div>
       <div class="form-row"><label>Email<input type="email" name="email" required autocomplete="email"></label><label>Téléphone<input type="tel" name="telephone" required autocomplete="tel" inputmode="tel"></label></div>
-      <label>Un détail utile ? (facultatif)<textarea name="message" rows="3" placeholder="État du bien, dates où vous l'utilisez"></textarea></label>
       <label class="consent"><input type="checkbox" name="consent" required> <span>J'accepte que Coolok me recontacte pour cet audit (<a href="/mentions-legales#donnees-personnelles"${ctx.page.host ? ' rel="noopener" target="_blank"' : ''}>données personnelles</a>).</span></label>
       <button class="btn btn-primary btn-lg" type="submit">Recevez votre audit sous 48 h</button>
-      <p class="form-note">Audit réalisé par Thierry Moraldo, fondateur de Coolok. Gratuit, sans engagement, sans démarchage.</p>
-      <p class="cta-inline"><button class="btn btn-ghost btn-sm" type="button" data-prev="1">Retour</button></p>
-    </fieldset>
+      <p class="form-note">Gratuit, sans engagement. Audit envoyé sous 48 h ouvrées.</p>`)}
   </form>${alt}
   <noscript><p class="callout callout-info">Le simulateur interactif demande JavaScript. Vous pouvez aussi <a href="/contact">nous écrire</a> ou appeler le ${esc(ctx.site.org.telephoneDisplay)} : Thierry fait l'audit avec vous.</p></noscript>
 </div>${sectionClose}`;

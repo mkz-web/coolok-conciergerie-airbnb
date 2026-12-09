@@ -285,8 +285,11 @@ async function handleLead(request, env, url) {
     if (!lead.prenom || !emailOk) return refus('Prénom et email sont obligatoires');
   } else {
     if (!lead.prenom || !emailOk || !lead.telephone) return refus('Prénom, email et téléphone sont obligatoires');
+    // Depuis le tunnel à une question par écran (09/12/2026), la surface n'est plus demandée : elle reste acceptée
+    // et contrôlée quand une page ouverte avant ce déploiement l'envoie.
     const surface = Number(lead.surface.replace(',', '.'));
-    if (!lead.commune || !(surface >= 9 && surface <= 600)) return refus('Commune et surface du bien sont obligatoires');
+    if (!lead.commune) return refus('Commune du bien obligatoire');
+    if (lead.surface && !(surface >= 9 && surface <= 600)) return refus('Surface du bien invalide : entre 9 et 600 m²');
     // Demande de Thierry du 20/10/2026 : pas d'audit sans le nombre de chambres, le nombre de salles de bain et
     // l'adresse complète du logement (un chiffre au moins : numéro ou code postal). Une page ouverte avant ce
     // déploiement n'a pas ces champs, d'où l'invitation à recharger.
@@ -642,8 +645,11 @@ async function purgerTable(env, maintenant, evenement, lireTable) {
 const ETAPES_TABLE = 'Étapes campagne';
 const ETAPES_CHAMPS = { visite: 'Visite', date: 'Date', etape: 'Étape', ordre: 'Ordre', secondes: 'Secondes', hote: 'Hôte', page: 'Page', origine: 'Origine', appareil: 'Appareil', pays: 'Pays' };
 // Ordre du parcours : la lecture compte, pour chaque étape, les visites qui l'ont atteinte.
-// bouton_vu : bouton « suivant » de la première étape à l'écran (le haut du formulaire est déjà au premier écran).
-const ETAPES = { affichee: 1, lue_10s: 2, bouton_vu: 3, premier_champ: 4, etape_2: 5, envoi: 6 };
+// Depuis le tunnel à une question par écran (09/12/2026) : bouton_vu = première question à l'écran ; q_type à
+// q_situation = arrivée sur chaque question ; etape_2 = arrivée sur l'adresse (même sens qu'avant : l'écran qui ouvrait
+// la seconde étape) ; contact = arrivée sur les coordonnées. Les lignes d'avant le 09/12 gardent leur ordre (etape_2 à 5,
+// envoi à 6) : la lecture ordonne par nom d'étape, pas par ce numéro.
+const ETAPES = { affichee: 1, lue_10s: 2, bouton_vu: 3, premier_champ: 4, q_type: 5, q_chambres: 6, q_salles: 7, q_situation: 8, etape_2: 9, contact: 10, envoi: 11 };
 const MAX_CORPS_ETAPE = 2048;
 const RE_VISITE = /^(?:essai-)?[a-z0-9]{8,24}$/;
 // Robots déclarés : pas de ligne (les robots de vérification des annonces Meta, venus des États-Unis, se reconnaissent

@@ -422,11 +422,6 @@ tr:last-child td{border-bottom:0}
 .contact-list .ic{color:var(--gold-2)}
 /* Simulateur */
 .sim{max-width:860px;margin:0 auto}
-.sim-progress{list-style:none;padding:0;margin:0 0 1.25rem;display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;font-size:.85rem;color:var(--muted)}
-.sim-progress li{display:flex;align-items:center;gap:.5rem;padding:.5rem;border-bottom:3px solid var(--line)}
-.sim-progress li span{width:28px;height:28px;border-radius:50%;background:var(--line);color:var(--green);display:inline-flex;align-items:center;justify-content:center;font-weight:800;flex:none}
-.sim-progress li.is-active{color:var(--green);border-bottom-color:var(--gold)}
-.sim-progress li.is-active span,.sim-progress li.is-done span{background:var(--gold)}
 .sim-step{border:0;padding:0;margin:0;display:grid;gap:1rem}
 .sim-step legend{font-weight:800;color:var(--green);font-size:var(--fs-1);margin-bottom:.5rem}
 .sim-preuve{display:grid;grid-template-columns:56px 1fr;gap:.75rem;align-items:center;background:var(--cream);border:1px solid var(--line-2);border-radius:var(--radius);padding:.75rem 1rem}
@@ -434,7 +429,6 @@ tr:last-child td{border-bottom:0}
 .sim-preuve p{margin:0;font-size:.92rem;line-height:1.45}
 .sim-alt{margin:1rem 0 0;text-align:center;font-size:.95rem;color:var(--muted)}
 .sim-alt a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--green)}
-@media(max-width:639px){.sim-compact .sim-progress{display:none}}
 /* Pied de page */
 .site-footer{background:var(--green);color:#d9dfd9;padding:3rem 0 6rem;font-size:.92rem}
 .footer-grid{display:grid;gap:2rem;grid-template-columns:1fr}
@@ -555,8 +549,39 @@ html body .iubenda-tp-btn[data-tp-float]:hover{filter:brightness(1.08)!important
 .petite-photo .hero-media img{object-position:center 25%}
 @media(min-width:720px) and (max-width:1023px){.article-hero-media.image-juste{width:100%;max-width:680px;margin-left:auto;margin-right:auto}}
 /* Page de campagne : à partir de 720 px, la première étape tient sur trois rangées, son bouton reste dans le premier écran. */
-@media(min-width:720px){.sim-compact .sim-step[data-step="1"]:not([hidden]){grid-template-columns:repeat(6,minmax(0,1fr))}.sim-compact .sim-step[data-step="1"] .form-row{display:contents}.sim-compact .sim-step[data-step="1"]>label,.sim-compact .sim-step[data-step="1"] .form-row>label{grid-column:span 2;min-width:0}.sim-compact .sim-step[data-step="1"]>.sim-autre{grid-column:1/-1}.sim-compact .sim-step[data-step="1"]>label:has([name="situation"]),.sim-compact .sim-step[data-step="1"]>.btn{grid-column:span 3}.sim-compact .sim-step[data-step="1"]>.btn{align-self:end;min-height:48px;padding-top:.5em;padding-bottom:.5em}}
-@media(max-width:1023px){.sim-compact .sim-progress{display:none}}
+/* Tunnel à une question par écran (09/12/2026) : barre de progression, bouton retour, tuiles de réponse. */
+.sim-quiz{max-width:640px}
+.sim-tete{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:.5rem .75rem;margin:0 0 .75rem}
+.sim-retour{grid-column:1;grid-row:1;min-height:44px;padding:0 1rem;border:1px solid var(--line-2);border-radius:999px;background:#fff;color:var(--green);font:inherit;font-weight:700;cursor:pointer}
+@media(hover:hover){.sim-retour:hover{border-color:var(--gold)}}
+.sim-compteur{grid-column:2;grid-row:1;justify-self:end;margin:0;font-weight:700;color:var(--green)}
+.sim-barre{grid-column:1/-1;height:8px;border-radius:999px;background:var(--line);overflow:hidden}
+.sim-barre span{display:block;height:100%;background:var(--gold);border-radius:inherit;transition:width .3s ease}
+.sim-note{margin:0 0 1rem;color:var(--muted)}
+.sim-note .stars{color:var(--gold-2)}
+.sim-quiz .sim-step{gap:.875rem}
+.sim-quiz .sim-q{font-size:clamp(1.4rem,5vw,1.8rem);font-weight:800;color:var(--green);line-height:1.2;margin:0 0 1rem;padding:0}
+.sim-quiz .sim-q:focus{outline:none}
+.sim-aide{margin:-.25rem 0 0;color:var(--muted)}
+.sim-tuiles{display:grid;gap:.625rem;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr}
+.sim-tuiles-1{grid-template-columns:1fr}
+.sim-tuiles-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sim-tuiles-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:419px){.sim-communes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sim-tuile{position:relative;display:block;margin:0;cursor:pointer;min-width:0}
+button.sim-tuile{font:inherit;padding:0;border:0;background:none;text-align:inherit;width:100%}
+.sim-tuile input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.sim-tuile>span{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:.1rem;min-height:64px;height:100%;padding:.75rem .5rem;border:2px solid var(--line-2);border-radius:var(--radius);background:#fff;color:var(--green);transition:border-color .15s,background-color .15s,transform .1s}
+.sim-tuiles-1 .sim-tuile>span{align-items:flex-start;text-align:left;padding:.75rem 1rem;min-height:56px}
+.sim-tuile strong{font-size:1.15rem;font-weight:800;line-height:1.25}
+.sim-tuile small{font-size:1rem;color:var(--muted);line-height:1.3}
+@media(hover:hover){.sim-tuile:hover>span{border-color:var(--gold)}}
+.sim-tuile input:checked+span{border-color:var(--gold);background:var(--cream);box-shadow:inset 0 0 0 1px var(--gold)}
+.sim-tuile input:focus-visible+span,button.sim-tuile:focus-visible>span{outline:3px solid var(--green);outline-offset:2px}
+.sim-tuile:active>span{transform:scale(.98)}
+/* Page de campagne sur téléphone : la première question dans le premier écran (le titre reste, la note Google passe
+   au-dessus du simulateur). */
+@media(max-width:639px){.hero-campagne .lead,.hero-campagne .trust-list,.hero-campagne .eyebrow{display:none}.hero-campagne{padding:1rem 0 .75rem}}
 /* Page d'atterrissage de campagne, sans aucune sortie (07/12/2026) : le bouton d'en-tête vers le formulaire n'existe
    qu'à partir de 768 px, où la barre collante disparaît ; la note Google y est un texte, sans effet de survol. */
 .header-cta{display:none}

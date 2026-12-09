@@ -414,6 +414,25 @@ for (const a of articles) a.related = (a.relatedUrls || []).map((u) => pagesByUr
 // L'index du blog change quand un guide change : sa date suit le guide le plus récent.
 for (const p of allPages) if (p.type === 'blog-index') p.dateModified = articles.reduce((m, a) => (a.dateModified > m ? a.dateModified : m), p.dateModified);
 const data = { communes, departements, zones, articles, pages: pagesByUrl };
+// Communes proposées à la première question du simulateur (09/12/2026) : toutes les communes d'Île-de-France, plus
+// toute commune qui a une page (content/communes-idf.json, écrit par _build/tunnel-parfait-2026-12-09/maj-communes-idf.mjs).
+// La liste part dans un fichier à empreinte chargé par le simulateur ; chaque page commune y est retrouvée par son nom et
+// son département, et reçoit son code INSEE (sa fourchette suit le choix du visiteur dans le champ caché « estimation »).
+{
+  const fListe = path.join(ROOT, 'content', 'communes-idf.json');
+  const liste = readJson(fListe);
+  if (!Array.isArray(liste.communes) || liste.communes.length < 1200) err('content/communes-idf.json', `liste des communes suspecte : ${liste.communes && liste.communes.length} communes`);
+  const normC = (s) => String(s).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const parNom = new Map(liste.communes.map((c) => [normC(c[0]) + '|' + c[1].slice(0, 2), c]));
+  for (const c of communes) {
+    const l = parNom.get(normC(c.name) + '|' + String(c.dept).slice(0, 2));
+    if (!l) { err(c._file, `commune absente de content/communes-idf.json : relancer maj-communes-idf.mjs`); continue; }
+    c.insee = l[1]; c.codesPostaux = l[2];
+  }
+  const brut = Buffer.from(JSON.stringify(liste.communes));
+  site.assets.communes = `/assets/communes.${hash8(brut)}.json`;
+  fs.writeFileSync(path.join(OUT, site.assets.communes), brut);
+}
 
 // Photos réelles sous licence libre (skill photos-libres) : registre des crédits, affiché sous chaque
 // photo et listé dans les mentions légales. Une entrée incomplète ou hors licence bloque le build,

@@ -2,7 +2,7 @@
  * Worker Cloudflare du site Coolok (assets statiques + API des formulaires).
  * Déployé par deploy.js avec le dossier dist/ en assets statiques (binding ASSETS).
  * Dépendances : aucune. Secrets optionnels : SOFTR_API_KEY, SOFTR_DB, SOFTR_TABLE, LEAD_WEBHOOK, ANTHROPIC_API_KEY (assistant).
- * Bindings optionnels : CHAT_LIMITE et LEAD_LIMITE (limitation de débit de l'assistant et des formulaires, posés par deploy.js).
+ * Bindings optionnels : CHAT_LIMITE, LEAD_LIMITE, ETAPE_LIMITE et ADRESSE_LIMITE (limitation de débit, posés par deploy.js).
  * Tâche planifiée (scheduled) : purge du journal des conversations de l'assistant, table Softr « Conversations assistant ».
  * Hôte technique (*.workers.dev, *.pages.dev) : jamais indexable (X-Robots-Tag + robots.txt fermé).
  * Sous-domaine de campagne (CAMPAGNES) : une page d'atterrissage à sa racine, jamais indexable (X-Robots-Tag).
@@ -304,6 +304,9 @@ async function handleLead(request, env, url) {
     if (lead.adresse.length < 8 || !ADRESSE_AVEC_NUMERO.test(lead.adresse)) return refus("Adresse complète du logement obligatoire : numéro de rue, rue et code postal (rechargez la page si ces champs ne s'affichent pas)");
   }
   if (lead.consent !== 'oui') return wantsJson ? json({ ok: false, error: 'Merci de cocher la case de consentement' }, 422) : new Response('Consentement requis.', { status: 422 });
+  // Adresse du simulateur contrôlée dans la Base Adresse Nationale (09/12/2026), après tous les refus : seul un envoi
+  // qui sera écrit coûte un appel au géocodage.
+  if (kind === 'simulateur') lead.adresse_verifiee = await verifierAdresse(env, lead.adresse, clean(body.commune_insee, 5).toUpperCase());
 
   const results = {};
   // 1. Table Softr (visible par Coolok dans son studio)
@@ -328,9 +331,64 @@ async function handleLead(request, env, url) {
       results.webhook = r.status;
     } catch (e) { results.webhookError = String(e.message || e); }
   }
-  console.log(JSON.stringify({ event: 'lead', kind, commune: lead.commune, page: lead.page, origine: lead.origine, results }));
+  console.log(JSON.stringify({ event: 'lead', kind, commune: lead.commune, page: lead.page, origine: lead.origine, adresse_verifiee: lead.adresse_verifiee, results }));
   if (results.softrError && !results.webhook) console.log('lead non enregistré : ' + results.softrError);
   return done();
+}
+
+// ---------- Adresses du simulateur (09/12/2026) : GET /api/adresse et contrôle à l'envoi
+// Base Adresse Nationale servie par le service de géocodage de l'IGN (data.geopf.fr, sans clé ; l'ancienne adresse
+// api-adresse.data.gouv.fr est annoncée obsolète depuis le 31/01/2026 par ses en-têtes Deprecation et Sunset). Le Worker
+// relaie la recherche : l'adresse IP du visiteur ne part pas chez l'IGN, seule la saisie et le code INSEE de la commune.
+const GEOCODAGE = 'https://data.geopf.fr/geocodage/search';
+const INSEE_RE = /^(\d{5}|2[AB]\d{3})$/;
+async function geocoder(env, params, ms) {
+  const u = new URL(env.GEOCODAGE_URL || GEOCODAGE);
+  for (const [k, v] of Object.entries(params)) u.searchParams.set(k, v);
+  const ctrl = new AbortController();
+  const minuteur = setTimeout(() => ctrl.abort(), ms);
+  try {
+    const r = await fetch(u.toString(), { signal: ctrl.signal, headers: { accept: 'application/json' } });
+    if (!r.ok) throw new Error('géocodage : HTTP ' + r.status);
+    const j = await r.json();
+    return Array.isArray(j && j.features) ? j.features : [];
+  } finally { clearTimeout(minuteur); }
+}
+async function handleAdresse(request, env, url) {
+  if (request.method !== 'GET') return json({ ok: false, error: 'GET attendu' }, 405);
+  if (env.ADRESSE_LIMITE) {
+    const { success } = await env.ADRESSE_LIMITE.limit({ key: 'adresse:' + (request.headers.get('cf-connecting-ip') || 'inconnue') });
+    if (!success) return json({ ok: false, error: 'Trop de recherches : patientez une minute' }, 429);
+  }
+  const q = clean(url.searchParams.get('q'), 120);
+  const citycode = clean(url.searchParams.get('citycode'), 5).toUpperCase();
+  if (q.length < 3 || !INSEE_RE.test(citycode)) return json({ ok: false, error: 'Recherche trop courte ou commune inconnue' }, 400);
+  let features;
+  try { features = await geocoder(env, { q, citycode, index: 'address', autocomplete: '1', limit: '6' }, 5000); }
+  catch (e) { console.log(JSON.stringify({ event: 'adresse-panne', erreur: String(e.message || e).slice(0, 120) })); return json({ ok: false, error: 'Recherche d’adresse indisponible' }, 502); }
+  const vus = new Set();
+  const out = [];
+  for (const f of features) {
+    const p = (f && f.properties) || {};
+    if (!['housenumber', 'street', 'locality'].includes(p.type) || !p.label || vus.has(p.label)) continue;
+    vus.add(p.label);
+    out.push({ id: clean(p.id, 60), type: p.type, label: clean(p.label, 200), nom: clean(p.name, 160), cp: clean(p.postcode, 5), ville: clean(p.city, 80) });
+  }
+  return json({ ok: true, features: out }, 200, { 'Cache-Control': 'private, max-age=600' });
+}
+// Contrôle à l'envoi : l'adresse reçue existe-t-elle, numéro compris, dans la Base Adresse Nationale (dans la commune
+// choisie quand le code INSEE est connu) ? « oui », « non » ou « non vérifiée » (service en panne) ; jamais un refus :
+// une construction neuve peut manquer à la base, Thierry juge sur la colonne « Adresse vérifiée ».
+async function verifierAdresse(env, adresse, insee) {
+  const numero = (/^(\d{1,4})\s?(bis|ter|quater|[a-z])?\b/i.exec(adresse) || [])[0];
+  if (!numero) return 'non';
+  const params = { q: adresse.slice(0, 200), index: 'address', limit: '1' };
+  if (INSEE_RE.test(insee)) params.citycode = insee;
+  let f;
+  try { f = (await geocoder(env, params, 3000))[0]; } catch (e) { return 'non vérifiée'; }
+  const p = (f && f.properties) || {};
+  const n = (s) => String(s || '').toLowerCase().replace(/\s+/g, '');
+  return p.type === 'housenumber' && Number(p.score) >= 0.6 && n(p.housenumber) === n(numero) ? 'oui' : 'non';
 }
 
 // ---------- Assistant du site (prototype du 26/10/2026) : POST /api/chat
@@ -867,6 +925,7 @@ export default {
       // Redirections temporaires : une campagne change souvent de page, un 301 resterait dans le cache des navigateurs.
       if (PAGE_CAMPAGNE[path]) return Response.redirect(PAGE_CAMPAGNE[path] + url.search, 302);
       if (path === '/api/etape') return handleEtape(request, env, url, ctx);
+      if (path === '/api/adresse') return handleAdresse(request, env, url);
       const interne = campagne[path];
       if (!interne && !servieSurCampagne(path)) return Response.redirect(SITE + (REDIRECTS[path] || path) + url.search, 302);
       if (path === '/api/lead') {
@@ -877,7 +936,7 @@ export default {
       const extra = Object.assign({}, ferme);
       const ct = res.headers.get('content-type') || '';
       if (ct.includes('text/html')) extra['Cache-Control'] = 'public, max-age=0, must-revalidate';
-      else if (/\.[0-9a-f]{8}\.(css|js)$/.test(path)) extra['Cache-Control'] = 'public, max-age=31536000, immutable';
+      else if (/\.[0-9a-f]{8}\.(css|js|json)$/.test(path)) extra['Cache-Control'] = 'public, max-age=31536000, immutable';
       else extra['Cache-Control'] = 'public, max-age=86400';
       return withHeaders(res, extra);
     }
@@ -892,6 +951,8 @@ export default {
       if (request.method !== 'POST') return json({ ok: false, error: 'POST attendu' }, 405);
       return handleLead(request, env, url);
     }
+    // Propositions d'adresse du simulateur (09/12/2026) : www, hôtes techniques et sous-domaine de campagne (plus haut).
+    if (path === '/api/adresse') return handleAdresse(request, env, url);
     // Étapes du simulateur : page de campagne sur son sous-domaine (plus haut), /simulateur-locatif sur www.coolok.co
     // (09/12/2026), toute page sur les hôtes techniques pour la recette.
     if (path === '/api/etape' && dev) return handleEtape(request, env, url, ctx);
@@ -915,7 +976,7 @@ export default {
     // Le fichier _headers n'est pas appliqué par les assets statiques de Workers (mesuré : les CSS
     // sortaient en max-age=0) : c'est donc ici que se règle le cache.
     if (ct.includes('text/html')) extra['Cache-Control'] = 'public, max-age=0, must-revalidate';
-    else if (/\.[0-9a-f]{8}\.(css|js)$/.test(path)) extra['Cache-Control'] = 'public, max-age=31536000, immutable';
+    else if (/\.[0-9a-f]{8}\.(css|js|json)$/.test(path)) extra['Cache-Control'] = 'public, max-age=31536000, immutable';
     else if (path.startsWith('/assets/') || path === '/favicon.ico') extra['Cache-Control'] = 'public, max-age=86400';
     // Le chemin /404 lui-même répondait 200 (404.html servi comme une page ordinaire, mesuré le 11/10/2026) : le statut suit le sens de la page.
     if (path === '/404' && res.status === 200) return withHeaders(new Response(res.body, { status: 404, headers: res.headers }), extra);

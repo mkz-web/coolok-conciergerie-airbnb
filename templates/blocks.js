@@ -236,8 +236,8 @@ B.contactForm = (b, ctx) => {
 B.simulateur = (b, ctx) => {
   // Toutes les pages communes, avec ou sans fourchette publiée (Créteil, Vitry-sur-Seine et Fontainebleau n'en ont pas) :
   // la fourchette ne sert plus qu'au champ caché « estimation » lu par Thierry.
-  const communes = ctx.data.communes.map((c) => { const d = c.data || {}; return { n: c.name, s: c.slug, d: c.dept, r: d.revenu_mensuel, p: d.prix_nuitee, o: d.taux_occupation, u: c.url }; });
-  const options = communes.map((c) => `<option value="${esc(c.s)}">${esc(c.n)} (${esc(c.d)})</option>`).join('');
+  // i : code INSEE, cp : codes postaux (build.js, content/communes-idf.json).
+  const communes = ctx.data.communes.map((c) => { const d = c.data || {}; return { n: c.name, s: c.slug, d: c.dept, i: c.insee, cp: c.codesPostaux, r: d.revenu_mensuel, p: d.prix_nuitee, o: d.taux_occupation, u: c.url }; });
   // Options : nomFacultatif (le Worker n'exige que le prénom), suivi (événements d'étape GA4 et Meta, assets/js/site.js),
   // compact (page de campagne), alt (lien de rendez-vous sous le formulaire).
   // etapes (ou suivi) : compteur d'étapes sans cookie vers /api/etape (data-etapes, assets/js/site.js, mentions légales 5.9).
@@ -249,24 +249,34 @@ B.simulateur = (b, ctx) => {
   // NN/g ; note _build/tunnel-parfait-2026-12-09/) : la commune, puis quatre réponses au toucher, l'adresse, enfin les
   // coordonnées. Une tuile est un bouton radio habillé ; un toucher passe à la question suivante (assets/js/site.js).
   const tuiles = (name, items, cols) => `<div class="sim-tuiles sim-tuiles-${cols}" role="radiogroup">${items.map(([v, grand, petit]) => `<label class="sim-tuile"><input type="radio" name="${name}" value="${esc(v)}" required><span><strong>${esc(grand)}</strong>${petit ? `<small>${esc(petit)}</small>` : ''}</span></label>`).join('')}</div>`;
-  const vedettes = (ctx.site.simulateurCommunes || []).map((s) => communes.find((c) => c.s === s)).filter(Boolean);
+  // Commune et adresse : une case de saisie avec propositions (09/12/2026, demande de Mickaël : « privilégier l'ensemble
+  // des villes ») : toutes les communes d'Île-de-France (liste du build, chargée par le script), puis les adresses de la
+  // Base Adresse Nationale de la commune choisie (/api/adresse du Worker). Les cases visibles n'ont pas de nom : seuls
+  // les champs cachés, remplis au choix d'une proposition, partent avec le formulaire.
+  const combo = (id, libelle, placeholder, inputmode) => `<div class="sim-combo">
+        <label for="${id}">${libelle}</label>
+        <input type="text" id="${id}" class="sim-saisie" required autocomplete="off" autocapitalize="off" spellcheck="false"${inputmode ? ` inputmode="${inputmode}"` : ''} placeholder="${esc(placeholder)}" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="${id}-liste" aria-describedby="${id}-statut">
+        <ul class="sim-liste" id="${id}-liste" role="listbox" aria-label="${esc(libelle)}" hidden></ul>
+        <p class="sim-statut" id="${id}-statut" aria-live="polite"></p>
+      </div>`;
   const NB = 7;
   const q = (n, titre, corps, aide) => `<fieldset class="sim-step" data-step="${n}"${n > 1 ? ' hidden' : ''}><legend class="sim-q" tabindex="-1">${titre}</legend>${aide ? `<p class="sim-aide">${aide}</p>` : ''}
       ${corps}
     </fieldset>`;
-  return `${sectionOpen(b, 'simulateur-section')}<div class="sim sim-quiz${b.compact ? ' sim-compact' : ''}" id="simulateur" data-nb="${NB}"${b.suivi ? ` data-suivi="${esc(b.suivi)}"` : ''}${b.suivi || b.etapes ? ' data-etapes' : ''} data-communes='${esc(JSON.stringify(communes))}'>
+  return `${sectionOpen(b, 'simulateur-section')}<div class="sim sim-quiz${b.compact ? ' sim-compact' : ''}" id="simulateur" data-nb="${NB}"${b.suivi ? ` data-suivi="${esc(b.suivi)}"` : ''}${b.suivi || b.etapes ? ' data-etapes' : ''} data-communes='${esc(JSON.stringify(communes))}' data-liste="${esc(ctx.site.assets.communes)}">
   <div class="sim-tete"><button class="sim-retour" type="button" data-prev hidden>‹ Retour</button><p class="sim-compteur" aria-live="polite">Question <span class="sim-n">1</span> sur ${NB}</p><div class="sim-barre" aria-hidden="true"><span style="width:${Math.round(100 / (NB + 1))}%"></span></div></div>
   <form class="lead-form sim-form" method="post" action="/api/lead" data-kind="simulateur" novalidate>
     <input type="hidden" name="kind" value="simulateur"><input type="hidden" name="page" value="${esc(ctx.page.leadPage || ctx.page.url)}"><input type="hidden" name="estimation" value=""><input type="hidden" name="duree" value=""><div class="hp" aria-hidden="true"><label>Site web<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-    ${q(1, 'Où se trouve votre logement ?', `${vedettes.length ? `<div class="sim-tuiles sim-tuiles-3 sim-communes">${vedettes.map((c) => `<button class="sim-tuile" type="button" data-commune="${esc(c.s)}"><span><strong>${esc(c.n)}</strong><small>${esc(c.d)}</small></span></button>`).join('')}</div>` : ''}
-      <label>${vedettes.length ? 'Ou choisissez votre commune' : 'Commune du bien'}<select name="commune" required><option value="">Choisissez</option>${options}<option value="autre">Autre commune d'Île-de-France</option></select></label>
-      <label class="sim-autre" hidden>Précisez la commune<input type="text" name="commune_autre" autocomplete="address-level2"></label>
-      <button class="btn btn-primary btn-lg sim-suite" type="button" data-next="2" hidden>Continuez</button>`)}
+    ${q(1, 'Où se trouve votre logement ?', `<input type="hidden" name="commune" value=""><input type="hidden" name="commune_insee" value="">
+      ${combo('sim-commune', 'Commune du logement', 'Nom ou code postal, par exemple Serris ou 77700')}
+      <button class="btn btn-primary btn-lg" type="button" data-next="2">Continuez</button>`)}
     ${q(2, 'Quel type de logement ?', tuiles('type_bien', [['appartement', 'Appartement'], ['maison', 'Maison']], 2))}
     ${q(3, 'Combien de chambres ?', tuiles('chambres', [['0', 'Studio', 'sans chambre'], ['1', '1', 'chambre'], ['2', '2', 'chambres'], ['3', '3', 'chambres'], ['4', '4', 'chambres'], ['5', '5 et +', 'chambres']], 3))}
     ${q(4, 'Combien de salles de bain ?', tuiles('salles_de_bain', [['1', '1'], ['2', '2'], ['3', '3'], ['4', '4 et +']], 4))}
     ${q(5, 'Où en est le logement aujourd’hui ?', tuiles('situation', [['vide', 'Vide ou en cours d’achat'], ['secondaire', 'Résidence secondaire', 'que j’utilise parfois'], ['classique', 'Loué à l’année', 'location classique'], ['airbnb-solo', 'Déjà en courte durée', 'je m’en occupe seul'], ['conciergerie', 'Confié à une conciergerie', 'je veux changer']], 1))}
-    ${q(6, 'Quelle est son adresse ?', `<div class="form-row form-row-adresse"><label>Numéro<input type="text" name="numero" required maxlength="12" pattern="[0-9]{1,4}( ?([Bb][Ii][Ss]|[Tt][Ee][Rr]|[Qq][Uu][Aa][Tt][Ee][Rr]|[A-Za-z]))?" title="Numéro de rue du logement, par exemple 12 ou 12 bis" autocomplete="off" placeholder="12"></label><label>Rue et code postal<input type="text" name="adresse" required minlength="5" maxlength="200" title="Rue et code postal du logement" autocomplete="off" placeholder="rue de la Gare, 77700 Serris"></label></div>
+    ${q(6, 'Quelle est son adresse ?', `<input type="hidden" name="adresse" value=""><input type="hidden" name="adresse_id" value=""><input type="hidden" name="adresse_libre" value="">
+      ${combo('sim-adresse', 'Numéro et rue', 'Commencez par le numéro : 12 rue…')}
+      <label class="consent sim-libre"><input type="checkbox"> <span>Mon adresse n’est pas proposée</span></label>
       <button class="btn btn-primary btn-lg" type="button" data-next="7">Continuez</button>`, 'Thierry compare votre logement aux annonces de votre quartier. Elle ne sert qu’à cet audit.')}
     ${q(7, 'Où vous envoyer votre audit ?', `<div class="sim-preuve"><img src="${esc(f.image)}" alt="${esc(f.name)}" width="56" height="56" loading="lazy"><p><strong>${esc(f.name)}, le fondateur, étudie votre logement lui-même.</strong> Il vous appelle une fois pour vous présenter l’audit, jamais pour du démarchage.</p></div>
       <div class="form-row"><label>Prénom<input type="text" name="prenom" required autocomplete="given-name"></label>${nom}</div>

@@ -131,7 +131,9 @@ async function cf(method, url, body, headers) {
     // LEAD_LIMITE : 5 envois de formulaire par minute et par adresse IP (POST /api/lead) ; chaque envoi accepté écrit
     // une ligne dans la table Softr et envoie un e-mail à Thierry (durcissement du 27/10/2026).
     // ETAPE_LIMITE : 30 étapes par minute et par adresse IP (POST /api/etape) ; une visite complète en envoie six au plus.
-    bindings: [{ type: 'assets', name: 'ASSETS' }, { type: 'ratelimit', name: 'CHAT_LIMITE', namespace_id: '2610', simple: { limit: 8, period: 60 } }, { type: 'ratelimit', name: 'LEAD_LIMITE', namespace_id: '2611', simple: { limit: 5, period: 60 } }, { type: 'ratelimit', name: 'ETAPE_LIMITE', namespace_id: '2612', simple: { limit: 30, period: 60 } }, ...SECRETS_STORE],
+    // ADRESSE_LIMITE : 60 recherches d'adresse par minute et par adresse IP (GET /api/adresse, 09/12/2026) ; une saisie
+    // complète en demande une quinzaine (une par pause de 200 ms dans la frappe).
+    bindings: [{ type: 'assets', name: 'ASSETS' }, { type: 'ratelimit', name: 'CHAT_LIMITE', namespace_id: '2610', simple: { limit: 8, period: 60 } }, { type: 'ratelimit', name: 'LEAD_LIMITE', namespace_id: '2611', simple: { limit: 5, period: 60 } }, { type: 'ratelimit', name: 'ETAPE_LIMITE', namespace_id: '2612', simple: { limit: 30, period: 60 } }, { type: 'ratelimit', name: 'ADRESSE_LIMITE', namespace_id: '2613', simple: { limit: 60, period: 60 } }, ...SECRETS_STORE],
     observability: { enabled: true },
   };
   const fd = new FormData();

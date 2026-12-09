@@ -108,6 +108,8 @@
   // Venture Harbour, NN/g ; note _build/tunnel-parfait-2026-12-09/). Écrans : commune, type, chambres, salles de bain,
   // situation, adresse, coordonnées. Un toucher sur une tuile passe à la question suivante ; au clavier, Espace choisit
   // et Entrée passe. La fourchette de la commune n'est pas montrée ; elle part dans le champ caché « estimation ».
+  // Commune et adresse se saisissent avec propositions (09/12/2026) : toutes les communes d'Île-de-France (fichier
+  // data-liste du build), puis les adresses de la Base Adresse Nationale de la commune choisie (/api/adresse du Worker).
   var sim = $('#simulateur');
   if (sim) {
     var communes = [];
@@ -115,13 +117,18 @@
     var form = $('form', sim);
     var steps = $$('.sim-step', sim);
     var NB = steps.length;
-    var select = $('select[name="commune"]', form);
-    var autre = $('.sim-autre', form);
-    var suite = $('.sim-suite', form);
     var retour = $('.sim-retour', sim);
     var numero = $('.sim-n', sim);
     var barreSim = $('.sim-barre span', sim);
     var courant = 1;
+    var champCommune = $('input[name="commune"]', form);
+    var champInsee = $('input[name="commune_insee"]', form);
+    var champAdresse = $('input[name="adresse"]', form);
+    var champAdresseId = $('input[name="adresse_id"]', form);
+    var champLibre = $('input[name="adresse_libre"]', form);
+    var saisieCommune = $('#sim-commune', form);
+    var saisieAdresse = $('#sim-adresse', form);
+    var caseLibre = $('.sim-libre input', form);
     // Événement GA4 (et Meta sur les pages de campagne, data-suivi) à l'arrivée sur l'adresse, l'écran qui ouvrait
     // l'ancienne seconde étape : même nom qu'avant, pour garder les réglages des campagnes. gtag et fbq n'existent
     // qu'après consentement.
@@ -168,8 +175,8 @@
         if (document.visibilityState === 'hidden') return;
         if (++vues >= 10) { clearInterval(minuteur); etape('lue_10s'); }
       }, 1000);
-      // « bouton_vu » : la première question entière à l'écran (son titre et sa première rangée de réponses).
-      var cible = $('.sim-tuiles', steps[0]) || select;
+      // « bouton_vu » : la première question entière à l'écran (son titre et sa case de saisie).
+      var cible = saisieCommune;
       if (cible && 'IntersectionObserver' in window) {
         var obs = new IntersectionObserver(function (entrees) {
           if (entrees.some(function (e) { return e.isIntersecting; })) { obs.disconnect(); etape('bouton_vu'); }
@@ -196,6 +203,7 @@
       if (n > 1) { etape('bouton_vu'); etape('premier_champ'); }
       for (var k = 2; k <= n; k++) if (NOMS[k]) etape(NOMS[k]);
       afficher(n);
+      if (n === 6) preparerAdresse();
       // Replace le haut du simulateur sous ce qui masque le haut de l'écran (en-tête collant, bandeau de consentement
       // affiché en haut). Défilement instantané : un défilement progressif est annulé par la prise de focus qui suit.
       var masque = 0;
@@ -220,11 +228,236 @@
     }
     // La fourchette de la commune part dans le champ caché « estimation » : Thierry la retrouve dans la table et l'e-mail.
     function estimate() {
-      var slug = select ? select.value : '';
+      var insee = champInsee ? champInsee.value : '';
       var c = null;
-      for (var i = 0; i < communes.length; i++) if (communes[i].s === slug) c = communes[i];
-      $('input[name="estimation"]', form).value = c ? c.n + ' : ' + (c.r || 'sans fourchette publiée') + ' (' + val('type_bien') + ', ' + val('chambres') + ' ch.)' : 'hors base';
+      for (var i = 0; i < communes.length; i++) if (insee && communes[i].i === insee) c = communes[i];
+      var detail = ' (' + val('type_bien') + ', ' + val('chambres') + ' ch.)';
+      $('input[name="estimation"]', form).value = c ? c.n + ' : ' + (c.r || 'sans fourchette publiée') + detail : (champCommune.value || '?') + ' : hors base' + detail;
     }
+
+    // ---------- Cases de saisie avec propositions (motif « combobox » de l'ARIA APG)
+    // Une liste sous la case, dans le flux de la page (rien ne passe sous une barre collante ni sous le clavier) ;
+    // flèches haut et bas, Entrée pour choisir, Échap pour fermer ; au toucher, la proposition choisie garde le focus.
+    function combo(input, choisir) {
+      var ul = document.getElementById(input.getAttribute('aria-controls'));
+      var statut = document.getElementById(input.getAttribute('aria-describedby'));
+      var c = { input: input, items: [], actif: -1 };
+      c.statut = function (t) { if (statut) statut.textContent = t || ''; };
+      c.fermer = function () { ul.hidden = true; input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant'); c.actif = -1; };
+      c.montrer = function (items, rendu) {
+        c.items = items; c.actif = -1;
+        ul.innerHTML = '';
+        items.forEach(function (it, k) {
+          var li = document.createElement('li');
+          li.id = ul.id + '-' + k;
+          li.setAttribute('role', 'option');
+          li.setAttribute('aria-selected', 'false');
+          var r = rendu(it);
+          var b = document.createElement('strong'); b.textContent = r[0]; li.appendChild(b);
+          if (r[1]) { var s = document.createElement('small'); s.textContent = r[1]; li.appendChild(s); }
+          li.addEventListener('pointerdown', function (e) { e.preventDefault(); });
+          li.addEventListener('click', function () { choisir(it, true); });
+          ul.appendChild(li);
+        });
+        ul.hidden = !items.length;
+        input.setAttribute('aria-expanded', items.length ? 'true' : 'false');
+      };
+      c.surligner = function (k) {
+        var lis = $$('li', ul);
+        if (!lis.length) return;
+        c.actif = (k + lis.length) % lis.length;
+        lis.forEach(function (li, j) { li.setAttribute('aria-selected', j === c.actif ? 'true' : 'false'); li.classList.toggle('actif', j === c.actif); });
+        input.setAttribute('aria-activedescendant', lis[c.actif].id);
+        if (lis[c.actif].scrollIntoView) lis[c.actif].scrollIntoView({ block: 'nearest' });
+      };
+      input.addEventListener('keydown', function (e) {
+        var ouvert = !ul.hidden && c.items.length;
+        if (e.key === 'ArrowDown' && ouvert) { e.preventDefault(); c.surligner(c.actif + 1); }
+        else if (e.key === 'ArrowUp' && ouvert) { e.preventDefault(); c.surligner(c.actif - 1); }
+        else if (e.key === 'Escape' && ouvert) { e.preventDefault(); c.fermer(); }
+        else if (e.key === 'Enter') {
+          e.preventDefault(); e.stopPropagation();
+          if (ouvert) choisir(c.items[c.actif >= 0 ? c.actif : 0], true);
+          else suivant();
+        }
+      });
+      input.addEventListener('blur', function () { setTimeout(c.fermer, 150); });
+      return c;
+    }
+    var SANS_ACCENT = new RegExp('[' + String.fromCharCode(0x300) + '-' + String.fromCharCode(0x36f) + ']', 'g');
+    function norm(s) {
+      return String(s || '').normalize('NFD').replace(SANS_ACCENT, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ')
+        .replace(/(^| )ste( |$)/g, '$1sainte$2').replace(/(^| )st( |$)/g, '$1saint$2').trim();
+    }
+    var DEPTS = { 75: 'Paris', 77: 'Seine-et-Marne', 78: 'Yvelines', 91: 'Essonne', 92: 'Hauts-de-Seine', 93: 'Seine-Saint-Denis', 94: 'Val-de-Marne', 95: 'Val-d’Oise', 51: 'Marne' };
+    function cpAffiche(c) { var l = String(c.cp || '').split(' ').filter(Boolean); return l.length === 1 ? l[0] : (l.length === 2 ? l.join(', ') : ''); }
+    function nomAffiche(c) { var cp = cpAffiche(c); return c.n + ' (' + (cp || String(c.i).slice(0, 2)) + ')'; }
+
+    // Commune : la liste arrive par le fichier du build ; tant qu'elle manque (réseau coupé), le nom tapé est accepté tel quel.
+    var liste = null, listeEchec = !window.fetch, apresListe = null;
+    var cc = saisieCommune ? combo(saisieCommune, choisirCommune) : null;
+    if (cc && window.fetch) {
+      fetch(sim.getAttribute('data-liste')).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (l) {
+        liste = l.map(function (x) { return { n: x[0], i: x[1], cp: x[2], k: norm(x[0]) }; });
+        if (apresListe) apresListe();
+      }).catch(function () { listeEchec = true; if (apresListe) apresListe(); });
+    }
+    function chercherCommunes(q) {
+      var t = norm(q);
+      if (!t || !liste) return [];
+      var serre = t.replace(/ /g, '');
+      var chiffres = /^\d{2,5}$/.test(serre);
+      var res = [];
+      for (var k = 0; k < liste.length && res.length < 400; k++) {
+        var c = liste[k], s = -1;
+        if (chiffres) { if ((' ' + c.cp).indexOf(' ' + serre) >= 0) s = 0; }
+        else if (c.k === t) s = -2;
+        else if (c.k.indexOf(t) === 0) s = 0;
+        else if ((' ' + c.k).indexOf(' ' + t) >= 0) s = 1;
+        else if (c.k.replace(/ /g, '').indexOf(serre) === 0) s = 1;
+        if (s !== -1) res.push([s, k, c]);
+      }
+      // Ordre : nom exact, début du nom, début d'un mot ; à égalité, la plus peuplée (ordre du fichier).
+      res.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
+      return res.slice(0, 6).map(function (r) { return r[2]; });
+    }
+    function rendreCommune(c) { var cp = cpAffiche(c); return [c.n, (cp ? cp : 'plusieurs codes postaux') + ' · ' + (DEPTS[String(c.i).slice(0, 2)] || '')]; }
+    function choisirCommune(c, avancer) {
+      var avant = champInsee.value;
+      champCommune.value = nomAffiche(c);
+      champInsee.value = c.i;
+      saisieCommune.value = nomAffiche(c);
+      saisieCommune.setCustomValidity('');
+      cc.fermer();
+      cc.statut('');
+      if (avant !== c.i) viderAdresse();
+      if (avancer) setTimeout(function () { if (courant === 1) suivant(); }, 150);
+    }
+    function proposerCommunes() {
+      champCommune.value = ''; champInsee.value = '';
+      saisieCommune.setCustomValidity('');
+      var v = saisieCommune.value;
+      if (!norm(v)) { cc.fermer(); cc.statut(''); return; }
+      if (listeEchec) { cc.fermer(); return; }
+      if (!liste) { cc.statut('Chargement des communes…'); apresListe = proposerCommunes; return; }
+      var r = chercherCommunes(v);
+      cc.montrer(r, rendreCommune);
+      cc.statut(r.length ? '' : 'Aucune commune d’Île-de-France ne correspond. Vérifiez l’orthographe ou tapez le code postal.');
+    }
+    if (saisieCommune) saisieCommune.addEventListener('input', proposerCommunes);
+    // Avant de passer à la question 2 : une commune choisie dans la liste. Un nom tapé en entier qui ne désigne qu'une
+    // commune est accepté ; sans liste (réseau coupé), le nom tapé part tel quel.
+    function controlerCommune() {
+      if (!saisieCommune || champInsee.value) return;
+      var v = saisieCommune.value.trim();
+      if (!v) { saisieCommune.setCustomValidity(''); return; }
+      if (listeEchec) { champCommune.value = v.slice(0, 80); saisieCommune.setCustomValidity(''); return; }
+      var r = chercherCommunes(v);
+      if (r.length && (r.length === 1 || r[0].k === norm(v) || cpAffiche(r[0]) === v.replace(/\s/g, ''))) { choisirCommune(r[0], false); return; }
+      saisieCommune.setCustomValidity(r.length ? 'Choisissez votre commune dans la liste proposée.' : 'Aucune commune d’Île-de-France ne correspond. Vérifiez l’orthographe ou tapez le code postal.');
+    }
+
+    // Adresse : propositions de la Base Adresse Nationale, limitées à la commune choisie, par le Worker (/api/adresse :
+    // l'adresse IP du visiteur ne part pas chez l'IGN). Une adresse choisie dans la liste est contrôlée ; « Mon adresse
+    // n'est pas proposée » laisse écrire librement (construction neuve), et la recherche en panne y bascule d'elle-même.
+    var ca = saisieAdresse ? combo(saisieAdresse, choisirAdresse) : null;
+    var requete = null, minuteurAdresse = null, echecsAdresse = 0;
+    function viderAdresse() {
+      if (!saisieAdresse) return;
+      saisieAdresse.value = ''; champAdresse.value = ''; champAdresseId.value = '';
+      saisieAdresse.setCustomValidity('');
+      ca.fermer(); ca.statut('');
+    }
+    function libre() { return !!(caseLibre && caseLibre.checked); }
+    function composerLibre() {
+      var v = saisieAdresse.value.trim();
+      champAdresse.value = v ? (v + ', ' + (champCommune.value || saisieCommune.value)).slice(0, 200) : '';
+      champAdresseId.value = '';
+    }
+    function passerEnLibre(message) {
+      if (caseLibre) caseLibre.checked = true;
+      champLibre.value = 'oui';
+      ca.fermer();
+      composerLibre();
+      ca.statut(message || '');
+    }
+    function preparerAdresse() {
+      if (!saisieAdresse) return;
+      if (!champInsee.value && !libre()) passerEnLibre('Écrivez l’adresse complète du logement.');
+    }
+    function rendreAdresse(f) {
+      return f.type === 'housenumber' ? [f.nom, f.cp + ' ' + f.ville] : [f.nom, 'rue entière : ajoutez le numéro · ' + f.cp + ' ' + f.ville];
+    }
+    function choisirAdresse(f) {
+      if (f.type !== 'housenumber') {
+        // Une rue sans numéro : le nom de la rue reste dans la case, curseur devant, pour taper le numéro.
+        saisieAdresse.value = ' ' + f.nom;
+        champAdresse.value = ''; champAdresseId.value = '';
+        ca.fermer();
+        ca.statut('Ajoutez le numéro devant le nom de la rue.');
+        saisieAdresse.focus();
+        try { saisieAdresse.setSelectionRange(0, 0); } catch (e) { /* champ sans sélection */ }
+        return;
+      }
+      saisieAdresse.value = f.label;
+      champAdresse.value = f.label;
+      champAdresseId.value = f.id;
+      champLibre.value = '';
+      saisieAdresse.setCustomValidity('');
+      ca.fermer();
+      ca.statut('Adresse trouvée.');
+      var bouton = $('[data-next]', steps[5]);
+      if (bouton) bouton.focus({ preventScroll: true });
+    }
+    function proposerAdresses() {
+      champAdresse.value = ''; champAdresseId.value = '';
+      saisieAdresse.setCustomValidity('');
+      if (libre()) { composerLibre(); return; }
+      var v = saisieAdresse.value.trim();
+      clearTimeout(minuteurAdresse);
+      if (requete) { requete.abort(); requete = null; }
+      if (v.length < 3 || !champInsee.value) { ca.fermer(); ca.statut(''); return; }
+      minuteurAdresse = setTimeout(function () {
+        requete = typeof AbortController === 'function' ? new AbortController() : null;
+        fetch('/api/adresse?q=' + encodeURIComponent(v) + '&citycode=' + encodeURIComponent(champInsee.value), { signal: requete ? requete.signal : undefined, credentials: 'omit' })
+          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+          .then(function (j) {
+            if (libre()) return;
+            var fs = (j && j.features) || [];
+            echecsAdresse = 0;
+            ca.montrer(fs, rendreAdresse);
+            ca.statut(fs.length ? '' : 'Aucune adresse trouvée : vérifiez le numéro et la rue, ou cochez « Mon adresse n’est pas proposée ».');
+          })
+          .catch(function (e) {
+            if (e && e.name === 'AbortError') return;
+            // Le géocodage de l'IGN répond parfois en 9 à 18 s (mesuré le 09/12/2026) : un échec isolé laisse chercher
+            // encore ; deux échecs de suite font passer en saisie libre.
+            if (++echecsAdresse >= 2) passerEnLibre('La recherche d’adresse ne répond pas : écrivez l’adresse complète, elle sera vérifiée par Thierry.');
+            else { ca.fermer(); ca.statut('La recherche d’adresse est lente : continuez à taper, ou cochez « Mon adresse n’est pas proposée ».'); }
+          });
+      }, 200);
+    }
+    if (saisieAdresse) saisieAdresse.addEventListener('input', proposerAdresses);
+    if (caseLibre) caseLibre.addEventListener('change', function () {
+      champLibre.value = libre() ? 'oui' : '';
+      saisieAdresse.setCustomValidity('');
+      if (libre()) { ca.fermer(); composerLibre(); ca.statut(''); } else proposerAdresses();
+    });
+    function controlerAdresse() {
+      if (!saisieAdresse) return;
+      var v = saisieAdresse.value.trim();
+      if (!v) { saisieAdresse.setCustomValidity(''); return; }
+      if (libre()) {
+        composerLibre();
+        saisieAdresse.setCustomValidity(/^\d{1,4}\s?(bis|ter|quater|[a-z])?[\s,]+\S{2,}/i.test(v) ? '' : 'Commencez par le numéro, puis le nom de la rue.');
+        return;
+      }
+      if (champAdresseId.value) return;
+      var nums = ca.items.filter(function (f) { return f.type === 'housenumber'; });
+      if (nums.length === 1 && norm(nums[0].label).indexOf(norm(v)) === 0) { choisirAdresse(nums[0]); return; }
+      saisieAdresse.setCustomValidity('Choisissez votre adresse dans la liste, ou cochez « Mon adresse n’est pas proposée ».');
+    }
+
     // Signale le premier champ invalide d'un écran (une seule bulle, sur le bon champ).
     function valide(step) {
       var bad = $$('input,select,textarea', step).filter(function (el) { return !el.checkValidity(); })[0];
@@ -232,33 +465,12 @@
       return !bad;
     }
     function suivant() {
+      if (courant === 1) controlerCommune();
+      if (courant === 6) controlerAdresse();
       if (!valide(steps[courant - 1])) return;
       estimate();
       go(courant + 1);
     }
-    // « Autre commune » : le nom devient obligatoire et le bouton Continuez apparaît. Une commune de la liste passe
-    // directement à la question suivante.
-    function syncAutre() {
-      if (!select || !autre) return;
-      var oui = select.value === 'autre';
-      autre.hidden = !oui;
-      $('input', autre).required = oui;
-      if (suite) suite.hidden = !oui;
-    }
-    if (select) {
-      select.addEventListener('change', function () {
-        syncAutre();
-        if (select.value && select.value !== 'autre') suivant();
-        else if (select.value === 'autre') $('input', autre).focus();
-      });
-    }
-    $$('[data-commune]', form).forEach(function (b) {
-      b.addEventListener('click', function () {
-        select.value = b.getAttribute('data-commune');
-        syncAutre();
-        suivant();
-      });
-    });
     // Tuiles : un toucher ou un clic passe à l'écran suivant, après un court temps pour voir la réponse choisie. Au clavier,
     // les flèches changent la réponse sans avancer ; Entrée avance. On écoute le clic et non le changement : après un
     // retour, toucher la réponse déjà choisie doit aussi faire avancer (aucun « change » sur une case déjà cochée).
@@ -271,7 +483,7 @@
       setTimeout(function () { if (courant === n) suivant(); }, 220);
     });
     form.addEventListener('keydown', function (e) {
-      if (e.key !== 'Enter' || courant >= NB || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'BUTTON') return;
+      if (e.key !== 'Enter' || courant >= NB || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'BUTTON' || e.target.classList.contains('sim-saisie')) return;
       e.preventDefault();
       suivant();
     });
@@ -281,7 +493,7 @@
     // d'où vient le visiteur (référent du même hôte). Le visiteur arrive alors sur la deuxième question, la commune
     // déjà choisie ; « Retour » permet d'en changer.
     function preselection() {
-      if (!select || select.value) return;
+      if (!champCommune || champInsee.value) return;
       var slug = '';
       var m = /[?&]commune=([a-z0-9-]+)(?:&|$)/.exec(location.search);
       if (m) slug = m[1];
@@ -293,10 +505,8 @@
           for (var k = 0; k < communes.length; k++) if (communes[k].u === chemin) slug = communes[k].s;
         }
       }
-      if (!slug || slug === 'autre') return;
-      for (var i = 0; i < select.options.length; i++) if (select.options[i].value === slug) { select.value = slug; afficher(2); return; }
+      for (var i = 0; i < communes.length; i++) if (slug && communes[i].s === slug && communes[i].i) { choisirCommune(communes[i], false); afficher(2); return; }
     }
-    syncAutre();
     preselection();
     form.addEventListener('submit', function (e) {
       if (courant < NB) { e.preventDefault(); e.stopImmediatePropagation(); suivant(); return; }

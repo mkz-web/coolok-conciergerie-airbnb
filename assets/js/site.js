@@ -77,6 +77,10 @@
     data.referrer = document.referrer || '';
     return data;
   }
+  // Résultat d'un envoi, transmis au compteur d'étapes du simulateur quand la page en a un (événement sur le formulaire).
+  function resultatEnvoi(form, nom) {
+    try { form.dispatchEvent(new CustomEvent('lead-resultat', { detail: nom })); } catch (e) { /* navigateur ancien : rien */ }
+  }
   function showError(form, msg) {
     var p = $('.form-error', form);
     if (!p) { p = document.createElement('p'); p.className = 'form-error'; p.setAttribute('role', 'alert'); form.appendChild(p); }
@@ -92,12 +96,16 @@
       var btn = $('button[type="submit"]', form);
       if (btn) { btn.disabled = true; btn.dataset.label = btn.textContent; btn.textContent = 'Envoi en cours…'; }
       fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(serialize(form)) })
-        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, statut: r.status, j: j }; }); })
         .then(function (res) {
-          if (res.ok && res.j && res.j.redirect) { location.href = res.j.redirect; return; }
-          throw new Error((res.j && res.j.error) || 'Envoi impossible');
+          if (res.ok && res.j && res.j.redirect) { resultatEnvoi(form, 'envoi_ok'); location.href = res.j.redirect; return; }
+          var err = new Error((res.j && res.j.error) || 'Envoi impossible');
+          err.statut = res.statut;
+          throw err;
         })
         .catch(function (err) {
+          // Refus du serveur (4xx : lien dans le message, champ refusé, trop d'envois) ou échec (réseau, 5xx, réponse illisible).
+          resultatEnvoi(form, err && err.statut >= 400 && err.statut < 500 ? 'envoi_refuse' : 'envoi_echec');
           if (btn) { btn.disabled = false; btn.textContent = btn.dataset.label; }
           showError(form, 'Désolé, l\'envoi a échoué (' + err.message + '). Vous pouvez nous écrire sur WhatsApp ou réessayer.');
         });
@@ -151,6 +159,8 @@
     // gardé en mémoire, préfixé « essai- » quand l'adresse porte #essai. Chaque étape part une fois par ouverture de page.
     // « etape_2 » garde son nom : c'est l'arrivée sur l'adresse, comme dans l'ancien tunnel à deux étapes.
     var NOMS = { 2: 'q_type', 3: 'q_chambres', 4: 'q_salles', 5: 'q_situation', 6: 'etape_2', 7: 'contact' };
+    // Réponse refusée à un écran (vide ou non reconnue) : signalée une fois par écran et par visite (10/12/2026).
+    var REFUS = { 1: 'refus_commune', 2: 'refus_type', 3: 'refus_chambres', 4: 'refus_salles', 5: 'refus_situation', 6: 'refus_adresse', 7: 'refus_contact' };
     var etape = function () {};
     if (sim.hasAttribute('data-etapes')) {
       var visite = (/essai/.test(location.hash) ? 'essai-' : '') + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-6);
@@ -185,6 +195,8 @@
       }
       ['pointerdown', 'focusin', 'change'].forEach(function (t) { form.addEventListener(t, function () { etape('bouton_vu'); etape('premier_champ'); }); });
     }
+    // Résultat de l'envoi (accepté, refusé par le serveur, en échec), émis par le gestionnaire commun des formulaires.
+    form.addEventListener('lead-resultat', function (e) { if (e && e.detail) etape(e.detail); });
     function val(name) {
       var el = $('input[name="' + name + '"]:checked', form);
       return el ? el.value : '';
@@ -426,14 +438,15 @@
             var fs = (j && j.features) || [];
             echecsAdresse = 0;
             ca.montrer(fs, rendreAdresse);
+            if (!fs.length) etape('adresse_introuvable');
             ca.statut(fs.length ? '' : 'Aucune adresse trouvée : vérifiez le numéro et la rue, ou cochez « Mon adresse n’est pas proposée ».');
           })
           .catch(function (e) {
             if (e && e.name === 'AbortError') return;
             // Le géocodage de l'IGN répond parfois en 9 à 18 s (mesuré le 09/12/2026) : un échec isolé laisse chercher
             // encore ; deux échecs de suite font passer en saisie libre.
-            if (++echecsAdresse >= 2) passerEnLibre('La recherche d’adresse ne répond pas : écrivez l’adresse complète, elle sera vérifiée par Thierry.');
-            else { ca.fermer(); ca.statut('La recherche d’adresse est lente : continuez à taper, ou cochez « Mon adresse n’est pas proposée ».'); }
+            if (++echecsAdresse >= 2) { etape('adresse_panne'); passerEnLibre('La recherche d’adresse ne répond pas : écrivez l’adresse complète, elle sera vérifiée par Thierry.'); }
+            else { etape('adresse_lente'); ca.fermer(); ca.statut('La recherche d’adresse est lente : continuez à taper, ou cochez « Mon adresse n’est pas proposée ».'); }
           });
       }, 200);
     }
@@ -441,7 +454,7 @@
     if (caseLibre) caseLibre.addEventListener('change', function () {
       champLibre.value = libre() ? 'oui' : '';
       saisieAdresse.setCustomValidity('');
-      if (libre()) { ca.fermer(); composerLibre(); ca.statut(''); } else proposerAdresses();
+      if (libre()) { etape('adresse_libre'); ca.fermer(); composerLibre(); ca.statut(''); } else proposerAdresses();
     });
     function controlerAdresse() {
       if (!saisieAdresse) return;
@@ -467,7 +480,7 @@
     function suivant() {
       if (courant === 1) controlerCommune();
       if (courant === 6) controlerAdresse();
-      if (!valide(steps[courant - 1])) return;
+      if (!valide(steps[courant - 1])) { etape(REFUS[courant]); return; }
       estimate();
       go(courant + 1);
     }
@@ -488,7 +501,7 @@
       suivant();
     });
     $$('[data-next]', form).forEach(function (b) { b.addEventListener('click', suivant); });
-    if (retour) retour.addEventListener('click', function () { go(courant - 1); });
+    if (retour) retour.addEventListener('click', function () { etape('retour'); go(courant - 1); });
     // Commune présélectionnée : paramètre ?commune=<slug> de l'adresse (annonces, liens), sinon la page commune du site
     // d'où vient le visiteur (référent du même hôte). Le visiteur arrive alors sur la deuxième question, la commune
     // déjà choisie ; « Retour » permet d'en changer.
@@ -511,7 +524,7 @@
     form.addEventListener('submit', function (e) {
       if (courant < NB) { e.preventDefault(); e.stopImmediatePropagation(); suivant(); return; }
       estimate();
-      if (!valide(steps[NB - 1])) e.preventDefault();
+      if (!valide(steps[NB - 1])) { e.preventDefault(); etape(REFUS[NB]); }
       else etape('envoi');
     }, true);
   }

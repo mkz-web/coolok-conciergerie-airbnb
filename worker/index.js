@@ -707,7 +707,15 @@ const ETAPES_CHAMPS = { visite: 'Visite', date: 'Date', etape: 'Étape', ordre: 
 // q_situation = arrivée sur chaque question ; etape_2 = arrivée sur l'adresse (même sens qu'avant : l'écran qui ouvrait
 // la seconde étape) ; contact = arrivée sur les coordonnées. Les lignes d'avant le 09/12 gardent leur ordre (etape_2 à 5,
 // envoi à 6) : la lecture ordonne par nom d'étape, pas par ce numéro.
-const ETAPES = { affichee: 1, lue_10s: 2, bouton_vu: 3, premier_champ: 4, q_type: 5, q_chambres: 6, q_salles: 7, q_situation: 8, etape_2: 9, contact: 10, envoi: 11 };
+// Depuis le 10/12/2026 : envoi_ok (12) = demande acceptée par ce Worker, et, hors parcours (21 et plus), ce qui
+// bloque le visiteur : réponse refusée à une question (refus_*), recherche d'adresse sans résultat, lente ou en panne,
+// adresse écrite librement, retour en arrière, envoi refusé (4xx) ou en échec (réseau, 5xx). Chacun une fois par visite.
+const ETAPES = {
+  affichee: 1, lue_10s: 2, bouton_vu: 3, premier_champ: 4, q_type: 5, q_chambres: 6, q_salles: 7, q_situation: 8, etape_2: 9, contact: 10, envoi: 11, envoi_ok: 12,
+  refus_commune: 21, refus_type: 22, refus_chambres: 23, refus_salles: 24, refus_situation: 25, refus_adresse: 26, refus_contact: 27,
+  adresse_introuvable: 31, adresse_lente: 32, adresse_panne: 33, adresse_libre: 34,
+  retour: 40, envoi_refuse: 41, envoi_echec: 42,
+};
 const MAX_CORPS_ETAPE = 2048;
 const RE_VISITE = /^(?:essai-)?[a-z0-9]{8,24}$/;
 // Robots déclarés : pas de ligne (les robots de vérification des annonces Meta, venus des États-Unis, se reconnaissent

@@ -7,7 +7,7 @@
 // build depuis les fichiers de contenu des pages : rien à mettre à jour ici quand une règle ou un prix change.
 // Aucun client n'est tenu d'appliquer le schéma des paramètres : chaque entrée est vérifiée ici.
 
-import { DONNEES, RECHERCHE, SITE } from "./catalogue.mjs";
+import { AUTRES_NOMS_SECTEUR, DONNEES, RECHERCHE, SITE } from "./catalogue.mjs";
 
 /** Budget conseillé par Chrome pour un outil de page. Le serveur MCP en accepte davantage. */
 export const SORTIE_NAVIGATEUR = 1500;
@@ -33,7 +33,8 @@ const lireDonnees = async (acces) => JSON.parse(await acces.lire(DONNEES));
 /**
  * Trouve le lieu demandé. Une règle attribuée à la mauvaise commune est la pire erreur possible : le nom doit être
  * exact, ou commencer celui d'UNE seule commune d'Île-de-France. Sinon la réponse liste les communes possibles.
- * Rend { fiche } | { sansFiche: { nom, dept } } | { choix: [...] } | {}.
+ * Un secteur (Marne-la-Vallée) n'a pas de règle à lui : ses communes suivies sont proposées.
+ * Rend { fiche } | { sansFiche: { nom, dept } } | { secteur } | { choix: [...] } | {}.
  */
 export function trouverLieu(donnees, demande) {
   const postal = demande.match(/(?<!\d)(\d{2})\d{3}(?!\d)/)?.[1];
@@ -52,6 +53,9 @@ export function trouverLieu(donnees, demande) {
   if (exacts.length > 1) return { choix: exacts };
   const departement = departements.find((d) => cle(d.nom) === nom || d.dept === nom);
   if (departement) return { fiche: departement };
+
+  const secteur = (donnees.secteurs || []).find((s) => [...s.noms, ...(AUTRES_NOMS_SECTEUR[s.url] || [])].some((n) => cle(n) === nom));
+  if (secteur) return { secteur };
 
   const debuts = [...communes, ...autres].filter((x) => cle(x.nom).startsWith(nom + " ") && duBonDepartement(x));
   if (debuts.length === 1) return debuts[0].type ? { fiche: debuts[0] } : { sansFiche: debuts[0] };
@@ -85,6 +89,9 @@ async function reglesCommune(acces, entree) {
   if (r.choix) {
     const noms = r.choix.slice(0, 12).map((c) => `${c.nom} (${c.dept})`);
     return { texte: `Plusieurs communes correspondent à « ${demande} » : ${noms.join(", ")}${r.choix.length > 12 ? "…" : ""}. Redemandez avec le nom complet.` };
+  }
+  if (r.secteur) {
+    return { texte: `« ${demande} » est un secteur, pas une commune : la règle change d'une commune à l'autre. Communes du secteur suivies par Coolok : ${r.secteur.communes.join(", ")}. Redemandez avec le nom de la commune.\nPage du secteur : ${SITE}${r.secteur.url}` };
   }
   if (r.sansFiche) {
     const departement = donnees.fiches.find((f) => f.type === "departement" && f.dept === r.sansFiche.dept);

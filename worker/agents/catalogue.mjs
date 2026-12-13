@@ -77,6 +77,9 @@ export const OUTILS = [
 ];
 
 /** Recherche de guides : réglée et éprouvée sur des questions de propriétaires (banc _build/agents-ia-2026-12-13). */
+// Autres noms que les visiteurs donnent à un secteur ; ses noms officiels et ses communes viennent de la page de zone.
+export const AUTRES_NOMS_SECTEUR = { "/conciergerie-airbnb-val-d-europe": ["Disney", "Disneyland", "Disneyland Paris", "Euro Disney"] };
+
 export const RECHERCHE = {
   // Sigles et mots de deux lettres qui font partie du sujet du site.
   motsCourts: ["g"],
@@ -90,7 +93,7 @@ export const RECHERCHE = {
     "declaration declarer enregistrement cerfa numero mairie",
     "reglementation regle loi legal autorise autorisation interdit droit",
     "amende sanction",
-    "dpe diagnostic energetique passoire energie",
+    "dpe diagnostic energetique passoire energie classe etiquette",
     "investir investissement acheter achat",
     "choisir meilleure comparer avis signer contrat",
     "impot fiscalite lmnp",

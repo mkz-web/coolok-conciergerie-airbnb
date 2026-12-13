@@ -731,7 +731,7 @@ agents.controlerJetons(site, err, warn);
 try {
   const dossier = path.join(OUT, 'agents');
   ensureDir(dossier);
-  const donnees = JSON.stringify(agents.construireDonnees({ site, communes, departements, articles, tarifs: pagesByUrl['/tarifs'], listeCommunes: site.listeCommunes }));
+  const donnees = JSON.stringify(agents.construireDonnees({ site, communes, departements, zones, articles, tarifs: pagesByUrl['/tarifs'], listeCommunes: site.listeCommunes }));
   fs.writeFileSync(path.join(dossier, 'donnees.json'), donnees);
   for (const f of ['catalogue.mjs', 'outils.mjs', 'webmcp.mjs']) fs.copyFileSync(path.join(ROOT, 'worker', 'agents', f), path.join(dossier, f));
   require('child_process').execFileSync(process.execPath, [path.join(ROOT, 'lib', 'generer-ard.mjs'), OUT], { stdio: ['ignore', 'ignore', 'pipe'] });

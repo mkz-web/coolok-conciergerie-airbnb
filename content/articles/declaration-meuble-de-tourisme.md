@@ -4,7 +4,7 @@ seo_title: "Déclaration meublé de tourisme : cerfa et téléservice 2026"
 meta_description: "Déclaration meublé de tourisme : cerfa 14004 en attendant le téléservice national, numéro d'enregistrement, pièces à préparer et amendes."
 slug: declaration-meuble-de-tourisme
 date: 2026-11-12
-updated: 2026-12-03
+updated: 2026-12-13
 category: "Réglementation"
 image: /assets/img/articles/declaration-meuble-de-tourisme.webp
 image_alt: "Une propriétaire remplit un document à son bureau, calculatrice, café et trousseau de clés posés près de la fenêtre"
@@ -16,12 +16,12 @@ tribune_a_valider: false
 ## L'essentiel
 
 - **La loi prévoit désormais une déclaration enregistrée sur un téléservice national.** Dans la version de l'article L324-1-1 du code du tourisme en vigueur depuis le 20 mai 2026, tout loueur de meublé de tourisme déclare « en personne » sur ce téléservice, et l'ancienne déclaration simple en mairie a disparu du texte (Légifrance, lu le 12 novembre 2026).
-- **Au 12 novembre 2026, ce téléservice n'était pas ouvert.** Service-public.gouv.fr annonce sa mise en service « prévue au quatrième trimestre 2026 » et annonce que l'enregistrement sera obligatoire dans toutes les communes à cette date (actualité A18880, publiée le 27 juillet 2026). D'ici là, ce sont les démarches de votre commune qui s'appliquent : le cerfa 14004*04 pour une résidence secondaire, le téléservice local là où il existe, et le plus souvent aucune démarche pour une résidence principale.
+- **Au 13 décembre 2026, ce téléservice n'était pas ouvert.** La Direction générale des entreprises prévoit sa mise en service « pour le premier trimestre de l'année 2027 » (page mise à jour le 26 novembre 2026). Service-public.gouv.fr précise que l'enregistrement sera obligatoire dans toutes les communes à cette ouverture ; son actualité A18880, publiée le 27 juillet 2026, indique encore le quatrième trimestre 2026. D'ici là, ce sont les démarches de votre commune qui s'appliquent : le cerfa 14004*04 pour une résidence secondaire, le téléservice local là où il existe, et le plus souvent aucune démarche pour une résidence principale.
 - **Les numéros communaux auront une date de fin.** Service-public prévoit un délai de « plusieurs mois » pour les refaire sur le téléservice national ; la Ville de Versailles annonce, sur sa page lue le 12 novembre 2026, que les siens resteront valides 8 mois après la reprise par l'État.
 - **Le numéro délivré aujourd'hui par les communes compte 13 caractères** en trois groupes : 5 chiffres pour le code de la commune, 6 chiffres d'identifiant, 2 caractères de clé de contrôle (fiche service-public F2043, vérifiée le 21 mai 2026). Il se reporte dans chaque annonce et se transmet au syndic de copropriété.
 - **Les amendes du texte en vigueur** : jusqu'à 10 000 € pour qui ne fait pas la déclaration au téléservice national, 20 000 € pour une fausse déclaration ou un faux numéro, 15 000 € pour une résidence principale déclarée louée au-delà du plafond de jours (article L324-1-1, V).
 
-La loi prévoit que vous déclariez votre meublé de tourisme sur un guichet qui n'existe pas encore. Voilà où nous en sommes. L'article L324-1-1 du code du tourisme, en vigueur sur Légifrance depuis le 20 mai 2026, prévoit une déclaration sur un téléservice national. Ce téléservice est annoncé pour le quatrième trimestre 2026, et service-public fait courir l'obligation générale de sa mise en service. En attendant, chaque commune continue d'appliquer son propre régime.
+La loi prévoit que vous déclariez votre meublé de tourisme sur un guichet qui n'existe pas encore. Voilà où nous en sommes. L'article L324-1-1 du code du tourisme, en vigueur sur Légifrance depuis le 20 mai 2026, prévoit une déclaration sur un téléservice national. Ce téléservice est annoncé pour le premier trimestre 2027, et service-public fait courir l'obligation générale de sa mise en service. En attendant, chaque commune continue d'appliquer son propre régime.
 
 Ce décalage n'est pas un répit. À l'ouverture, la déclaration de meublé de tourisme changera de guichet : le numéro d'enregistrement de votre meublé de tourisme sera délivré par le téléservice de l'État, dans toutes les communes, résidence principale comprise. Les numéros délivrés aujourd'hui par les villes auront une date de péremption. Si vous avez préparé votre dossier, il ne vous restera qu'à le déposer. Sinon, vous le découvrirez le jour où votre numéro cessera d'être valable.
 
@@ -81,7 +81,7 @@ Le principe tient dans l'article L324-1-1 : quiconque offre un meublé de touris
 
 Ce qui ne change pas : l'autorisation de changement d'usage demeure une décision de votre commune. Le plafond de la résidence principale déclarée reste fixé à 120 jours par an, ou moins, jusqu'à 90 jours, là où la commune l'a abaissé par délibération. Et le syndic de copropriété est toujours à informer. Le reste du texte, du plafond de jours au DPE, est détaillé dans notre article sur la [loi Le Meur](/blog/loi-le-meur).
 
-Reste le calendrier. Selon un rapport de la commission tourisme du Medef relayé par TourMaG le 21 septembre 2026, la mise en service n'avait pas de date ferme. Tant que le téléservice n'était pas ouvert à tous les loueurs, Airbnb, Booking et Vrbo ne bloquaient ni ne retiraient les annonces sans numéro. Selon ce rapport, ce non-blocage tient au retard du téléservice national, et les déclarations continuent de passer par les téléservices communaux existants. Il ne vous dispense pas des démarches que votre commune demande déjà.
+Reste le calendrier. La Direction générale des entreprises prévoit désormais la mise en service au premier trimestre 2027, sans donner de jour. En septembre, selon un rapport de la commission tourisme du Medef relayé par TourMaG le 21 septembre 2026, elle n'avait pas de date ferme. Tant que le téléservice n'était pas ouvert à tous les loueurs, Airbnb, Booking et Vrbo ne bloquaient ni ne retiraient les annonces sans numéro. Selon ce rapport, ce non-blocage tient au retard du téléservice national, et les déclarations continuent de passer par les téléservices communaux existants. Il ne vous dispense pas des démarches que votre commune demande déjà.
 
 ## Le dossier à préparer avant l'ouverture : six éléments
 
@@ -145,11 +145,11 @@ Mon conseil : préparez votre dossier maintenant. Le jour où le téléservice o
 
 ### Comment obtenir le numéro d'enregistrement ?
 
-Au 12 novembre 2026, cela dépend de votre commune. Si elle a instauré l'enregistrement, vous déclarez le meublé sur son téléservice et le numéro est délivré sans délai : il s'affiche dès la déclaration validée à Paris, il est délivré automatiquement au Val d'Europe. Si elle ne l'a pas instauré, il n'existe pas encore de numéro, et une résidence secondaire se déclare par le cerfa 14004*04. À l'ouverture du téléservice national, prévue au quatrième trimestre 2026, le numéro sera délivré sans délai à réception d'une déclaration complète, dans toutes les communes.
+Au 12 novembre 2026, cela dépend de votre commune. Si elle a instauré l'enregistrement, vous déclarez le meublé sur son téléservice et le numéro est délivré sans délai : il s'affiche dès la déclaration validée à Paris, il est délivré automatiquement au Val d'Europe. Si elle ne l'a pas instauré, il n'existe pas encore de numéro, et une résidence secondaire se déclare par le cerfa 14004*04. À l'ouverture du téléservice national, prévue au premier trimestre 2027, le numéro sera délivré sans délai à réception d'une déclaration complète, dans toutes les communes.
 
 ### Est-il obligatoire d'avoir un numéro d'enregistrement pour un meublé de tourisme ?
 
-Au 12 novembre 2026, seulement dans les communes qui l'ont instauré, résidence principale comprise. La loi en vigueur depuis le 20 mai 2026 prévoit une déclaration enregistrée pour tous les meublés de tourisme, et service-public annonce qu'elle sera obligatoire dans toutes les communes à la mise en service du téléservice national, annoncée pour le quatrième trimestre 2026 (actualité A18880).
+Au 12 novembre 2026, seulement dans les communes qui l'ont instauré, résidence principale comprise. La loi en vigueur depuis le 20 mai 2026 prévoit une déclaration enregistrée pour tous les meublés de tourisme, et service-public annonce qu'elle sera obligatoire dans toutes les communes à la mise en service du téléservice national (actualité A18880). La Direction générale des entreprises prévoit cette ouverture au premier trimestre 2027.
 
 ### Où trouver mon numéro d'enregistrement Airbnb ?
 
@@ -165,7 +165,7 @@ Parce que c'est, en attendant le téléservice national, le guichet que vous ind
 
 ### Peut-on déclarer un meublé de tourisme en ligne ?
 
-Au 12 novembre 2026, oui, dans les communes équipées d'un téléservice, comme Paris, Versailles ou les communes de Val d'Europe Agglomération (sur la plateforme Déclaloc). Ailleurs, la déclaration simple passe encore par le cerfa 14004*04 envoyé en recommandé. Le téléservice national, prévu au quatrième trimestre 2026, mettra la démarche en ligne partout.
+Au 12 novembre 2026, oui, dans les communes équipées d'un téléservice, comme Paris, Versailles ou les communes de Val d'Europe Agglomération (sur la plateforme Déclaloc). Ailleurs, la déclaration simple passe encore par le cerfa 14004*04 envoyé en recommandé. Le téléservice national, prévu au premier trimestre 2027, mettra la démarche en ligne partout.
 
 ## Sources
 
@@ -173,7 +173,8 @@ Au 12 novembre 2026, oui, dans les communes équipées d'un téléservice, com
 - [Code du tourisme, article L324-2-1](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000050650350), Légifrance, version en vigueur depuis le 20 mai 2026, lue le 12 novembre 2026.
 - [Loi n° 2024-1039 du 19 novembre 2024](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000050612711), Légifrance (article L631-10 du code de la construction et de l'habitation, DPE exigé pour le changement d'usage).
 - [Décret n° 2026-196 du 19 mars 2026 relatif à la location de meublés de tourisme](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053703509), Légifrance.
-- [Mettre son logement en location : les règles évoluent en 2026](https://www.service-public.gouv.fr/particuliers/actualites/A18880), service-public.gouv.fr, actualité A18880, publiée le 27 juillet 2026.
+- [Mettre son logement en location : les règles évoluent en 2026](https://www.service-public.gouv.fr/particuliers/actualites/A18880), service-public.gouv.fr, actualité A18880, publiée le 27 juillet 2026.
+- [L'API meublés, guichet unique de centralisation](https://www.entreprises.gouv.fr/espace-entreprises/s-informer-sur-la-reglementation/lapi-meubles-guichet-unique-de-centralisation), Direction générale des entreprises, mise à jour le 26 novembre 2026, consultée le 13 décembre 2026 (ouverture du téléservice national prévue au premier trimestre 2027).
 - [Faire de sa résidence secondaire une location de vacances](https://www.service-public.gouv.fr/particuliers/vosdroits/F2043), service-public.gouv.fr, fiche F2043, vérifiée le 21 mai 2026.
 - [Faire de sa résidence principale une location de vacances](https://www.service-public.gouv.fr/particuliers/vosdroits/F33175), service-public.gouv.fr, fiche F33175, vérifiée le 21 mai 2026.
 - [Déclaration en mairie des meublés de tourisme, cerfa 14004*04](https://www.service-public.gouv.fr/particuliers/vosdroits/R14321), service-public.gouv.fr, consultée le 12 novembre 2026.

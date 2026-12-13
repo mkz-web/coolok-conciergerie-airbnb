@@ -4,7 +4,7 @@ seo_title: "Rentabilité Airbnb au Val d'Europe : le calcul d'un T2 (2026)"
 meta_description: "Un T2 à Serris sur douze mois pour juger la rentabilité d'un Airbnb au Val d'Europe : prix signés 2025, nuits d'octobre et de janvier, taxe de séjour."
 slug: rentabilite-airbnb-val-d-europe
 date: 2026-10-19
-updated: 2026-12-03
+updated: 2026-12-13
 category: "Rentabilité et investissement"
 image: /assets/img/articles/rentabilite-airbnb-val-d-europe.webp
 image_alt: "Deux voyageurs consultent un plan à la terrasse d'un café"
@@ -95,7 +95,7 @@ La compensation pèse sur toute société qui achète dans le centre urbain de S
 
 Montévrain compte ses meublés. La commune recensait 294 meublés de tourisme au 22 juillet 2025 contre 24 en 2020, et a fixé des quotas par zone. Quand le quota d'une zone est atteint, la demande est placée en liste d'attente. Un bien acheté sans autorisation en poche peut rester un bien à louer en longue durée.
 
-Les sanctions affichées par l'agglomération vont jusqu'à 50 000 € en cas d'infraction au changement d'usage, 80 000 € pour une fausse déclaration et 5 000 € sans numéro d'enregistrement. La fiche officielle de service-public indique aujourd'hui jusqu'à 100 000 € pour une location sans l'autorisation de changement d'usage exigée : c'est ce plafond-là qu'il faut garder en tête. Le cadre national (enregistrement obligatoire partout dès la mise en service du téléservice, prévue au quatrième trimestre 2026) est détaillé dans notre guide de la [loi Le Meur](/blog/loi-le-meur).
+Les sanctions affichées par l'agglomération vont jusqu'à 50 000 € en cas d'infraction au changement d'usage, 80 000 € pour une fausse déclaration et 5 000 € sans numéro d'enregistrement. La fiche officielle de service-public indique aujourd'hui jusqu'à 100 000 € pour une location sans l'autorisation de changement d'usage exigée : c'est ce plafond-là qu'il faut garder en tête. Le cadre national (enregistrement obligatoire partout dès la mise en service du téléservice, prévue au premier trimestre 2027) est détaillé dans notre guide de la [loi Le Meur](/blog/loi-le-meur).
 
 ## La taxe de séjour au Val d'Europe : 16,25 % qui ne sont pas à vous
 
@@ -194,7 +194,8 @@ Non : un seul T2 au Val d'Europe n'y suffit pas. Ce qui reste après commission 
 - [Disneyland Paris News, communiqués du 8 septembre 2026](https://news.disneylandparis.com/2026/09/08/), Festival Halloween Disney et Noël Enchanté Disney
 - [À la découverte de Disney Adventure World](https://news.disneylandparis.com/a-la-decouverte-de-walt-disney-studios/), Disneyland Paris News
 - [Themed Entertainment Association, publication du TEA Global Experience Index 2024](https://www.teaconnect.org/news/official-release-2024-tea-global-experience-indextm), 23 octobre 2025 (tableau Europe, Moyen-Orient et Afrique : 10 214 000 visites au Parc Disneyland, 5 598 000 au second parc en 2024)
-- [service-public.gouv.fr, mettre son logement en location : les règles évoluent en 2026](https://www.service-public.gouv.fr/particuliers/actualites/A18880), 27 juillet 2026, consultée le 19 octobre 2026 (téléservice national prévu au quatrième trimestre 2026, plafond micro-BIC de 15 000 € pour les revenus 2025 et 2026)
+- [service-public.gouv.fr, mettre son logement en location : les règles évoluent en 2026](https://www.service-public.gouv.fr/particuliers/actualites/A18880), 27 juillet 2026, consultée le 19 octobre 2026 (plafond micro-BIC de 15 000 € pour les revenus 2025 et 2026)
+- [L'API meublés, guichet unique de centralisation](https://www.entreprises.gouv.fr/espace-entreprises/s-informer-sur-la-reglementation/lapi-meubles-guichet-unique-de-centralisation), Direction générale des entreprises, mise à jour le 26 novembre 2026, consultée le 13 décembre 2026 (ouverture du téléservice national prévue au premier trimestre 2027)
 - [service-public.gouv.fr, fiche F2043, résidence secondaire en meublé de tourisme](https://www.service-public.gouv.fr/particuliers/vosdroits/F2043), vérifiée le 21 mai 2026 par l'éditeur, consultée le 19 octobre 2026 (amende jusqu'à 100 000 € sans autorisation de changement d'usage)
 - [service-public.gouv.fr, fiche F33175, résidence principale en meublé de tourisme](https://www.service-public.gouv.fr/particuliers/vosdroits/F33175), vérifiée le 21 mai 2026 par l'éditeur, consultée le 19 octobre 2026
 - [Formulaire cerfa n° 14004*04, déclaration en mairie des meublés de tourisme](https://www.service-public.gouv.fr/particuliers/vosdroits/R14321), consulté le 19 octobre 2026

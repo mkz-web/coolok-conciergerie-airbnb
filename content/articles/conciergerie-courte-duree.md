@@ -4,7 +4,7 @@ seo_title: "Conciergerie Airbnb, location courte durée et saisonnière"
 meta_description: "Conciergerie de location courte durée ou saisonnière : son rôle, son coût (12 à 30 % sur 17 pages relevées, 20 % HT chez Coolok en Île-de-France)."
 slug: conciergerie-courte-duree
 date: 2026-07-23
-updated: 2026-11-04
+updated: 2026-12-13
 category: "Conciergerie"
 image: /assets/img/articles/conciergerie-courte-duree.webp
 image_alt: "Petit-déjeuner servi sur une table ronde près de la fenêtre : croissants, confiture, jus d'orange et café"
@@ -22,7 +22,7 @@ tribune_a_valider: true
 > - Le modèle affiché : une **commission de 12 à 30 % des revenus**, 20 % chez 10 des 17 conciergeries relevées le 4 novembre 2026. Coolok applique **20 % HT, tout compris, au résultat**, ménage refacturé au voyageur ([grille détaillée](/tarifs)).
 > - Une conciergerie n'est **pas une agence immobilière** : elle intervient par contrat de prestation de services, sans carte professionnelle au titre de la loi Hoguet, et ne signe aucun bail à votre place.
 > - Le temps compte avant le pourcentage : **20 à 30 heures par mois** pour exploiter un meublé loué toute l'année en direct (estimation Coolok, septembre 2026 ; aucune étude publique ne chiffre ce poste).
-> - Depuis la **loi Le Meur**, la conformité (enregistrement obligatoire partout dès l'ouverture du téléservice national, annoncée pour le quatrième trimestre 2026, plafonds, DPE, fiscalité) fait partie du métier : une conciergerie sérieuse la suit avec vous.
+> - Depuis la **loi Le Meur**, la conformité (enregistrement obligatoire partout dès l'ouverture du téléservice national, annoncée pour le premier trimestre 2027, plafonds, DPE, fiscalité) fait partie du métier : une conciergerie sérieuse la suit avec vous.
 >
 > *Taux relevés le 4 novembre 2026 sur une page de 17 conciergeries actives en France qui publient leur tarif ; données Apur relayées par paris.fr, mars 2025 ; loi n° 2024-1039 du 19 novembre 2024 sur Légifrance.*
 
@@ -104,7 +104,7 @@ Et si vous hésitez encore sur le choix du prestataire lui-même, notre guide [m
 
 ## Réglementation 2026 : la conformité fait partie du service
 
-Depuis la [loi Le Meur](/blog/loi-le-meur), la location courte durée est un terrain réglementé commune par commune : numéro d'enregistrement exigé sur chaque annonce dans certaines communes, et partout en France à l'ouverture du téléservice national, annoncée pour le quatrième trimestre 2026, plafond de 120 jours par an pour la résidence principale (que la commune peut abaisser à 90, comme à Paris depuis le 1er janvier 2025), exigences de DPE (classe A à E pour une nouvelle autorisation de changement d'usage, A à D pour tous les meublés de tourisme au 1er janvier 2034, hors résidence principale du loueur), abattement micro-BIC ramené à 30 % avec un plafond de 15 000 € pour les meublés non classés.
+Depuis la [loi Le Meur](/blog/loi-le-meur), la location courte durée est un terrain réglementé commune par commune : numéro d'enregistrement exigé sur chaque annonce dans certaines communes, et partout en France à l'ouverture du téléservice national, annoncée pour le premier trimestre 2027, plafond de 120 jours par an pour la résidence principale (que la commune peut abaisser à 90, comme à Paris depuis le 1er janvier 2025), exigences de DPE (classe A à E pour une nouvelle autorisation de changement d'usage, A à D pour tous les meublés de tourisme au 1er janvier 2034, hors résidence principale du loueur), abattement micro-BIC ramené à 30 % avec un plafond de 15 000 € pour les meublés non classés.
 
 Concrètement, pour vous : une conciergerie sérieuse ne « pose pas une annonce », elle vérifie d'abord que votre projet est conforme dans votre commune, elle vous explique les démarches d'enregistrement, que la loi vous demande de faire en personne, et elle suit les plafonds de nuits. En 2026, ce travail administratif n'est plus une option, c'est le socle. Une offre qui n'en parle pas est une offre incomplète.
 
@@ -183,6 +183,7 @@ La conciergerie documente l'état du logement entre chaque séjour, active les g
 - [Loi n° 2024-1039 du 19 novembre 2024, dite loi Le Meur](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000050612711), Légifrance, consulté le 3 septembre 2026.
 - [service-public.gouv.fr, fiche F2043, location d'un meublé de tourisme](https://www.service-public.gouv.fr/particuliers/vosdroits/F2043), consulté le 3 septembre 2026.
 - [service-public.gouv.fr, actualité A18880 sur le numéro d'enregistrement](https://www.service-public.gouv.fr/particuliers/actualites/A18880), consultée le 4 novembre 2026.
+- [L'API meublés, guichet unique de centralisation](https://www.entreprises.gouv.fr/espace-entreprises/s-informer-sur-la-reglementation/lapi-meubles-guichet-unique-de-centralisation), Direction générale des entreprises, mise à jour le 26 novembre 2026, consultée le 13 décembre 2026 (ouverture du téléservice national prévue au premier trimestre 2027).
 - [Loi n° 70-9 du 2 janvier 1970, dite loi Hoguet, cadre de la carte professionnelle](https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000512228), Légifrance, consulté le 3 septembre 2026.
 
 ---

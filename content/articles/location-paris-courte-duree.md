@@ -4,7 +4,7 @@ seo_title: "Location courte durée Paris : règles 2026 et alternatives"
 meta_description: "90 jours, enregistrement, compensation, amendes : les règles 2026 de la location courte durée à Paris, et où la rentabilité s'est déplacée en Île-de-France."
 slug: location-paris-courte-duree
 date: 2025-09-03
-updated: 2026-12-02
+updated: 2026-12-13
 category: "Réglementation"
 image: /assets/img/articles/location-paris-courte-duree.webp
 image_alt: "Immeuble haussmannien d'angle à Paris, balcons filants et terrasse de café au rez-de-chaussée"
@@ -41,7 +41,7 @@ Détail très concret, souvent découvert trop tard : depuis le 24 janvier 2025,
 
 Louer sa résidence principale reste le seul cas simple à Paris : pas de changement d'usage, une déclaration en ligne, un numéro à afficher, et le compteur de 90 jours. Trois règles de survie :
 
-1. **Déclarez avant de publier.** La loi Le Meur généralise [l'enregistrement](/blog/declaration-meuble-de-tourisme) à toute la France à l'ouverture du téléservice national, annoncée pour le quatrième trimestre 2026 ; à Paris, il conditionne l'annonce depuis des années. La déclaration se fait par vous : la Ville précise qu'elle ne peut pas être réalisée au nom de la conciergerie. Côté amendes, le texte en vigueur depuis le 20 mai 2026 prévoit, pour la déclaration sur le téléservice national, jusqu'à 10 000 € en cas d'absence et 20 000 € en cas de fausse déclaration ; pour le numéro délivré aujourd'hui par la Ville, paris.fr (page mise à jour le 25 mars 2026) indique encore 5 000 €, et aucune source que nous avons lue ne tranche le montant applicable avant l'ouverture du téléservice.
+1. **Déclarez avant de publier.** La loi Le Meur généralise [l'enregistrement](/blog/declaration-meuble-de-tourisme) à toute la France à l'ouverture du téléservice national, annoncée pour le premier trimestre 2027 ; à Paris, il conditionne l'annonce depuis des années. La déclaration se fait par vous : la Ville précise qu'elle ne peut pas être réalisée au nom de la conciergerie. Côté amendes, le texte en vigueur depuis le 20 mai 2026 prévoit, pour la déclaration sur le téléservice national, jusqu'à 10 000 € en cas d'absence et 20 000 € en cas de fausse déclaration ; pour le numéro délivré aujourd'hui par la Ville, paris.fr (page mise à jour le 25 mars 2026) indique encore 5 000 €, et aucune source que nous avons lue ne tranche le montant applicable avant l'ouverture du téléservice.
 2. **Suivez le compteur multi-plateformes.** 90 jours, c'est le total toutes plateformes confondues, pas 90 jours par site.
 3. **Vendez les bonnes nuits.** C'est le point que presque tout le monde rate : quand le droit de louer est plafonné, la tarification devient l'essentiel du revenu. 90 nuits placées sur les périodes de forte demande (salons, événements sportifs, vacances internationales, fashion weeks) ne rapportent pas la même chose que 90 nuits au fil de l'eau. Un plafond ne plafonne pas votre prix moyen.
 
@@ -92,7 +92,7 @@ Le flou coûte toujours plus cher que la règle. Mon travail, c'est de vous donn
 
 ### Faut-il un numéro d'enregistrement pour louer en courte durée à Paris ?
 
-Oui, pour tous les meublés de tourisme, résidence principale comprise : le numéro doit figurer sur chaque annonce. L'enregistrement sera généralisé à toute la France à l'ouverture du téléservice national, annoncée pour le quatrième trimestre 2026 ; le texte en vigueur prévoit, pour la déclaration sur ce téléservice, jusqu'à 10 000 € en cas d'absence et 20 000 € en cas de fausse déclaration. Pour le numéro délivré aujourd'hui par la Ville, le montant applicable n'est pas tranché par les sources que nous avons lues : paris.fr indique encore 5 000 €.
+Oui, pour tous les meublés de tourisme, résidence principale comprise : le numéro doit figurer sur chaque annonce. L'enregistrement sera généralisé à toute la France à l'ouverture du téléservice national, annoncée pour le premier trimestre 2027 ; le texte en vigueur prévoit, pour la déclaration sur ce téléservice, jusqu'à 10 000 € en cas d'absence et 20 000 € en cas de fausse déclaration. Pour le numéro délivré aujourd'hui par la Ville, le montant applicable n'est pas tranché par les sources que nous avons lues : paris.fr indique encore 5 000 €.
 
 ### Peut-on encore transformer un logement en meublé de tourisme à Paris ?
 
@@ -120,6 +120,7 @@ Dans les communes à autorisation simple, sans compensation pour un particulier 
 - [Décret n° 2026-196 du 19 mars 2026 relatif à la location de meublés de tourisme](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053703509), Légifrance.
 - [Décret n° 2026-197 du 19 mars 2026 portant création du traitement « API meublés »](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053703549), Légifrance.
 - [API meublés, liste des communes demandant les données d'activité](https://apimeubles.finances.gouv.fr/communes-list), Paris comprise (consultée le 26 septembre 2026).
+- [L'API meublés, guichet unique de centralisation](https://www.entreprises.gouv.fr/espace-entreprises/s-informer-sur-la-reglementation/lapi-meubles-guichet-unique-de-centralisation), Direction générale des entreprises, mise à jour le 26 novembre 2026, consultée le 13 décembre 2026 (ouverture du téléservice national prévue au premier trimestre 2027).
 - [Guide pratique 2025 de la réglementation des meublés de tourisme](https://www.ecologie.gouv.fr/sites/default/files/documents/25113_GuidePratique2025MeubleTourisme.pdf), ministère de la Transition écologique (septembre 2025).
 - Relevé Airbnb du 23 juillet 2026 (14 logements entiers Paris intra-muros, 7 nuits du 14 au 21 septembre 2026, frais inclus) ; données villes coolok.co, avec leur source et leur date sur chaque page.
 

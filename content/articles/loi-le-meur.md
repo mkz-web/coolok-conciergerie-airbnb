@@ -4,7 +4,7 @@ seo_title: "Loi Le Meur : ce qui change pour la location courte durée"
 meta_description: "Plafond de 90 jours, changement d'usage, DPE, amendes : ce que la loi Le Meur change vraiment pour les propriétaires en location courte durée."
 slug: loi-le-meur
 date: 2026-07-23
-updated: 2026-12-02
+updated: 2026-12-13
 category: "Réglementation"
 image: /assets/img/articles/loi-le-meur.webp
 image_alt: "Quartier de maisons récentes vu d'en haut, entre champs et étang, en fin de journée"
@@ -14,7 +14,7 @@ keywords: ["loi le meur", "loi le meur 2026", "loi le meur location courte duré
 
 > **L'essentiel en 2 minutes**
 >
-> - La **loi n° 2024-1039 du 19 novembre 2024**, dite loi Le Meur, généralise l'enregistrement de tous les meublés de tourisme, résidence principale comprise : numéro obligatoire sur chaque annonce, partout en France à l'ouverture du téléservice national, annoncée pour le quatrième trimestre 2026 (la loi fixait le 20 mai 2026 au plus tard). Les décrets n° 2026-196 et 2026-197 du 19 mars 2026 (en vigueur le 21 mars) ouvrent en parallèle aux communes l'accès aux données d'activité des plateformes (« API meublés »).
+> - La **loi n° 2024-1039 du 19 novembre 2024**, dite loi Le Meur, généralise l'enregistrement de tous les meublés de tourisme, résidence principale comprise : numéro obligatoire sur chaque annonce, partout en France à l'ouverture du téléservice national, annoncée pour le premier trimestre 2027 (la loi fixait le 20 mai 2026 au plus tard). Les décrets n° 2026-196 et 2026-197 du 19 mars 2026 (en vigueur le 21 mars) ouvrent en parallèle aux communes l'accès aux données d'activité des plateformes (« API meublés »).
 > - **Plafond résidence principale** : chaque commune peut l'abaisser de 120 à 90 jours par an. Paris applique les 90 jours depuis le 1er janvier 2025 (délibération 2024 DLH 398).
 > - **Amendes relevées** : jusqu'à 20 000 € pour fausse déclaration ou faux numéro, 15 000 € en cas de dépassement du plafond, 100 000 € par local en cas de changement d'usage sans autorisation (montant relevé par la loi Le Meur dans le cadre du dispositif répressif local).
 > - **DPE** : classe A à E exigée pour toute nouvelle autorisation de changement d'usage, classe A à D pour tous les meublés de tourisme au 1er janvier 2034 (la résidence principale du loueur reste exclue de cette obligation).
@@ -32,7 +32,7 @@ Ce qui change concrètement :
 
 | Ce qui change | Avant | Depuis la loi Le Meur |
 |---|---|---|
-| Enregistrement | Numéro exigé seulement dans certaines communes | Obligatoire partout à l'ouverture du téléservice national, annoncée pour le quatrième trimestre 2026, numéro affiché sur chaque annonce |
+| Enregistrement | Numéro exigé seulement dans certaines communes | Obligatoire partout à l'ouverture du téléservice national, annoncée pour le premier trimestre 2027, numéro affiché sur chaque annonce |
 | Plafond résidence principale | 120 jours par an partout | La commune peut l'abaisser jusqu'à 90 jours par délibération motivée |
 | DPE | Pas d'exigence propre aux meublés de tourisme | Classe A à E pour une nouvelle autorisation de changement d'usage, A à D pour tous, hors résidence principale, au 1er janvier 2034 |
 | Micro-BIC meublé non classé | Abattement 50 %, plafond 77 700 € | Abattement 30 %, plafond 15 000 € (revenus 2025) |
@@ -103,7 +103,7 @@ Avant de trancher entre deux communes, demandez notre [audit chiffré de revenus
 | 21 novembre 2024 | Entrée en vigueur de la loi. DPE classe A à E exigé pour toute nouvelle autorisation de changement d'usage. Les nouveaux règlements de copropriété doivent se prononcer explicitement sur le meublé de tourisme. |
 | 1er janvier 2025 | Nouvelle fiscalité micro-BIC (applicable aux revenus 2025, déclarés en 2026). Paris passe à 90 jours. À la même date, les logements classés G deviennent interdits à la location longue durée (loi Climat et résilience) : les meublés de tourisme ne sont pas concernés avant 2034. |
 | 20-21 mars 2026 | Publication et entrée en vigueur des décrets n° 2026-196 et 2026-197 : les communes qui appliquent l'enregistrement accèdent aux données d'activité transmises par les plateformes (« API meublés »). |
-| 20 mai 2026 | Date butoir fixée par la loi pour généraliser l'enregistrement à toutes les communes via le téléservice national (alignée sur le règlement européen 2024/1028) ; l'ouverture du téléservice est annoncée pour le quatrième trimestre 2026. L'amende de dépassement du plafond passe de 10 000 € à 15 000 €. |
+| 20 mai 2026 | Date butoir fixée par la loi pour généraliser l'enregistrement à toutes les communes via le téléservice national (alignée sur le règlement européen 2024/1028) ; l'ouverture du téléservice est annoncée pour le premier trimestre 2027. L'amende de dépassement du plafond passe de 10 000 € à 15 000 €. |
 | 1er janvier 2034 | Tous les meublés de tourisme (hors résidence principale du loueur) doivent respecter la décence énergétique, soit en pratique une classe A à D. Amende jusqu'à 5 000 € par local. |
 
 *Source : loi n° 2024-1039, décrets n° 2026-196 et 2026-197, Légifrance.*
@@ -128,7 +128,7 @@ C'est la loi n° 2024-1039 du 19 novembre 2024 « visant à renforcer les outils
 
 ### Quels sont les principaux impacts pour les meublés de tourisme ?
 
-Quatre impacts concrets : un numéro d'enregistrement obligatoire sur chaque annonce (généralisé à l'ouverture du téléservice national, annoncée pour le quatrième trimestre 2026), des plafonds et autorisations qui dépendent désormais de votre commune, un calendrier DPE (classe A à E pour une nouvelle autorisation de changement d'usage, A à D pour tous les meublés de tourisme hors résidence principale en 2034) et un abattement micro-BIC ramené à 30 % avec un plafond de 15 000 € pour les meublés non classés, dès les revenus 2025. Pour obtenir ce numéro, notre guide explique comment [déclarer votre meublé de tourisme](/blog/declaration-meuble-de-tourisme), étape par étape.
+Quatre impacts concrets : un numéro d'enregistrement obligatoire sur chaque annonce (généralisé à l'ouverture du téléservice national, annoncée pour le premier trimestre 2027), des plafonds et autorisations qui dépendent désormais de votre commune, un calendrier DPE (classe A à E pour une nouvelle autorisation de changement d'usage, A à D pour tous les meublés de tourisme hors résidence principale en 2034) et un abattement micro-BIC ramené à 30 % avec un plafond de 15 000 € pour les meublés non classés, dès les revenus 2025. Pour obtenir ce numéro, notre guide explique comment [déclarer votre meublé de tourisme](/blog/declaration-meuble-de-tourisme), étape par étape.
 
 ### La loi Le Meur est-elle rétroactive ?
 
@@ -151,6 +151,7 @@ Trois choses : le copropriétaire qui loue en meublé de tourisme doit en inform
 - [Loi n° 2024-1039 du 19 novembre 2024](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000050612711), Légifrance (texte intégral).
 - [Décret n° 2026-196 du 19 mars 2026 relatif à la location de meublés de tourisme](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053703509), Légifrance.
 - [Décret n° 2026-197 du 19 mars 2026 portant création du traitement « API meublés »](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053703549), Légifrance.
+- [L'API meublés, guichet unique de centralisation](https://www.entreprises.gouv.fr/espace-entreprises/s-informer-sur-la-reglementation/lapi-meubles-guichet-unique-de-centralisation), Direction générale des entreprises, mise à jour le 26 novembre 2026, consultée le 13 décembre 2026 (ouverture du téléservice national prévue au premier trimestre 2027).
 - [Décision n° 2025-1186 QPC du 19 mars 2026](https://www.conseil-constitutionnel.fr/decision/2026/20251186QPC.htm), Conseil constitutionnel (copropriété et meublés de tourisme).
 - [Guide pratique 2025 de la réglementation des meublés de tourisme](https://www.ecologie.gouv.fr/sites/default/files/documents/25113_GuidePratique2025MeubleTourisme.pdf), ministère de la Transition écologique, septembre 2025.
 - [Locations touristiques : de nouvelles règles en 2025](https://www.service-public.gouv.fr/particuliers/actualites/A17883), service-public.gouv.fr, actualité A17883.

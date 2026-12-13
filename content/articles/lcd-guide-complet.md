@@ -17,7 +17,7 @@ tribune_a_valider: true
 
 - **Plafond de 120 jours par année civile** pour une résidence principale, abaissable à 90 jours par délibération motivée de la commune (article L324-1-1 du code du tourisme, Légifrance, lu le 3 septembre 2026). Six communes de notre périmètre l'ont voté : Paris, Vincennes, Vanves, Roissy-en-France, Montévrain et Ivry-sur-Seine.
 - **Le changement d'usage ne s'applique plus « de plein droit » nulle part.** Dans sa version en vigueur au 21 février 2026, l'article L631-7 du code de la construction et de l'habitation ne le prévoit que dans les communes classées en zone tendue, et seulement si le conseil municipal ou l'intercommunalité l'a voté ; dans les autres communes, l'article L631-9 permet de l'instaurer par délibération motivée.
-- **Le numéro d'enregistrement national n'était pas encore délivrable le 3 septembre 2026** : prévu par la loi au plus tard le 20 mai 2026, il est annoncé pour le quatrième trimestre 2026 par service-public.gouv.fr (actualité A18880 du 27 juillet 2026) et la Direction générale des entreprises.
+- **Le numéro d'enregistrement national n'était pas encore délivrable le 13 décembre 2026** : prévu par la loi au plus tard le 20 mai 2026, il est annoncé pour le premier trimestre 2027 par la Direction générale des entreprises (page mise à jour le 26 novembre 2026).
 - **DPE** : classe A à E exigée depuis le 21 novembre 2024 pour toute autorisation de changement d'usage, classe A à D au 1er janvier 2034 pour tous les meublés de tourisme, sauf la résidence principale du loueur (loi n° 2024-1039, article 3).
 - **Amendes** : 10 000 € à défaut de déclaration sur le téléservice national, 20 000 € pour une fausse déclaration ou un faux numéro, 15 000 € pour un dépassement du plafond de jours, jusqu'à 100 000 € par local loué sans autorisation de changement d'usage. Avant l'ouverture du téléservice, le montant applicable aux démarches communales n'est pas tranché par les sources que nous avons lues.
 - **La commune décide plus que la loi** : Bussy-Saint-Georges, Chalifert, Saint-Germain-en-Laye, [Fontainebleau](/conciergerie-airbnb-fontainebleau) et Melun n'exigeaient aucune autorisation le 3 septembre 2026, quand Paris impose une compensation pouvant atteindre trois fois la surface transformée.
@@ -28,12 +28,12 @@ La location courte durée n'est pas interdite en France : elle est encadrée. Ce
 
 **« Le changement d'usage s'applique automatiquement à Paris et en petite couronne. »** Le régime de plein droit qui visait Paris, les Hauts-de-Seine, la Seine-Saint-Denis et le Val-de-Marne a disparu de l'article L631-7 du code de la construction et de l'habitation. Dans sa version en vigueur au 21 février 2026, lue sur Légifrance le 3 septembre 2026, le texte vise les communes classées en zone tendue, et l'autorisation n'y existe que « sur décision de l'organe délibérant ». La quasi-totalité des communes concernées de petite couronne ont délibéré, mais la conséquence est ailleurs : hors de cette liste, une commune peut désormais instaurer le régime par simple délibération motivée.
 
-**« Le numéro d'enregistrement est obligatoire partout depuis le 20 mai 2026. »** La loi le prévoit, le service ne le permet pas encore : au 3 septembre 2026, le téléservice national n'était pas ouvert aux loueurs. Seules les communes qui ont voté leur propre dispositif délivrent un numéro à 13 caractères, et ces numéros devront ensuite être refaits sur le téléservice national.
+**« Le numéro d'enregistrement est obligatoire partout depuis le 20 mai 2026. »** La loi le prévoit, le service ne le permet pas encore : au 13 décembre 2026, le téléservice national n'était pas ouvert aux loueurs. Seules les communes qui ont voté leur propre dispositif délivrent un numéro à 13 caractères, et ces numéros devront ensuite être refaits sur le téléservice national.
 
 | Décidé par la loi, partout en France | Décidé par votre commune ou son intercommunalité |
 |---|---|
 | Plafond de 120 jours pour une résidence principale | Abaissement du plafond à 90 jours |
-| Déclaration du meublé de tourisme sur un téléservice national, annoncé pour le quatrième trimestre 2026 (démarches de la commune d'ici là) | Autorisation de changement d'usage, avec ou sans compensation |
+| Déclaration du meublé de tourisme sur un téléservice national, annoncé pour le premier trimestre 2027 (démarches de la commune d'ici là) | Autorisation de changement d'usage, avec ou sans compensation |
 | DPE classe A à E pour toute autorisation, classe A à D pour tous en 2034 | Quota d'autorisations, durée de l'autorisation, périmètre par quartier |
 | Fiscalité, sanctions, information du syndic | Numéro d'enregistrement local, tarif de la taxe de séjour |
 
@@ -161,7 +161,7 @@ Oui, mais pas votre résidence principale. Un logement dédié, résidence secon
 
 ### Faut-il un numéro d'enregistrement pour louer en courte durée ?
 
-Cela dépend encore de votre commune. Au 3 septembre 2026, le téléservice national n'était pas ouvert aux loueurs, son ouverture étant annoncée pour le quatrième trimestre 2026. Les communes qui ont voté leur propre dispositif, comme Paris, Clichy, Vanves, Versailles, Villejuif ou le Val d'Europe, délivrent déjà un numéro à 13 caractères à porter sur chaque annonce. La démarche commune par commune, et le dossier à préparer avant l'ouverture du téléservice, sont détaillés dans notre guide de la [déclaration de meublé de tourisme](/blog/declaration-meuble-de-tourisme).
+Cela dépend encore de votre commune. Au 13 décembre 2026, le téléservice national n'était pas ouvert aux loueurs, son ouverture étant annoncée pour le premier trimestre 2027. Les communes qui ont voté leur propre dispositif, comme Paris, Clichy, Vanves, Versailles, Villejuif ou le Val d'Europe, délivrent déjà un numéro à 13 caractères à porter sur chaque annonce. La démarche commune par commune, et le dossier à préparer avant l'ouverture du téléservice, sont détaillés dans notre guide de la [déclaration de meublé de tourisme](/blog/declaration-meuble-de-tourisme).
 
 ### Est-ce qu'une copropriété peut interdire Airbnb ?
 
@@ -169,7 +169,7 @@ Oui. Une clause d'habitation bourgeoise exclusive s'y oppose déjà. Et depuis l
 
 ### Quelles sont les amendes en cas de non-respect ?
 
-Jusqu'à 10 000 € à défaut de déclaration sur le téléservice national, 20 000 € pour une fausse déclaration ou un faux numéro, 15 000 € pour un dépassement du plafond de jours et 100 000 € par local loué sans autorisation de changement d'usage, avec une astreinte pouvant atteindre 1 000 € par jour et par mètre carré. S'y ajoute, à partir de 2034, une amende de 5 000 € par local pour un meublé non conforme au DPE. Avant l'ouverture du téléservice national, annoncée pour le quatrième trimestre 2026, le montant applicable aux démarches communales n'est pas tranché par les sources que nous avons lues.
+Jusqu'à 10 000 € à défaut de déclaration sur le téléservice national, 20 000 € pour une fausse déclaration ou un faux numéro, 15 000 € pour un dépassement du plafond de jours et 100 000 € par local loué sans autorisation de changement d'usage, avec une astreinte pouvant atteindre 1 000 € par jour et par mètre carré. S'y ajoute, à partir de 2034, une amende de 5 000 € par local pour un meublé non conforme au DPE. Avant l'ouverture du téléservice national, annoncée pour le premier trimestre 2027, le montant applicable aux démarches communales n'est pas tranché par les sources que nous avons lues.
 
 ### Comment savoir si ma commune applique la limite de 90 jours ?
 
@@ -182,6 +182,7 @@ En appelant le service urbanisme de la mairie, ou en cherchant la mention « meu
 - [Article L324-1-1 du code du tourisme](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000050650414), Légifrance, consulté le 3 septembre 2026, relu le 19 octobre 2026
 - [Fiche F2043, résidence secondaire louée en meublé de tourisme](https://www.service-public.gouv.fr/particuliers/vosdroits/F2043), service-public.gouv.fr, consultée le 3 septembre 2026
 - [Actualité A18880 sur le calendrier de l'enregistrement](https://www.service-public.gouv.fr/particuliers/actualites/A18880), service-public.gouv.fr, publiée le 27 juillet 2026
+- [L'API meublés, guichet unique de centralisation](https://www.entreprises.gouv.fr/espace-entreprises/s-informer-sur-la-reglementation/lapi-meubles-guichet-unique-de-centralisation), Direction générale des entreprises, mise à jour le 26 novembre 2026, consultée le 13 décembre 2026 (ouverture du téléservice national prévue au premier trimestre 2027)
 - [Guide pratique 2025 de la réglementation des meublés de tourisme](https://www.ecologie.gouv.fr/sites/default/files/documents/25113_GuidePratique2025MeubleTourisme.pdf), ministère de la Transition écologique, septembre 2025
 - [Délibération n° 2026-10-15_4543 de Grand-Orly Seine Bièvre sur les meublés de tourisme d'Ivry-sur-Seine](https://publiact.fr/documentPublic/1201528), votée le 15 octobre 2026, consultée le 13 décembre 2026
 - [Règlement du changement d'usage d'Ivry-sur-Seine](https://publiact.fr/documentPublic/1201530), annexé à cette délibération, consulté le 13 décembre 2026

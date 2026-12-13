@@ -4,6 +4,7 @@ seo_title: "Commission Airbnb 2026 : 15,5 % affichés, 18,6 % avec la TVA"
 meta_description: "Commission Airbnb : 15,5 % affichés, 18,6 % prélevés avec la TVA. Le calcul d'une nuit, du ménage et d'une année, à Vincennes et à Bussy-Saint-Georges."
 slug: commission-airbnb
 date: 2026-11-15
+updated: 2026-12-13
 category: "Tarifs et contrat"
 image: /assets/img/articles/commission-airbnb.webp
 image_alt: "Maison en pierre aux volets blancs vue d'en haut, jardin taillé et voiture garée dans l'allée, au soleil d'automne"
@@ -95,7 +96,7 @@ Calcul Coolok, novembre 2026, arrondi à l'euro. Ces deux prix sont des hypothè
 
 **À Vincennes, il faudrait 107 nuits pour retrouver ce que 90 nuits rapportaient.** La Ville vous en donne 90. Au plafond, le volume ne rattrape plus un prix oublié : il ne compense que si vous vendiez moins de 76 nuits par an. Si le logement n'est pas votre résidence principale, il n'y a pas de limite de jours, mais il vous faut l'autorisation de changement d'usage demandée en mairie, l'accord formel du syndic, un immeuble qui ne dépasse pas 30 % de locations de courte durée et une compensation : dès le premier bien pour une société ; pour un particulier, la page de la Ville écrit « à partir du 3e bien », puis plus bas que la résidence secondaire doit « obligatoirement » la respecter. Faites-le préciser en mairie. La page [conciergerie Airbnb à Vincennes](/conciergerie-airbnb-vincennes) détaille ce dossier et ce que je vérifie sur votre immeuble.
 
-**À Bussy-Saint-Georges, c'est 141 nuits pour en retrouver 119.** Même impasse pour une résidence principale, avec un prix d'achat au mètre carré bien plus bas : 4 353 € contre 8 874 € à Vincennes (prix médian tous biens, Figaro Immobilier, 1er août 2026). La Ville autorise une résidence secondaire sans limite de durée, mais seulement dans certaines zones de son plan local d'urbanisme (UA, UB hors secteur UBa, UC et UG), après une déclaration préalable de changement de destination, puis une déclaration du meublé, en mairie jusqu'à l'ouverture du téléservice national prévue au 4e trimestre 2026.
+**À Bussy-Saint-Georges, c'est 141 nuits pour en retrouver 119.** Même impasse pour une résidence principale, avec un prix d'achat au mètre carré bien plus bas : 4 353 € contre 8 874 € à Vincennes (prix médian tous biens, Figaro Immobilier, 1er août 2026). La Ville autorise une résidence secondaire sans limite de durée, mais seulement dans certaines zones de son plan local d'urbanisme (UA, UB hors secteur UBa, UC et UG), après une déclaration préalable de changement de destination, puis une déclaration du meublé, en mairie jusqu'à l'ouverture du téléservice national prévue au premier trimestre 2027.
 
 Pour une résidence secondaire, le volume peut aider. Sauf qu'un prix bas qui remplit davantage, ce sont aussi plus d'arrivées et plus de ménages pour le même versement. Les séjours professionnels d'une à trois nuits, que décrit la page [conciergerie à Bussy-Saint-Georges](/conciergerie-airbnb-bussy-saint-georges), sont justement ceux où le ménage pèse le plus.
 
@@ -167,7 +168,8 @@ Sur les pages de 17 conciergeries relevées le 4 novembre 2026, par une commis
 - [Commission Airbnb, Booking et Abritel](https://location-direct.fr/location-vacances-en-direct/commission-airbnb-booking-abritel), Location-Direct, reconstitution d'un relevé de versement de juillet 2026, consultée le 5 novembre 2026
 - [Locations saisonnières](https://www.vincennes.fr/demarches/locations-saisonnieres), Ville de Vincennes, consultée le 5 novembre 2026
 - [Meublés de tourisme](https://www.bussysaintgeorges.fr/mes-demarches/meubles-de-tourisme/), Ville de Bussy-Saint-Georges, page mise à jour le 28 septembre 2026, consultée le 5 novembre 2026
-- [Mettre son logement en location : les règles évoluent en 2026](https://www.service-public.gouv.fr/particuliers/actualites/A18880), service-public.gouv.fr, 27 juillet 2026, consultée le 5 novembre 2026
+- [Mettre son logement en location : les règles évoluent en 2026](https://www.service-public.gouv.fr/particuliers/actualites/A18880), service-public.gouv.fr, 27 juillet 2026, consultée le 5 novembre 2026
+- [L'API meublés, guichet unique de centralisation](https://www.entreprises.gouv.fr/espace-entreprises/s-informer-sur-la-reglementation/lapi-meubles-guichet-unique-de-centralisation), Direction générale des entreprises, mise à jour le 26 novembre 2026, consultée le 13 décembre 2026 (ouverture du téléservice national prévue au premier trimestre 2027)
 - [Impôt sur le revenu : revenus d'une location meublée](https://www.service-public.gouv.fr/particuliers/vosdroits/F32744), fiche F32744, service-public.gouv.fr, vérifiée le 15 avril 2026, consultée le 5 novembre 2026
 - [About the pay-per-booking model](https://help.vrbo.com/articles/How-is-the-booking-fee-calculated?locale=fr_FR), aide Abritel, page en anglais, consultée le 5 novembre 2026
 - Relevé Airbnb de MKZ Consulting pour Coolok, 5 novembre 2026 : logements entiers, 7 nuits du 11 au 18 janvier 2027, 2 adultes, prix indiqués taxes et frais inclus, une page de résultats par commune. Vincennes : 24 annonces lues, 16 appartements que la carte situe dans la commune retenus (ce libellé peut varier d'une lecture à l'autre). Bussy-Saint-Georges : 24 annonces lues, 24 appartements retenus

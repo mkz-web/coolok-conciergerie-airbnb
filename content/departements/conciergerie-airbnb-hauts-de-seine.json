@@ -39,16 +39,16 @@
    "rows": [
     [
      "[Clichy](/conciergerie-airbnb-clichy)",
-     "80 à 160 €",
-     "76 à 86 %",
-     "1 800 à 4 100 €",
+     "85 à 145 €",
+     "60 à 70 % (hypothèse)",
+     "1 500 à 3 000 €",
      "Modéré"
     ],
     [
      "[Vanves](/conciergerie-airbnb-vanves)",
-     "85 à 170 €",
-     "73 à 83 %",
-     "1 800 à 4 200 €",
+     "100 à 165 €",
+     "60 à 70 % (hypothèse)",
+     "1 800 à 3 500 €",
      "Restrictif"
     ],
     [
@@ -59,7 +59,7 @@
      "Modéré"
     ]
    ],
-   "source": "Asnières-sur-Seine : estimation Coolok, prix affichés sur Airbnb pour sept nuits en janvier, avril et juin 2027, relevés le 13 décembre 2026 sur 52 annonces de logements entiers (moitié centrale des prix, ménage compris, taxe de séjour déduite), avec une hypothèse de 60 à 70 % de nuits louées. Clichy et Vanves : données de marché AirDNA croisées avec les plateformes de réservation, extraction du 9 juillet 2026 ; les deux méthodes ne se comparent pas directement. Chiffres indicatifs, hors charges et commission. Colonne Régime : relevé réglementaire Coolok du 3 septembre 2026."
+   "source": "Prix et revenus : estimation Coolok, prix affichés sur Airbnb pour sept nuits en janvier, avril et juin 2027, relevés le 13 décembre 2026 sur 184 annonces de logements entiers (moitié centrale des prix, ménage compris, taxe de séjour déduite), avec une hypothèse de 60 à 70 % de nuits louées. Chiffres indicatifs, hors charges et commission. Colonne Régime : relevé réglementaire Coolok du 3 septembre 2026."
   },
   {
    "type": "callout",
@@ -187,7 +187,7 @@
  "faq": [
   {
    "q": "Combien rapporte une location courte durée dans les Hauts-de-Seine ?",
-   "a": "Nos estimations situent le revenu mensuel d'un logement entier entre 1 800 et 4 100 € à Clichy, entre 1 800 et 4 200 € à Vanves et entre 1 400 et 2 500 € à Asnières-sur-Seine. Ces fourchettes dépendent surtout de la capacité d'accueil et du taux d'occupation réel. Nous chiffrons votre bien précisément dans un audit remis sous 48 heures."
+   "a": "Nos estimations situent le revenu mensuel d'un logement entier entre 1 500 et 3 000 € à Clichy, entre 1 800 et 3 500 € à Vanves et entre 1 400 et 2 500 € à Asnières-sur-Seine, avec 60 à 70 % de nuits louées (relevé Airbnb du 13 décembre 2026). Ces fourchettes dépendent surtout de la capacité d'accueil et du taux d'occupation réel. Nous chiffrons votre bien précisément dans un audit remis sous 48 heures."
   },
   {
    "q": "Faut-il une autorisation pour louer en meublé de tourisme dans les Hauts-de-Seine ?",

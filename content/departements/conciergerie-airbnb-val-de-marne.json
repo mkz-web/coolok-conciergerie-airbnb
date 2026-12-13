@@ -46,9 +46,9 @@
     ],
     [
      "[Saint-Mandé](/conciergerie-airbnb-saint-mande)",
-     "95 à 190 €",
-     "72 à 82 %",
-     "2 000 à 4 700 €",
+     "105 à 170 €",
+     "60 à 70 % (hypothèse)",
+     "1 900 à 3 600 €",
      "Modéré"
     ],
     [
@@ -81,9 +81,9 @@
     ],
     [
      "[Saint-Maurice](/conciergerie-airbnb-saint-maurice)",
-     "80 à 160 €",
-     "68 à 78 %",
-     "1 600 à 3 700 €",
+     "85 à 110 €",
+     "60 à 70 % (hypothèse)",
+     "1 500 à 2 300 €",
      "Modéré"
     ],
     [
@@ -109,9 +109,9 @@
     ],
     [
      "[Alfortville](/conciergerie-airbnb-alfortville)",
-     "70 à 145 €",
-     "53 à 63 %",
-     "1 100 à 2 700 €",
+     "85 à 140 €",
+     "60 à 70 % (hypothèse)",
+     "1 500 à 2 900 €",
      "Modéré"
     ],
     [
@@ -129,7 +129,7 @@
      "Modéré"
     ]
    ],
-   "source": "Vincennes, Charenton-le-Pont, Ivry-sur-Seine, Maisons-Alfort, Saint-Maur-des-Fossés et Nogent-sur-Marne : estimation Coolok, prix affichés sur Airbnb pour sept nuits en janvier, avril et juin 2027, relevés le 13 décembre 2026 sur 303 annonces de logements entiers (moitié centrale des prix, ménage compris, taxe de séjour déduite), avec une hypothèse de 60 à 70 % de nuits louées. Un logement de deux chambres ou plus s'affiche le plus souvent au-dessus. Autres communes chiffrées : données de marché AirDNA croisées avec les plateformes de réservation, extraction du 9 juillet 2026 ; les deux méthodes ne se comparent pas directement. Créteil et Vitry-sur-Seine, sans fourchette publiée, sont chiffrées sur audit. Chiffres indicatifs, hors charges et commission. Colonne Régime : relevé réglementaire Coolok du 3 septembre 2026, Ivry-sur-Seine relue le 13 décembre 2026."
+   "source": "Prix et revenus : estimation Coolok, prix affichés sur Airbnb pour sept nuits en janvier, avril et juin 2027, relevés le 13 décembre 2026 sur 433 annonces de logements entiers (moitié centrale des prix, ménage compris, taxe de séjour déduite), avec une hypothèse de 60 à 70 % de nuits louées. Un logement de deux chambres ou plus s'affiche le plus souvent au-dessus. Joinville-le-Pont et Chennevières-sur-Marne : données de marché AirDNA croisées avec les plateformes de réservation, extraction du 9 juillet 2026 ; les deux méthodes ne se comparent pas directement. Créteil et Vitry-sur-Seine, sans fourchette publiée, sont chiffrées sur audit. Chiffres indicatifs, hors charges et commission. Colonne Régime : relevé réglementaire Coolok du 3 septembre 2026, Ivry-sur-Seine relue le 13 décembre 2026."
   },
   {
    "type": "callout",
@@ -270,7 +270,7 @@
  "faq": [
   {
    "q": "Combien rapporte une location courte durée dans le Val-de-Marne ?",
-   "a": "L'écart est important selon la commune. Nos estimations placent le revenu mensuel d'un logement entier entre 1 900 et 3 200 € à Vincennes et entre 1 100 et 2 700 € à Alfortville. Un relevé Airbnb du 3 septembre 2026 situait le prix de liste médian vincennois à 112 € par nuit pour sept nuits en octobre, sur 15 annonces de la commune."
+   "a": "L'écart est important selon la commune. Nos estimations placent le revenu mensuel d'un logement entier entre 1 900 et 3 600 € à Saint-Mandé et entre 1 400 et 2 400 € à Ivry-sur-Seine, avec 60 à 70 % de nuits louées (relevé Airbnb du 13 décembre 2026). Un premier relevé, le 3 septembre 2026, situait le prix de liste médian vincennois à 112 € par nuit pour sept nuits en octobre, sur 15 annonces de la commune."
   },
   {
    "q": "Faut-il une autorisation pour louer en meublé de tourisme dans le Val-de-Marne ?",

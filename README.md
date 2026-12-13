@@ -52,7 +52,7 @@ Le [simulateur de revenus Airbnb](https://www.coolok.co/simulateur-locatif) donn
 
 ## Où Coolok intervient
 
-Chaque page de zone porte ses propres données : prix par nuit observé, taux d'occupation et revenu mensuel estimé (prix affichés sur Airbnb relevés le 13 décembre 2026 et hypothèse de 60 à 70 % de nuits louées pour onze communes, marquées `occupation_estimee` ; données AirDNA croisées avec les plateformes, juillet 2026, pour les quatorze autres), réglementation relevée commune par commune sur les sources officielles en septembre 2026, faits locaux sourcés et datés, questions fréquentes locales. Le catalogue complet est sur la page [conciergerie Airbnb en Île-de-France, département par département](https://www.coolok.co/conciergerie-airbnb-ile-de-france).
+Chaque page de zone porte ses propres données : prix par nuit observé, taux d'occupation et revenu mensuel estimé (prix affichés sur Airbnb relevés le 13 décembre 2026 et hypothèse de 60 à 70 % de nuits louées pour seize communes, marquées `occupation_estimee` ; données AirDNA croisées avec les plateformes, juillet 2026, pour les neuf autres), réglementation relevée commune par commune sur les sources officielles en septembre 2026, faits locaux sourcés et datés, questions fréquentes locales. Le catalogue complet est sur la page [conciergerie Airbnb en Île-de-France, département par département](https://www.coolok.co/conciergerie-airbnb-ile-de-france).
 
 | Département | Page | Communes |
 |---|---|---|

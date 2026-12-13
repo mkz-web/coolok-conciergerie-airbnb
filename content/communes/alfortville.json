@@ -13,12 +13,13 @@
  "imageHeight": 800,
  "hero": {
   "eyebrow": "Confluence Seine et Marne, Val-de-Marne",
-  "lead": "Alfortville s'échange autour de 5 089 euros le mètre carré, en repli de 8 % sur un an (Figaro Immobilier, estimation au 1er juillet 2026). C'est l'un des prix d'achat les plus accessibles de nos communes proches de Paris, au niveau d'Ivry-sur-Seine (5 068 euros à la même date), et c'est aussi le calendrier le plus lent à remplir. Cette page dit les deux."
+  "lead": "Alfortville s'échange autour de 5 089 euros le mètre carré, en repli de 8 % sur un an (Figaro Immobilier, estimation au 1er juillet 2026). C'est l'un des prix d'achat les plus accessibles de nos communes proches de Paris, au niveau d'Ivry-sur-Seine (5 068 euros à la même date), et les logements s'y affichent pourtant au prix de Maisons-Alfort. Cette page chiffre les deux."
  },
  "data": {
-  "prix_nuitee": "70 à 145 €",
-  "revenu_mensuel": "1 100 à 2 700 €",
-  "taux_occupation": "53 à 63 %",
+  "prix_nuitee": "85 à 140 €",
+  "revenu_mensuel": "1 500 à 2 900 €",
+  "taux_occupation": "60 à 70 %",
+  "occupation_estimee": true,
   "prix_m2": "5 089 €/m²",
   "prix_m2_source": {
    "editeur": "Figaro Immobilier",
@@ -26,16 +27,16 @@
    "date": "1er juillet 2026",
    "url": "https://immobilier.lefigaro.fr/prix-immobilier/alfortville/ville-94002"
   },
-  "source": "Fourchettes observées par Coolok sur les logements entiers de la commune : données de marché AirDNA croisées avec les plateformes de réservation, extraction du 9 juillet 2026. Estimations indicatives, hors charges et commission."
+  "source": "Estimation Coolok pour un logement entier : prix affichés sur Airbnb pour sept nuits en janvier, avril et juin 2027, relevés le 13 décembre 2026 sur 43 annonces de la commune (moitié centrale des prix, ménage compris, taxe de séjour déduite), avec une hypothèse de 60 à 70 % de nuits louées. Un logement de deux chambres ou plus s'affiche le plus souvent au-dessus. Chiffres indicatifs, hors charges et commission."
  },
- "dataIntro": "Coolok exploite votre meublé de tourisme à Alfortville (94) depuis Joinville-le-Pont, pour une commission unique de 20 % HT tout compris, payée au résultat. Les logements entiers de la commune se louent de 70 à 145 € la nuit, avec un taux d'occupation observé de 53 à 63 %, soit 1 100 à 2 700 € par mois. Note Google 4,8 sur 5 pour 22 avis au 11 octobre 2026, audit chiffré sous 48 h.",
+ "dataIntro": "Coolok exploite votre meublé de tourisme à Alfortville (94) depuis Joinville-le-Pont, pour une commission unique de 20 % HT tout compris, payée au résultat. Les logements entiers de la commune s'affichent de 85 à 140 € la nuit, soit 1 500 à 2 900 € par mois avec 60 à 70 % de nuits louées. Note Google 4,8 sur 5 pour 22 avis au 11 octobre 2026, audit chiffré sous 48 h.",
  "linkText": "Prix d'achat bas, confluence, gare 2027",
  "sections": [
   {
    "type": "rich",
    "bg": "white",
    "h2": "Un prix d'achat bas et un calendrier à travailler",
-   "md": "La ville réunit 45 531 habitants, 92,1 % de résidences principales et seulement 31,5 % de ménages propriétaires, pour un niveau de vie médian de 25 220 euros (INSEE, recensement 2023). Un seul établissement hôtelier y est recensé, le Huatian Chinagora et ses 187 chambres au confluent (INSEE, parc hôtelier au 1er janvier 2026). La demande d'hébergement vient des deux gares du RER D, du bassin d'emploi du quartier de gare, que l'APUR chiffre à 21 000 habitants et 11 400 emplois salariés (note du 19 juin 2026), et des déplacements vers Créteil et la gare de Lyon.\n\nL'équation du propriétaire est franche : le bien s'achète moins cher qu'à Maisons-Alfort ou à Charenton-le-Pont, donc chaque euro encaissé pèse davantage dans le rendement. La contrepartie est mesurée elle aussi. Les repères de marché retenus pour la ville donnent 70 à 145 euros la nuit pour une occupation de 53 à 63 % (données AirDNA croisées, relevé du 9 juillet 2026), la fourchette d'occupation la plus basse de nos communes du Val-de-Marne.\n\nCela impose un choix d'exploitation, et il vaut mieux le faire tôt : viser la durée plutôt que le week-end. Le signal existe, les résidences secondaires et logements occasionnels étant passés de 233 à 318 entre 2017 et 2023, soit une hausse de 36,5 % (INSEE). Le cadre local ne freine pas : sur le territoire Grand Paris Sud Est Avenir, l'autorisation de changement d'usage est temporaire, donc jamais assortie d'une compensation."
+   "md": "La ville réunit 45 531 habitants, 92,1 % de résidences principales et seulement 31,5 % de ménages propriétaires, pour un niveau de vie médian de 25 220 euros (INSEE, recensement 2023). Un seul établissement hôtelier y est recensé, le Huatian Chinagora et ses 187 chambres au confluent (INSEE, parc hôtelier au 1er janvier 2026). La demande d'hébergement vient des deux gares du RER D, du bassin d'emploi du quartier de gare, que l'APUR chiffre à 21 000 habitants et 11 400 emplois salariés (note du 19 juin 2026), et des déplacements vers Créteil et la gare de Lyon.\n\nL'équation du propriétaire est franche : le bien s'achète moins cher qu'à Maisons-Alfort ou à Charenton-le-Pont, donc chaque euro encaissé pèse davantage dans le rendement. Le prix par nuit, lui, reste au niveau de Maisons-Alfort : 97 € en médiane, contre 99 € (relevé Airbnb du 13 décembre 2026).\n\nReste un choix d'exploitation, et il vaut mieux le faire tôt : viser la durée plutôt que le week-end. Le signal existe, les résidences secondaires et logements occasionnels étant passés de 233 à 318 entre 2017 et 2023, soit une hausse de 36,5 % (INSEE). Le cadre local ne freine pas : sur le territoire Grand Paris Sud Est Avenir, l'autorisation de changement d'usage est temporaire, donc jamais assortie d'une compensation."
   },
   {
    "type": "table",
@@ -170,7 +171,7 @@
  "faq": [
   {
    "q": "Combien peut rapporter un logement en location courte durée à Alfortville ?",
-   "a": "Les repères de marché donnent 70 à 145 euros la nuit pour une occupation de 53 à 63 % (données AirDNA croisées, relevé du 9 juillet 2026), soit la fourchette la plus basse de nos communes du Val-de-Marne. Elle se compense par un prix d'achat de 5 089 euros le mètre carré (Figaro Immobilier, 1er juillet 2026). Nous chiffrons votre cas sous 48 heures."
+   "a": "Les logements entiers s'affichent de 85 à 140 € la nuit, soit 1 500 à 2 900 € par mois avec 60 à 70 % de nuits louées (relevé Airbnb du 13 décembre 2026). Le prix d'achat, lui, est de 5 089 euros le mètre carré (Figaro Immobilier, 1er juillet 2026). Nous chiffrons votre cas sous 48 heures."
   },
   {
    "q": "Faut-il une autorisation pour louer en courte durée à Alfortville ?",
@@ -186,7 +187,7 @@
   },
   {
    "q": "Vaut-il mieux viser la moyenne durée à Alfortville ?",
-   "a": "Dans la plupart des cas oui. Avec une occupation mesurée entre 53 et 63 %, une réservation de trois semaines rapporte davantage qu'une succession de nuits isolées, tout en réduisant les frais de rotation. Nous gardons les séjours courts ouverts pour combler les trous, mais la base du calendrier se construit sur des tarifs hebdomadaires et mensuels."
+   "a": "Dans la plupart des cas oui. Une réservation de trois semaines évite les trous entre deux séjours courts, tout en réduisant les frais de rotation. Nous gardons les séjours courts ouverts pour combler les trous, mais la base du calendrier se construit sur des tarifs hebdomadaires et mensuels."
   }
  ],
  "keywords": [

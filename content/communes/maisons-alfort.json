@@ -16,9 +16,10 @@
   "lead": "L'École nationale vétérinaire d'Alfort accueille 850 étudiants, et 4 285 candidats se sont disputé 70 places au concours 2024 (EnvA, données publiées le 22 janvier 2025). Le siège de l'Anses, lui, fait venir des experts toute l'année. Votre logement s'adresse à ces agendas, pas à un flux touristique."
  },
  "data": {
-  "prix_nuitee": "80 à 160 €",
-  "revenu_mensuel": "1 600 à 3 800 €",
-  "taux_occupation": "69 à 79 %",
+  "prix_nuitee": "80 à 120 €",
+  "revenu_mensuel": "1 400 à 2 500 €",
+  "taux_occupation": "60 à 70 %",
+  "occupation_estimee": true,
   "prix_m2": "6 605 €/m²",
   "prix_m2_source": {
    "editeur": "Figaro Immobilier",
@@ -26,16 +27,16 @@
    "date": "1er août 2026",
    "url": "https://immobilier.lefigaro.fr/prix-immobilier/maisons-alfort/ville-94046"
   },
-  "source": "Fourchettes observées par Coolok sur les logements entiers de la commune : données de marché AirDNA croisées avec les plateformes de réservation, extraction du 9 juillet 2026. Estimations indicatives, hors charges et commission."
+  "source": "Estimation Coolok pour un logement entier : prix affichés sur Airbnb pour sept nuits en janvier, avril et juin 2027, relevés le 13 décembre 2026 sur 55 annonces de la commune (moitié centrale des prix, ménage compris, taxe de séjour déduite), avec une hypothèse de 60 à 70 % de nuits louées. Un logement de deux chambres ou plus s'affiche le plus souvent au-dessus. Chiffres indicatifs, hors charges et commission."
  },
- "dataIntro": "Coolok exploite votre meublé de tourisme à Maisons-Alfort (94) depuis Joinville-le-Pont, pour une commission unique de 20 % HT tout compris, payée au résultat. Les logements entiers de la commune se louent de 80 à 160 € la nuit, avec un taux d'occupation observé de 69 à 79 %, soit 1 600 à 3 800 € par mois. Note Google 4,8 sur 5 pour 22 avis au 11 octobre 2026, audit chiffré sous 48 h.",
+ "dataIntro": "Coolok exploite votre meublé de tourisme à Maisons-Alfort (94) depuis Joinville-le-Pont, pour une commission unique de 20 % HT tout compris, payée au résultat. Les logements entiers de la commune s'affichent de 80 à 120 € la nuit, soit 1 400 à 2 500 € par mois avec 60 à 70 % de nuits louées. Note Google 4,8 sur 5 pour 22 avis au 11 octobre 2026, audit chiffré sous 48 h.",
  "linkText": "École vétérinaire, Anses, métro 8",
  "sections": [
   {
    "type": "rich",
    "bg": "white",
    "h2": "Une demande d'agenda plutôt que de saison",
-   "md": "Maisons-Alfort réunit 56 799 habitants et 17 718 emplois (INSEE, recensement 2023). Deux institutions structurent la demande d'hébergement : l'École nationale vétérinaire, dont les promotions sont passées à 180 étudiants à la rentrée 2025 et qui dispose de 492 chambres et de 355 personnels, et l'Anses, agence sanitaire dont le siège pilote 1 513 agents répartis sur seize sites (rapport d'activité 2024). Concours, rentrées, jurys, comités et missions : ce sont des dates fixes, connues des mois à l'avance.\n\nPour vous, cela signifie un calendrier qui se remplit en semaine, sur des durées moyennes allant de quelques nuits à quelques semaines. L'offre concurrente reste mince : 4 hôtels et 110 chambres au 1er janvier 2026 pour près de 57 000 habitants (INSEE). Les repères de marché placent la nuitée entre 80 et 160 euros pour une occupation de 69 à 79 % (données AirDNA croisées, relevé du 9 juillet 2026).\n\nEn exploitation, la conséquence est concrète : des arrivées en milieu de semaine, des départs le vendredi, une exigence portée sur la propreté et la connexion plus que sur la décoration. Depuis le 14 décembre 2025, tous les RER D marquent l'arrêt dans les deux gares aux heures de pointe, soit seize trains par heure (Ville de Maisons-Alfort, 10 décembre 2025) : cela s'écrit dans l'annonce. Un détail administratif compte aussi : ici la déclaration en mairie ne donne pas lieu à un numéro d'enregistrement communal (office de tourisme Paris Est Marne et Bois, consulté le 3 septembre 2026)."
+   "md": "Maisons-Alfort réunit 56 799 habitants et 17 718 emplois (INSEE, recensement 2023). Deux institutions structurent la demande d'hébergement : l'École nationale vétérinaire, dont les promotions sont passées à 180 étudiants à la rentrée 2025 et qui dispose de 492 chambres et de 355 personnels, et l'Anses, agence sanitaire dont le siège pilote 1 513 agents répartis sur seize sites (rapport d'activité 2024). Concours, rentrées, jurys, comités et missions : ce sont des dates fixes, connues des mois à l'avance.\n\nPour vous, cela signifie un calendrier qui se remplit en semaine, sur des durées moyennes allant de quelques nuits à quelques semaines. L'offre concurrente reste mince : 4 hôtels et 110 chambres au 1er janvier 2026 pour près de 57 000 habitants (INSEE). Les logements entiers s'affichent de 80 à 120 € la nuit (relevé Airbnb du 13 décembre 2026).\n\nEn exploitation, la conséquence est concrète : des arrivées en milieu de semaine, des départs le vendredi, une exigence portée sur la propreté et la connexion plus que sur la décoration. Depuis le 14 décembre 2025, tous les RER D marquent l'arrêt dans les deux gares aux heures de pointe, soit seize trains par heure (Ville de Maisons-Alfort, 10 décembre 2025) : cela s'écrit dans l'annonce. Un détail administratif compte aussi : ici la déclaration en mairie ne donne pas lieu à un numéro d'enregistrement communal (office de tourisme Paris Est Marne et Bois, consulté le 3 septembre 2026)."
   },
   {
    "type": "table",
@@ -170,7 +171,7 @@
  "faq": [
   {
    "q": "Combien rapporte un appartement en location courte durée à Maisons-Alfort ?",
-   "a": "Les repères de marché placent la nuitée entre 80 et 160 euros pour une occupation de 69 à 79 % (données AirDNA croisées, relevé du 9 juillet 2026). Le résultat dépend surtout du nombre de couchages et du temps de marche jusqu'à la ligne 8 ou au RER D. Nous vous remettons une estimation argumentée sous 48 heures après votre demande."
+   "a": "Nous estimons le revenu mensuel entre 1 400 et 2 500 € pour un logement entier affiché de 80 à 120 € la nuit, avec 60 à 70 % de nuits louées (relevé Airbnb du 13 décembre 2026). Le résultat dépend surtout du nombre de couchages et du temps de marche jusqu'à la ligne 8 ou au RER D. Nous vous remettons une estimation argumentée sous 48 heures après votre demande."
   },
   {
    "q": "Faut-il une autorisation pour louer en courte durée à Maisons-Alfort ?",

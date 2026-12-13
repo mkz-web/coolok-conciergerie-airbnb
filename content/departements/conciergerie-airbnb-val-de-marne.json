@@ -6,7 +6,7 @@
  "code": "94",
  "slug": "conciergerie-airbnb-val-de-marne",
  "title": "Conciergerie Airbnb Val-de-Marne (94) : 12 communes | Coolok",
- "description": "Coolok est une entreprise du 94, siège à Joinville-le-Pont. Treize communes exploitées, les quotas commune par commune et nos fourchettes de revenus observées.",
+ "description": "Coolok est une entreprise du 94, siège à Joinville-le-Pont. Treize communes exploitées, les quotas commune par commune et nos fourchettes de revenus estimées.",
  "h1": "Conciergerie Airbnb dans le Val-de-Marne : notre département, commune par commune",
  "image": "/assets/img/heros/dept-val-de-marne.webp",
  "imageAlt": "Hôtel de ville du Perreux-sur-Marne, dans le Val-de-Marne",
@@ -28,7 +28,7 @@
    "type": "table",
    "bg": "cream",
    "h2": "Nos communes dans le Val-de-Marne, marché par marché",
-   "intro": "Treize communes, du bois de Vincennes au plateau de Chennevières. Les fourchettes viennent de nos observations sur les logements entiers, la colonne Régime de notre relevé réglementaire du 3 septembre 2026.",
+   "intro": "Treize communes, du bois de Vincennes au plateau de Chennevières. Les fourchettes viennent de nos relevés sur les logements entiers, la colonne Régime de notre relevé réglementaire du 3 septembre 2026.",
    "head": [
     "Commune",
     "Prix par nuit",
@@ -39,9 +39,9 @@
    "rows": [
     [
      "[Vincennes](/conciergerie-airbnb-vincennes)",
-     "100 à 200 €",
-     "75 à 85 %",
-     "2 200 à 5 100 €",
+     "105 à 150 €",
+     "60 à 70 % (hypothèse)",
+     "1 900 à 3 200 €",
      "Restrictif"
     ],
     [
@@ -53,30 +53,30 @@
     ],
     [
      "[Charenton-le-Pont](/conciergerie-airbnb-charenton-le-pont)",
-     "90 à 180 €",
-     "74 à 84 %",
-     "2 000 à 4 600 €",
+     "95 à 135 €",
+     "60 à 70 % (hypothèse)",
+     "1 700 à 2 800 €",
      "Restrictif"
     ],
     [
      "[Ivry-sur-Seine](/conciergerie-airbnb-ivry-sur-seine)",
-     "75 à 150 €",
-     "72 à 82 %",
-     "1 600 à 3 700 €",
+     "80 à 115 €",
+     "60 à 70 % (hypothèse)",
+     "1 400 à 2 400 €",
      "Restrictif"
     ],
     [
      "[Maisons-Alfort](/conciergerie-airbnb-maisons-alfort)",
-     "80 à 160 €",
-     "69 à 79 %",
-     "1 600 à 3 800 €",
+     "80 à 120 €",
+     "60 à 70 % (hypothèse)",
+     "1 400 à 2 500 €",
      "Modéré"
     ],
     [
      "[Saint-Maur-des-Fossés](/conciergerie-airbnb-saint-maur-des-fosses)",
-     "85 à 175 €",
-     "65 à 75 %",
-     "1 700 à 3 900 €",
+     "70 à 125 €",
+     "60 à 70 % (hypothèse)",
+     "1 300 à 2 600 €",
      "Modéré"
     ],
     [
@@ -116,9 +116,9 @@
     ],
     [
      "[Nogent-sur-Marne](/conciergerie-airbnb-nogent-sur-marne)",
-     "90 à 185 €",
-     "70 à 80 %",
-     "1 900 à 4 500 €",
+     "75 à 130 €",
+     "60 à 70 % (hypothèse)",
+     "1 400 à 2 700 €",
      "Modéré"
     ],
     [
@@ -129,7 +129,7 @@
      "Modéré"
     ]
    ],
-   "source": "Fourchettes observées par Coolok sur les logements entiers de la commune : données de marché AirDNA croisées avec les plateformes de réservation, extraction du 9 juillet 2026 ; Créteil et Vitry-sur-Seine, sans fourchette publiée, sont chiffrées sur audit. Estimations indicatives, hors charges et commission. Colonne Régime : relevé réglementaire Coolok du 3 septembre 2026, Ivry-sur-Seine relue le 13 décembre 2026."
+   "source": "Vincennes, Charenton-le-Pont, Ivry-sur-Seine, Maisons-Alfort, Saint-Maur-des-Fossés et Nogent-sur-Marne : estimation Coolok, prix affichés sur Airbnb pour sept nuits en janvier, avril et juin 2027, relevés le 13 décembre 2026 sur 303 annonces de logements entiers (moitié centrale des prix, ménage compris, taxe de séjour déduite), avec une hypothèse de 60 à 70 % de nuits louées. Un logement de deux chambres ou plus s'affiche le plus souvent au-dessus. Autres communes chiffrées : données de marché AirDNA croisées avec les plateformes de réservation, extraction du 9 juillet 2026 ; les deux méthodes ne se comparent pas directement. Créteil et Vitry-sur-Seine, sans fourchette publiée, sont chiffrées sur audit. Chiffres indicatifs, hors charges et commission. Colonne Régime : relevé réglementaire Coolok du 3 septembre 2026, Ivry-sur-Seine relue le 13 décembre 2026."
   },
   {
    "type": "callout",
@@ -270,7 +270,7 @@
  "faq": [
   {
    "q": "Combien rapporte une location courte durée dans le Val-de-Marne ?",
-   "a": "L'écart est important selon la commune. Nos observations placent le revenu mensuel d'un logement entier entre 2 200 et 5 100 € à Vincennes et entre 1 100 et 2 700 € à Alfortville. Un relevé Airbnb du 3 septembre 2026 situait le prix de liste médian vincennois à 112 € par nuit pour sept nuits en octobre, sur 15 annonces de la commune."
+   "a": "L'écart est important selon la commune. Nos estimations placent le revenu mensuel d'un logement entier entre 1 900 et 3 200 € à Vincennes et entre 1 100 et 2 700 € à Alfortville. Un relevé Airbnb du 3 septembre 2026 situait le prix de liste médian vincennois à 112 € par nuit pour sept nuits en octobre, sur 15 annonces de la commune."
   },
   {
    "q": "Faut-il une autorisation pour louer en meublé de tourisme dans le Val-de-Marne ?",

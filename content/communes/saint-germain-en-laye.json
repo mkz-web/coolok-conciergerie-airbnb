@@ -16,9 +16,10 @@
   "lead": "La commune compte 14,6 % d'habitants de nationalité étrangère, contre 7,7 % en France (INSEE, recensement 2022), et son lycée international réunit quatorze sections internationales. Ici, la demande n'est pas une nuit d'hôtel : c'est une installation."
  },
  "data": {
-  "prix_nuitee": "100 à 220 €",
-  "revenu_mensuel": "2 100 à 5 200 €",
-  "taux_occupation": "69 à 79 %",
+  "prix_nuitee": "90 à 130 €",
+  "revenu_mensuel": "1 600 à 2 700 €",
+  "taux_occupation": "60 à 70 %",
+  "occupation_estimee": true,
   "prix_m2": "7 409 €/m²",
   "prix_m2_source": {
    "editeur": "Figaro Immobilier",
@@ -26,9 +27,9 @@
    "date": "1er août 2026",
    "url": "https://immobilier.lefigaro.fr/prix-immobilier/saint-germain-en-laye/ville-78551"
   },
-  "source": "Fourchettes observées par Coolok sur les logements entiers de la commune : données de marché AirDNA croisées avec les plateformes de réservation, extraction du 9 juillet 2026. Estimations indicatives, hors charges et commission."
+  "source": "Estimation Coolok pour un logement entier : prix affichés sur Airbnb pour sept nuits en janvier, avril et juin 2027, relevés le 13 décembre 2026 sur 60 annonces de la commune (moitié centrale des prix, ménage compris, taxe de séjour déduite), avec une hypothèse de 60 à 70 % de nuits louées. Un logement de deux chambres ou plus s'affiche le plus souvent au-dessus. Chiffres indicatifs, hors charges et commission."
  },
- "dataIntro": "Coolok exploite votre meublé de tourisme à Saint-Germain-en-Laye (78) depuis Joinville-le-Pont, pour une commission unique de 20 % HT tout compris, payée au résultat. Les logements entiers de la commune se louent de 100 à 220 € la nuit, avec un taux d'occupation observé de 69 à 79 %, soit 2 100 à 5 200 € par mois. Note Google 4,8 sur 5 pour 22 avis au 11 octobre 2026, audit chiffré sous 48 h.",
+ "dataIntro": "Coolok exploite votre meublé de tourisme à Saint-Germain-en-Laye (78) depuis Joinville-le-Pont, pour une commission unique de 20 % HT tout compris, payée au résultat. Les logements entiers de la commune s'affichent de 90 à 130 € la nuit, soit 1 600 à 2 700 € par mois avec 60 à 70 % de nuits louées. Note Google 4,8 sur 5 pour 22 avis au 11 octobre 2026, audit chiffré sous 48 h.",
  "linkText": "Familles internationales et séjours de plusieurs semaines",
  "sections": [
   {
@@ -170,7 +171,7 @@
  "faq": [
   {
    "q": "Combien rapporte un meublé en courte durée à Saint-Germain-en-Laye ?",
-   "a": "Notre fiche de marché situe la nuitée entre 100 et 220 € et le revenu mensuel entre 2 100 et 5 200 €, pour une occupation de 69 à 79 % (source AirDNA croisée plateformes, relevé du 9 juillet 2026). Sur ce marché, un tarif au mois bien construit rapporte souvent davantage qu'une addition de nuits isolées : l'audit compare les deux."
+   "a": "Nous estimons la nuitée entre 90 et 130 € et le revenu mensuel entre 1 600 et 2 700 €, avec 60 à 70 % de nuits louées (relevé Airbnb du 13 décembre 2026). Sur ce marché, un tarif au mois bien construit rapporte souvent davantage qu'une addition de nuits isolées : l'audit compare les deux."
   },
   {
    "q": "Faut-il une autorisation pour louer en courte durée à Saint-Germain-en-Laye ?",

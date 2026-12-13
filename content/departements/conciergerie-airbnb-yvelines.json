@@ -28,7 +28,7 @@
    "type": "table",
    "bg": "cream",
    "h2": "Nos communes dans les Yvelines, marché par marché",
-   "intro": "Deux villes ouvertes ici, et deux marchés sans point commun. Les fourchettes sortent de nos observations sur les logements entiers ; la colonne Régime, du règlement municipal versaillais et de l'office de tourisme intercommunal, consultés le 3 septembre 2026.",
+   "intro": "Deux villes ouvertes ici, et deux marchés sans point commun. Les fourchettes sortent de nos relevés sur les logements entiers ; la colonne Régime, du règlement municipal versaillais et de l'office de tourisme intercommunal, consultés le 3 septembre 2026.",
    "head": [
     "Commune",
     "Prix par nuit",
@@ -39,20 +39,20 @@
    "rows": [
     [
      "[Versailles](/conciergerie-airbnb-versailles)",
-     "110 à 250 €",
-     "69 à 79 %",
-     "2 300 à 6 000 €",
+     "90 à 140 €",
+     "60 à 70 % (hypothèse)",
+     "1 600 à 2 900 €",
      "Modéré"
     ],
     [
      "[Saint-Germain-en-Laye](/conciergerie-airbnb-saint-germain-en-laye)",
-     "100 à 220 €",
-     "69 à 79 %",
-     "2 100 à 5 200 €",
+     "90 à 130 €",
+     "60 à 70 % (hypothèse)",
+     "1 600 à 2 700 €",
      "Favorable"
     ]
    ],
-   "source": "Fourchettes observées par Coolok sur les logements entiers de la commune : données de marché AirDNA croisées avec les plateformes de réservation, extraction du 9 juillet 2026. Estimations indicatives, hors charges et commission. Colonne Régime : relevé réglementaire Coolok du 3 septembre 2026."
+   "source": "Prix et revenus : estimation Coolok, prix affichés sur Airbnb pour sept nuits en janvier, avril et juin 2027, relevés le 13 décembre 2026 sur 143 annonces de logements entiers (moitié centrale des prix, ménage compris, taxe de séjour déduite), avec une hypothèse de 60 à 70 % de nuits louées. Un logement de deux chambres ou plus s'affiche le plus souvent au-dessus. Chiffres indicatifs, hors charges et commission. Colonne Régime : relevé réglementaire Coolok du 3 septembre 2026."
   },
   {
    "type": "callout",
@@ -178,7 +178,7 @@
  "faq": [
   {
    "q": "Combien rapporte une location courte durée dans les Yvelines ?",
-   "a": "Nos observations placent le revenu mensuel d'un logement entier entre 2 300 et 6 000 € à Versailles et entre 2 100 et 5 200 € à Saint-Germain-en-Laye. Un relevé Airbnb du 3 septembre 2026 situait le prix de liste médian versaillais à 116 € par nuit pour sept nuits en octobre, frais inclus, sur 15 annonces. Votre audit chiffré part de votre bien, pas de ces moyennes."
+   "a": "Nous estimons le revenu mensuel d'un logement entier entre 1 600 et 2 900 € à Versailles et entre 1 600 et 2 700 € à Saint-Germain-en-Laye, avec 60 à 70 % de nuits louées (relevé Airbnb du 13 décembre 2026). Un premier relevé, le 3 septembre 2026, situait le prix de liste médian versaillais à 116 € par nuit pour sept nuits en octobre, frais inclus, sur 15 annonces. Votre audit chiffré part de votre bien, pas de ces moyennes."
   },
   {
    "q": "Faut-il une autorisation pour louer en meublé de tourisme dans les Yvelines ?",

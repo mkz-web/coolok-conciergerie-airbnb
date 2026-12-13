@@ -28,7 +28,7 @@
    "type": "table",
    "bg": "cream",
    "h2": "Nos communes dans les Hauts-de-Seine, marché par marché",
-   "intro": "Trois villes ouvertes, trois profils de demande. Les fourchettes sortent de nos observations sur les logements entiers ; la colonne Régime, des règlements de Boucle Nord de Seine et de Grand Paris Seine Ouest, consultés le 3 septembre 2026.",
+   "intro": "Trois villes ouvertes, trois profils de demande. Les fourchettes sortent de nos relevés sur les logements entiers ; la colonne Régime, des règlements de Boucle Nord de Seine et de Grand Paris Seine Ouest, consultés le 3 septembre 2026.",
    "head": [
     "Commune",
     "Prix par nuit",
@@ -53,13 +53,13 @@
     ],
     [
      "[Asnières-sur-Seine](/conciergerie-airbnb-asnieres-sur-seine)",
-     "80 à 165 €",
-     "72 à 82 %",
-     "1 700 à 4 000 €",
+     "80 à 120 €",
+     "60 à 70 % (hypothèse)",
+     "1 400 à 2 500 €",
      "Modéré"
     ]
    ],
-   "source": "Fourchettes observées par Coolok sur les logements entiers de la commune : données de marché AirDNA croisées avec les plateformes de réservation, extraction du 9 juillet 2026. Estimations indicatives, hors charges et commission. Colonne Régime : relevé réglementaire Coolok du 3 septembre 2026."
+   "source": "Asnières-sur-Seine : estimation Coolok, prix affichés sur Airbnb pour sept nuits en janvier, avril et juin 2027, relevés le 13 décembre 2026 sur 52 annonces de logements entiers (moitié centrale des prix, ménage compris, taxe de séjour déduite), avec une hypothèse de 60 à 70 % de nuits louées. Clichy et Vanves : données de marché AirDNA croisées avec les plateformes de réservation, extraction du 9 juillet 2026 ; les deux méthodes ne se comparent pas directement. Chiffres indicatifs, hors charges et commission. Colonne Régime : relevé réglementaire Coolok du 3 septembre 2026."
   },
   {
    "type": "callout",
@@ -187,7 +187,7 @@
  "faq": [
   {
    "q": "Combien rapporte une location courte durée dans les Hauts-de-Seine ?",
-   "a": "Nos observations situent le revenu mensuel d'un logement entier entre 1 800 et 4 100 € à Clichy, entre 1 800 et 4 200 € à Vanves et entre 1 700 et 4 000 € à Asnières-sur-Seine. Ces fourchettes dépendent surtout de la capacité d'accueil et du taux d'occupation réel. Nous chiffrons votre bien précisément dans un audit remis sous 48 heures."
+   "a": "Nos estimations situent le revenu mensuel d'un logement entier entre 1 800 et 4 100 € à Clichy, entre 1 800 et 4 200 € à Vanves et entre 1 400 et 2 500 € à Asnières-sur-Seine. Ces fourchettes dépendent surtout de la capacité d'accueil et du taux d'occupation réel. Nous chiffrons votre bien précisément dans un audit remis sous 48 heures."
   },
   {
    "q": "Faut-il une autorisation pour louer en meublé de tourisme dans les Hauts-de-Seine ?",

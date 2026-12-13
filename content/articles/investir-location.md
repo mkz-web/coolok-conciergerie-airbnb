@@ -37,18 +37,18 @@ En Île-de-France, d'après nos relevés de juin 2026 détaillés dans notre gui
 
 ## Étape 2 : où investir en Île-de-France, chiffres en main
 
-Le portrait-robot du bon spot : une demande touristique ou professionnelle constante, un prix au m² encore raisonnable, et une réglementation praticable. Voici quatre profils types, avec les données que nous publions sur nos pages villes (fourchettes AirDNA croisées, mises à jour sur le site) :
+Le portrait-robot du bon spot : une demande touristique ou professionnelle constante, un prix au m² encore raisonnable, et une réglementation praticable. Voici quatre profils types, avec les données que nous publions sur nos pages villes (fourchettes de marché, mises à jour sur le site) :
 
 | Commune | Prix moyen affiché/nuit | Taux d'occupation | Prix au m² | Profil |
 |---|---|---|---|---|
 | [Serris (Val d'Europe)](/conciergerie-airbnb-serris) | 80 à 170 € | 70 à 80 % | 4 453 € | Double moteur Disney + Vallée Village |
 | [Bussy-Saint-Georges](/conciergerie-airbnb-bussy-saint-georges) | 70 à 140 € | 70 à 80 % | 4 353 € | Porte d'entrée du secteur Disney par le RER A, logements récents |
-| Vincennes | 100 à 200 € | 75 à 85 % | 8 874 € | Portes de Paris, clientèle mixte affaires et tourisme |
-| [Versailles](/conciergerie-airbnb-versailles) | 110 à 250 € | 69 à 79 % | 6 814 € | Destination mondiale, saisonnalité marquée au printemps-été |
+| Vincennes | 105 à 150 € | 60 à 70 % (hypothèse) | 8 874 € | Portes de Paris, clientèle mixte affaires et tourisme |
+| [Versailles](/conciergerie-airbnb-versailles) | 90 à 140 € | 60 à 70 % (hypothèse) | 6 814 € | Destination mondiale, saisonnalité marquée au printemps-été |
 
-*Données publiées sur les pages villes coolok.co : nuitées et taux d'occupation (relevé AirDNA croisé), prix au m² (prix médians Figaro Immobilier au 1er août 2026) ; réglementation à vérifier en mairie à la date de votre projet.*
+*Données publiées sur les pages villes coolok.co : nuitées et taux d'occupation (Serris et Bussy-Saint-Georges : relevé AirDNA croisé du 9 juillet 2026 ; Vincennes et Versailles : prix affichés sur Airbnb, relevés le 13 décembre 2026, et hypothèse d'occupation), prix au m² (prix médians Figaro Immobilier au 1er août 2026) ; réglementation à vérifier en mairie à la date de votre projet.*
 
-Lecture honnête du tableau : Vincennes et Versailles offrent des nuitées plus chères, mais le m² à l'achat y coûte 1,5 fois (Versailles) à 2 fois (Vincennes) plus cher qu'à Serris. La couronne Disney offre le meilleur rapport entre prix d'entrée, demande annuelle (Disneyland Paris attire des visiteurs toute l'année, y compris hors vacances scolaires) et cadre réglementaire praticable. C'est la raison pour laquelle c'est notre zone la plus demandée, pas une préférence sentimentale.
+Lecture honnête du tableau : à Vincennes et à Versailles, le m² à l'achat coûte 1,5 fois (Versailles) à 2 fois (Vincennes) plus cher qu'à Serris, pour des nuitées du même ordre : 112 € et 116 €, contre 125 € à Serris (médianes affichées sur Airbnb pour sept nuits en octobre 2026, relevé du 3 septembre 2026). La couronne Disney offre le meilleur rapport entre prix d'entrée, demande annuelle (Disneyland Paris attire des visiteurs toute l'année, y compris hors vacances scolaires) et cadre réglementaire praticable. C'est la raison pour laquelle c'est notre zone la plus demandée, pas une préférence sentimentale.
 
 ## Étape 3 : le budget et le financement en 2026
 
@@ -126,7 +126,7 @@ L'ancien bien placé offre en général un meilleur prix au m² et du cachet ; l
 - [Loi n° 2025-127 du 14 février 2025 de finances pour 2025](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000051168007), article 84 (plus-values LMNP), Légifrance.
 - [Loi n° 2024-1039 du 19 novembre 2024, dite loi Le Meur](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000050612711), Légifrance (fiscalité micro-BIC, outils communaux).
 - [Guide pratique 2025 de la réglementation des meublés de tourisme](https://www.ecologie.gouv.fr/sites/default/files/documents/25113_GuidePratique2025MeubleTourisme.pdf), ministère de la Transition écologique (septembre 2025).
-- Données villes coolok.co (fourchettes AirDNA croisées, publiées sur les pages communes) ; relevé Airbnb du 23 juillet 2026 (logements entiers, 7 nuits du 14 au 21 septembre 2026, frais inclus : médiane ~120 €/nuit à Serris sur 19 annonces, ~190 €/nuit à Paris sur 14 annonces).
+- Données villes coolok.co (fourchettes publiées sur les pages communes, avec leur source et leur date) ; relevé Airbnb du 23 juillet 2026 (logements entiers, 7 nuits du 14 au 21 septembre 2026, frais inclus : médiane ~120 €/nuit à Serris sur 19 annonces, ~190 €/nuit à Paris sur 14 annonces).
 
 ---
 

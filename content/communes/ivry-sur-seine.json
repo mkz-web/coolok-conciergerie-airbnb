@@ -16,9 +16,10 @@
   "lead": "Ivry compte 34 383 emplois pour 65 064 habitants, neuf établissements d'enseignement supérieur et treize résidences étudiantes (INSEE, recensement 2023 ; Ville d'Ivry-sur-Seine). La demande y est studieuse et professionnelle, très peu touristique. Depuis le 15 octobre 2026, un règlement encadre la location courte durée : c'est le point à lire avant d'acheter."
  },
  "data": {
-  "prix_nuitee": "75 à 150 €",
-  "revenu_mensuel": "1 600 à 3 700 €",
-  "taux_occupation": "72 à 82 %",
+  "prix_nuitee": "80 à 115 €",
+  "revenu_mensuel": "1 400 à 2 400 €",
+  "taux_occupation": "60 à 70 %",
+  "occupation_estimee": true,
   "prix_m2": "5 068 €/m²",
   "prix_m2_source": {
    "editeur": "Figaro Immobilier",
@@ -26,16 +27,16 @@
    "date": "1er juillet 2026",
    "url": "https://immobilier.lefigaro.fr/prix-immobilier/ivry-sur-seine/ville-94041"
   },
-  "source": "Fourchettes observées par Coolok sur les logements entiers de la commune : données de marché AirDNA croisées avec les plateformes de réservation, extraction du 9 juillet 2026. Estimations indicatives, hors charges et commission."
+  "source": "Estimation Coolok pour un logement entier : prix affichés sur Airbnb pour sept nuits en janvier, avril et juin 2027, relevés le 13 décembre 2026 sur 48 annonces de la commune (moitié centrale des prix, ménage compris, taxe de séjour déduite), avec une hypothèse de 60 à 70 % de nuits louées. Un logement de deux chambres ou plus s'affiche le plus souvent au-dessus. Chiffres indicatifs, hors charges et commission."
  },
- "dataIntro": "Coolok exploite votre meublé de tourisme à Ivry-sur-Seine (94) depuis Joinville-le-Pont, pour une commission unique de 20 % HT tout compris, payée au résultat. Les logements entiers de la commune se louent de 75 à 150 € la nuit, avec un taux d'occupation observé de 72 à 82 %, soit 1 600 à 3 700 € par mois. Note Google 4,8 sur 5 pour 22 avis au 11 octobre 2026, audit chiffré sous 48 h.",
+ "dataIntro": "Coolok exploite votre meublé de tourisme à Ivry-sur-Seine (94) depuis Joinville-le-Pont, pour une commission unique de 20 % HT tout compris, payée au résultat. Les logements entiers de la commune s'affichent de 80 à 115 € la nuit, soit 1 400 à 2 400 € par mois avec 60 à 70 % de nuits louées. Note Google 4,8 sur 5 pour 22 avis au 11 octobre 2026, audit chiffré sous 48 h.",
  "linkText": "Écoles, Confluences, autorisation de trois ans",
  "sections": [
   {
    "type": "rich",
    "bg": "white",
    "h2": "Ce qui remplit un logement à Ivry",
-   "md": "Trois moteurs se cumulent ici. La zone d'aménagement Ivry Confluences couvre 145 hectares et vise 8 500 logements et 18 000 emplois, avec plus de 3 000 logements déjà livrés (Sadev 94, fiche d'opération au 16 juillet 2026). Neuf établissements supérieurs, du cinéma à l'ingénierie, s'ajoutent à l'hôpital Charles-Foix et à ses 474 lits de gériatrie et de soins de longue durée (AP-HP). Trois modes lourds desservent la ville : ligne 7, RER C et tramway T9.\n\nCe tissu ne produit pas des nuitées de week-end, il produit de la durée. Stagiaires, salariés détachés, proches de patients : la réservation moyenne se compte en semaines, avec un prix par nuit plus bas mais un taux de remplissage élevé, entre 72 et 82 % pour 75 à 150 euros la nuit (données AirDNA croisées, relevé du 9 juillet 2026).\n\nDeux réalités doivent tempérer l'enthousiasme. D'abord la concurrence : 7 hôtels et 765 chambres au 1er janvier 2026, le premier parc des treize communes du Val-de-Marne que nous suivons (INSEE). Ensuite le droit : le 15 octobre 2026, l'établissement public territorial Grand-Orly Seine Bièvre a voté un règlement de la location courte durée. Une résidence secondaire se loue désormais avec une autorisation, tant que le quota du quartier n'est pas atteint. L'encadré « Ce que dit la loi » donne les conditions, et nous montons le dossier avec vous."
+   "md": "Trois moteurs se cumulent ici. La zone d'aménagement Ivry Confluences couvre 145 hectares et vise 8 500 logements et 18 000 emplois, avec plus de 3 000 logements déjà livrés (Sadev 94, fiche d'opération au 16 juillet 2026). Neuf établissements supérieurs, du cinéma à l'ingénierie, s'ajoutent à l'hôpital Charles-Foix et à ses 474 lits de gériatrie et de soins de longue durée (AP-HP). Trois modes lourds desservent la ville : ligne 7, RER C et tramway T9.\n\nCe tissu ne produit pas des nuitées de week-end, il produit de la durée. Stagiaires, salariés détachés, proches de patients : la réservation moyenne se compte en semaines, avec un prix par nuit plus bas mais un calendrier mieux rempli. Les logements entiers s'affichent de 80 à 115 € la nuit (relevé Airbnb du 13 décembre 2026).\n\nDeux réalités doivent tempérer l'enthousiasme. D'abord la concurrence : 7 hôtels et 765 chambres au 1er janvier 2026, le premier parc des treize communes du Val-de-Marne que nous suivons (INSEE). Ensuite le droit : le 15 octobre 2026, l'établissement public territorial Grand-Orly Seine Bièvre a voté un règlement de la location courte durée. Une résidence secondaire se loue désormais avec une autorisation, tant que le quota du quartier n'est pas atteint. L'encadré « Ce que dit la loi » donne les conditions, et nous montons le dossier avec vous."
   },
   {
    "type": "table",
@@ -170,7 +171,7 @@
  "faq": [
   {
    "q": "Combien rapporte un logement en location courte durée à Ivry-sur-Seine ?",
-   "a": "Les repères de marché donnent 75 à 150 euros la nuit pour une occupation de 72 à 82 % (données AirDNA croisées, relevé du 9 juillet 2026). Sur ce marché de durée, le nombre de nuits vendues pèse plus que le tarif de pointe. Nous vous remettons une estimation argumentée sous 48 heures, tenant compte du quartier et du nombre de couchages."
+   "a": "Nous estimons le revenu mensuel entre 1 400 et 2 400 € pour un logement entier affiché de 80 à 115 € la nuit, avec 60 à 70 % de nuits louées (relevé Airbnb du 13 décembre 2026). Sur ce marché de durée, le nombre de nuits vendues pèse plus que le tarif de pointe. Nous vous remettons une estimation argumentée sous 48 heures, tenant compte du quartier et du nombre de couchages."
   },
   {
    "q": "Faut-il une autorisation pour louer en courte durée à Ivry-sur-Seine ?",

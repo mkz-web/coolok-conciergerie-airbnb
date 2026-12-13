@@ -325,8 +325,8 @@ B.toc = (b, ctx) => {
 B.datacard = (b, ctx) => {
   const d = b.data || ctx.page.data || {};
   const rows = [
-    ['Prix par nuit observé', d.prix_nuitee],
-    ['Taux d\'occupation observé', d.taux_occupation],
+    [d.occupation_estimee ? 'Prix par nuit affiché' : 'Prix par nuit observé', d.prix_nuitee],
+    [d.occupation_estimee ? 'Occupation retenue' : 'Taux d\'occupation observé', d.taux_occupation],
     ['Revenu mensuel estimé (logement entier)', d.revenu_mensuel],
     ['Prix médian à l\'achat', d.prix_m2],
   ].filter((r) => r[1]);

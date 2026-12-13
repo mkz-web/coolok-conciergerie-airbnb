@@ -16,9 +16,10 @@
   "lead": "Montreuil ne vit pas de son tourisme. Elle vit de ses 61 214 emplois, de son hôpital et de ses rendez-vous professionnels (INSEE, recensement 2023, consulté le 3 septembre 2026). Pour un propriétaire, cela signifie un calendrier réparti sur l'année au lieu d'un seul pic estival."
  },
  "data": {
-  "prix_nuitee": "75 à 155 €",
-  "revenu_mensuel": "1 600 à 3 700 €",
-  "taux_occupation": "70 à 80 %",
+  "prix_nuitee": "70 à 115 €",
+  "revenu_mensuel": "1 300 à 2 400 €",
+  "taux_occupation": "60 à 70 %",
+  "occupation_estimee": true,
   "prix_m2": "5 407 €/m²",
   "prix_m2_source": {
    "editeur": "Figaro Immobilier",
@@ -26,9 +27,9 @@
    "date": "1er août 2026",
    "url": "https://immobilier.lefigaro.fr/prix-immobilier/montreuil/ville-93048"
   },
-  "source": "Fourchettes observées par Coolok sur les logements entiers de la commune : données de marché AirDNA croisées avec les plateformes de réservation, extraction du 9 juillet 2026. Estimations indicatives, hors charges et commission."
+  "source": "Estimation Coolok pour un logement entier : prix affichés sur Airbnb pour sept nuits en janvier, avril et juin 2027, relevés le 13 décembre 2026 sur 66 annonces de la commune (moitié centrale des prix, ménage compris, taxe de séjour déduite), avec une hypothèse de 60 à 70 % de nuits louées. Un logement de deux chambres ou plus s'affiche le plus souvent au-dessus. Chiffres indicatifs, hors charges et commission."
  },
- "dataIntro": "Coolok exploite votre meublé de tourisme à Montreuil (93) depuis Joinville-le-Pont, pour une commission unique de 20 % HT tout compris, payée au résultat. Les logements entiers de la commune se louent de 75 à 155 € la nuit, avec un taux d'occupation observé de 70 à 80 %, soit 1 600 à 3 700 € par mois. Note Google 4,8 sur 5 pour 22 avis au 11 octobre 2026, audit chiffré sous 48 h.",
+ "dataIntro": "Coolok exploite votre meublé de tourisme à Montreuil (93) depuis Joinville-le-Pont, pour une commission unique de 20 % HT tout compris, payée au résultat. Les logements entiers de la commune s'affichent de 70 à 115 € la nuit, soit 1 300 à 2 400 € par mois avec 60 à 70 % de nuits louées. Note Google 4,8 sur 5 pour 22 avis au 11 octobre 2026, audit chiffré sous 48 h.",
  "linkText": "Hôpital, salons et bureaux, la semaine",
  "sections": [
   {
@@ -170,7 +171,7 @@
  "faq": [
   {
    "q": "Combien rapporte une location courte durée à Montreuil ?",
-   "a": "Notre fiche de marché situe la nuitée entre 75 et 155 € et le revenu mensuel entre 1 600 et 3 700 €, pour un taux d'occupation de 70 à 80 % (extraction du 9 juillet 2026, source AirDNA croisée plateformes). Ces bornes couvrent du studio au trois pièces : l'audit chiffré que nous rendons sous 48 heures resserre la fourchette sur votre bien réel."
+   "a": "Nous estimons la nuitée entre 70 et 115 € et le revenu mensuel entre 1 300 et 2 400 €, avec 60 à 70 % de nuits louées (relevé Airbnb du 13 décembre 2026). Ces bornes couvrent du studio au trois pièces : l'audit chiffré que nous rendons sous 48 heures resserre la fourchette sur votre bien réel."
   },
   {
    "q": "Faut-il une autorisation pour louer en courte durée à Montreuil ?",

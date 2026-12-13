@@ -64,11 +64,11 @@ Voici le déplacement que nous constatons sur le terrain : la demande ne s'arrê
 | Secteur | Prix moyen affiché/nuit | Prix au m² | La règle du jeu |
 |---|---|---|---|
 | Paris intra-muros | ~190 € (séjour en septembre 2026) | 10 726 € | 90 jours (résidence principale) ou compensation (dédié) |
-| [Vincennes](/conciergerie-airbnb-vincennes) | 100 à 200 € | 8 874 € | Autorisation sans compensation pour les deux premiers biens d'un particulier, résidence principale limitée à 90 jours |
+| [Vincennes](/conciergerie-airbnb-vincennes) | 105 à 150 € | 8 874 € | Autorisation sans compensation pour les deux premiers biens d'un particulier, résidence principale limitée à 90 jours |
 | [Joinville-le-Pont](/conciergerie-airbnb-joinville-le-pont) | 75 à 150 € | 7 264 € | Autorisation sans compensation |
 | [Serris (Val d'Europe)](/conciergerie-airbnb-serris) | 80 à 170 € | 4 453 € | Autorisation Val d'Europe Agglomération, sans compensation pour les particuliers |
 
-*Fourchettes publiées sur nos pages villes (relevé AirDNA croisé) ; Paris : relevé Airbnb du 23/07/2026. Prix au m² : prix médians tous biens Figaro Immobilier au 1er août 2026 (Joinville-le-Pont : 1er juillet 2026, valeur publiée sur sa page). Réglementation à vérifier en mairie à la date du projet.*
+*Fourchettes publiées sur nos pages villes (Vincennes : prix affichés sur Airbnb, relevés le 13 décembre 2026 ; Joinville-le-Pont et Serris : relevé AirDNA croisé du 9 juillet 2026) ; Paris : relevé Airbnb du 23/07/2026. Prix au m² : prix médians tous biens Figaro Immobilier au 1er août 2026 (Joinville-le-Pont : 1er juillet 2026, valeur publiée sur sa page). Réglementation à vérifier en mairie à la date du projet.*
 
 La lecture est limpide : de Vincennes au Val d'Europe, sur la même ligne A du RER et pour le même bassin de voyageurs, le m² coûte de 17 à 58 % de moins qu'à Paris et la règle est praticable. C'est exactement la logique que suivent les propriétaires que nous accompagnons : capter la demande parisienne, sans le rationnement parisien.
 
@@ -121,7 +121,7 @@ Dans les communes à autorisation simple, sans compensation pour un particulier 
 - [Décret n° 2026-197 du 19 mars 2026 portant création du traitement « API meublés »](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053703549), Légifrance.
 - [API meublés, liste des communes demandant les données d'activité](https://apimeubles.finances.gouv.fr/communes-list), Paris comprise (consultée le 26 septembre 2026).
 - [Guide pratique 2025 de la réglementation des meublés de tourisme](https://www.ecologie.gouv.fr/sites/default/files/documents/25113_GuidePratique2025MeubleTourisme.pdf), ministère de la Transition écologique (septembre 2025).
-- Relevé Airbnb du 23 juillet 2026 (14 logements entiers Paris intra-muros, 7 nuits du 14 au 21 septembre 2026, frais inclus) ; données villes coolok.co (relevé AirDNA croisé).
+- Relevé Airbnb du 23 juillet 2026 (14 logements entiers Paris intra-muros, 7 nuits du 14 au 21 septembre 2026, frais inclus) ; données villes coolok.co, avec leur source et leur date sur chaque page.
 
 ---
 

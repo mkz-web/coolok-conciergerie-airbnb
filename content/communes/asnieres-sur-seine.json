@@ -16,9 +16,10 @@
   "lead": "Depuis la gare d'Asnières, Paris-Saint-Lazare est à cinq minutes et La Défense à cinq minutes également, avec jusqu'à 24 trains par heure aux heures de pointe (données SNCF relevées le 3 septembre 2026). Votre voyageur ne réserve pas pour la commune : il réserve pour ce qui se trouve à cinq minutes."
  },
  "data": {
-  "prix_nuitee": "80 à 165 €",
-  "revenu_mensuel": "1 700 à 4 000 €",
-  "taux_occupation": "72 à 82 %",
+  "prix_nuitee": "80 à 120 €",
+  "revenu_mensuel": "1 400 à 2 500 €",
+  "taux_occupation": "60 à 70 %",
+  "occupation_estimee": true,
   "prix_m2": "6 478 €/m²",
   "prix_m2_source": {
    "editeur": "Figaro Immobilier",
@@ -26,9 +27,9 @@
    "date": "1er août 2026",
    "url": "https://immobilier.lefigaro.fr/prix-immobilier/asnieres-sur-seine/ville-92004"
   },
-  "source": "Fourchettes observées par Coolok sur les logements entiers de la commune : données de marché AirDNA croisées avec les plateformes de réservation, extraction du 9 juillet 2026. Estimations indicatives, hors charges et commission."
+  "source": "Estimation Coolok pour un logement entier : prix affichés sur Airbnb pour sept nuits en janvier, avril et juin 2027, relevés le 13 décembre 2026 sur 52 annonces de la commune (moitié centrale des prix, ménage compris, taxe de séjour déduite), avec une hypothèse de 60 à 70 % de nuits louées. Chiffres indicatifs, hors charges et commission."
  },
- "dataIntro": "Coolok exploite votre meublé de tourisme à Asnières-sur-Seine (92) depuis Joinville-le-Pont, pour une commission unique de 20 % HT tout compris, payée au résultat. Les logements entiers de la commune se louent de 80 à 165 € la nuit, avec un taux d'occupation observé de 72 à 82 %, soit 1 700 à 4 000 € par mois. Note Google 4,8 sur 5 pour 22 avis au 11 octobre 2026, audit chiffré sous 48 h.",
+ "dataIntro": "Coolok exploite votre meublé de tourisme à Asnières-sur-Seine (92) depuis Joinville-le-Pont, pour une commission unique de 20 % HT tout compris, payée au résultat. Les logements entiers de la commune s'affichent de 80 à 120 € la nuit, soit 1 400 à 2 500 € par mois avec 60 à 70 % de nuits louées. Note Google 4,8 sur 5 pour 22 avis au 11 octobre 2026, audit chiffré sous 48 h.",
  "linkText": "Cinq minutes de Saint-Lazare et La Défense",
  "sections": [
   {
@@ -170,7 +171,7 @@
  "faq": [
   {
    "q": "Combien rapporte un appartement en courte durée à Asnières-sur-Seine ?",
-   "a": "Notre fiche de marché retient une nuitée de 80 à 165 €, un revenu mensuel de 1 700 à 4 000 € et une occupation de 72 à 82 % (chiffres du 9 juillet 2026, AirDNA recoupé avec les plateformes). Sur un marché de desserte, le résultat dépend surtout du nombre de nuits vendues en semaine : l'audit chiffré que nous remettons sous 48 heures le pose noir sur blanc."
+   "a": "Nous retenons une nuitée de 80 à 120 € et un revenu mensuel de 1 400 à 2 500 €, avec 60 à 70 % de nuits louées (relevé Airbnb du 13 décembre 2026). Sur un marché de desserte, le résultat dépend surtout du nombre de nuits vendues en semaine : l'audit chiffré que nous remettons sous 48 heures le pose noir sur blanc."
   },
   {
    "q": "Faut-il une autorisation pour louer en courte durée à Asnières-sur-Seine ?",

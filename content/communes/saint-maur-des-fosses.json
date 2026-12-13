@@ -16,9 +16,10 @@
   "lead": "Saint-Maur-des-Fossés compte 76 572 habitants et seulement trois hôtels pour les héberger (INSEE, recensement 2023 et parc hôtelier au 1er janvier 2026). Un meublé dans la boucle ne se bat donc pas contre l'hôtellerie : il répond à une demande que presque personne ne sert ici."
  },
  "data": {
-  "prix_nuitee": "85 à 175 €",
-  "revenu_mensuel": "1 700 à 3 900 €",
-  "taux_occupation": "65 à 75 %",
+  "prix_nuitee": "70 à 125 €",
+  "revenu_mensuel": "1 300 à 2 600 €",
+  "taux_occupation": "60 à 70 %",
+  "occupation_estimee": true,
   "prix_m2": "6 509 €/m²",
   "prix_m2_source": {
    "editeur": "Figaro Immobilier",
@@ -26,16 +27,16 @@
    "date": "1er juillet 2026",
    "url": "https://immobilier.lefigaro.fr/prix-immobilier/saint-maur-des-fosses/ville-94068"
   },
-  "source": "Fourchettes observées par Coolok sur les logements entiers de la commune : données de marché AirDNA croisées avec les plateformes de réservation, extraction du 9 juillet 2026. Estimations indicatives, hors charges et commission."
+  "source": "Estimation Coolok pour un logement entier : prix affichés sur Airbnb pour sept nuits en janvier, avril et juin 2027, relevés le 13 décembre 2026 sur 53 annonces de la commune (moitié centrale des prix, ménage compris, taxe de séjour déduite), avec une hypothèse de 60 à 70 % de nuits louées. Un logement de deux chambres ou plus s'affiche le plus souvent au-dessus. Chiffres indicatifs, hors charges et commission."
  },
- "dataIntro": "Coolok exploite votre meublé de tourisme à Saint-Maur-des-Fossés (94) depuis Joinville-le-Pont, pour une commission unique de 20 % HT tout compris, payée au résultat. Les logements entiers de la commune se louent de 85 à 175 € la nuit, avec un taux d'occupation observé de 65 à 75 %, soit 1 700 à 3 900 € par mois. Note Google 4,8 sur 5 pour 22 avis au 11 octobre 2026, audit chiffré sous 48 h.",
+ "dataIntro": "Coolok exploite votre meublé de tourisme à Saint-Maur-des-Fossés (94) depuis Joinville-le-Pont, pour une commission unique de 20 % HT tout compris, payée au résultat. Les logements entiers de la commune s'affichent de 70 à 125 € la nuit, soit 1 300 à 2 600 € par mois avec 60 à 70 % de nuits louées. Note Google 4,8 sur 5 pour 22 avis au 11 octobre 2026, audit chiffré sous 48 h.",
  "linkText": "Maisons de la boucle, séjours longs",
  "sections": [
   {
    "type": "rich",
    "bg": "white",
    "h2": "Ce qui fait tourner un logement dans la boucle",
-   "md": "La plus peuplée des douze communes du Val-de-Marne que nous suivons est aussi l'une des moins équipées en hébergement : 3 hôtels et 104 chambres au 1er janvier 2026, soit 1,4 chambre pour mille habitants (INSEE). Le bâti explique le reste : 33 % de maisons et 61,7 % de ménages propriétaires (INSEE, recensement 2023). Quatre gares du RER A desservent le territoire, avec Châtelet-Les Halles atteint en 18 minutes depuis Saint-Maur-Créteil et un train toutes les 5 minutes en heure de pointe (Ville de Saint-Maur, rapport de présentation du PLU).\n\nCe contexte fabrique une clientèle particulière : des gens qui restent. Une famille qui vend, achète, fait des travaux ou arrive en mutation ne cherche pas deux nuits, elle cherche trois semaines. Votre calcul change du tout au tout : moins de rotations, moins de ménages facturés, un prix par nuit plus modeste mais un calendrier moins troué. Les repères de marché dont nous disposons situent la nuitée entre 85 et 175 euros pour une occupation de 65 à 75 % (données AirDNA croisées, relevé du 9 juillet 2026).\n\nEn exploitation, deux points méritent votre attention. Les prix vont de 4 972 euros le mètre carré à La Pie à 6 575 aux Mûriers (Figaro Immobilier, estimations au 1er juillet 2026) : deux biens de surface identique ne se positionnent pas de la même façon. Et le chantier de la ligne 15 Sud, dont l'ouverture est annoncée pour l'automne 2027 (Société des grands projets, 25 juin 2026), alimente déjà lui-même une demande de logement temporaire."
+   "md": "La plus peuplée des douze communes du Val-de-Marne que nous suivons est aussi l'une des moins équipées en hébergement : 3 hôtels et 104 chambres au 1er janvier 2026, soit 1,4 chambre pour mille habitants (INSEE). Le bâti explique le reste : 33 % de maisons et 61,7 % de ménages propriétaires (INSEE, recensement 2023). Quatre gares du RER A desservent le territoire, avec Châtelet-Les Halles atteint en 18 minutes depuis Saint-Maur-Créteil et un train toutes les 5 minutes en heure de pointe (Ville de Saint-Maur, rapport de présentation du PLU).\n\nCe contexte fabrique une clientèle particulière : des gens qui restent. Une famille qui vend, achète, fait des travaux ou arrive en mutation ne cherche pas deux nuits, elle cherche trois semaines. Votre calcul change du tout au tout : moins de rotations, moins de ménages facturés, un prix par nuit plus modeste mais un calendrier moins troué. Les logements entiers s'y affichent de 70 à 125 € la nuit (relevé Airbnb du 13 décembre 2026).\n\nEn exploitation, deux points méritent votre attention. Les prix vont de 4 972 euros le mètre carré à La Pie à 6 575 aux Mûriers (Figaro Immobilier, estimations au 1er juillet 2026) : deux biens de surface identique ne se positionnent pas de la même façon. Et le chantier de la ligne 15 Sud, dont l'ouverture est annoncée pour l'automne 2027 (Société des grands projets, 25 juin 2026), alimente déjà lui-même une demande de logement temporaire."
   },
   {
    "type": "table",
@@ -170,7 +171,7 @@
  "faq": [
   {
    "q": "Combien peut rapporter une maison en location courte durée à Saint-Maur-des-Fossés ?",
-   "a": "Les repères de marché dont nous disposons situent la nuitée entre 85 et 175 euros pour un taux d'occupation de 65 à 75 % (données AirDNA croisées, relevé du 9 juillet 2026). La fourchette est large parce que l'écart de prix entre les quartiers est réel. Nous ne donnons pas de chiffre avant d'avoir vu le bien : l'audit chiffré vous parvient sous 48 heures."
+   "a": "Les logements entiers s'affichent de 70 à 125 € la nuit, soit 1 300 à 2 600 € par mois avec 60 à 70 % de nuits louées (relevé Airbnb du 13 décembre 2026). La fourchette est large parce que l'écart de prix entre les quartiers est réel. Nous ne donnons pas de chiffre pour votre logement avant de l'avoir vu : l'audit chiffré vous parvient sous 48 heures."
   },
   {
    "q": "Faut-il une autorisation pour louer en courte durée à Saint-Maur-des-Fossés ?",

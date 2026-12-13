@@ -24,7 +24,7 @@
    "intro": "Un audit qui ne dit pas d'où il tire ses données ne vaut rien. Voici les nôtres.",
    "cols": 3,
    "items": [
-    { "icon": "chart", "title": "Données de marché par commune", "text": "Fourchettes de prix par nuit, taux d'occupation et revenus mensuels observés sur les logements entiers de 25 communes : données AirDNA croisées avec les plateformes, mise à jour de juillet 2026." },
+    { "icon": "chart", "title": "Données de marché par commune", "text": "Fourchettes de prix par nuit et de revenu mensuel pour les logements entiers de 25 communes : prix affichés sur Airbnb relevés le 13 décembre 2026 pour onze d'entre elles, données AirDNA croisées de juillet 2026 pour les autres." },
     { "icon": "target", "title": "Contrôle sur les plateformes", "text": "Nous recoupons ces fourchettes avec les prix réellement affichés sur Airbnb. Exemple relevé le 3 septembre 2026 pour sept nuits en octobre : 125 € par nuit à Serris, 112 € à Vincennes, 79 € à Fontainebleau, frais inclus." },
     { "icon": "users", "title": "Puis le fondateur regarde votre bien", "text": "Les fourchettes publiées sur chaque page commune donnent un ordre de grandeur. L'audit chiffré tient compte de votre logement, de sa capacité, de vos dates d'usage personnel et de la réglementation de votre commune." }
    ]
@@ -54,7 +54,7 @@
  ],
  "faq": [
   { "q": "L'audit chiffré est-il vraiment gratuit ?", "a": "Oui. Nous ne demandons ni carte bancaire ni engagement, et vous n'entrerez pas dans une séquence de démarchage : Thierry vous rappelle une fois, avec des chiffres." },
-  { "q": "Faut-il donner l'adresse exacte de mon bien ?", "a": "Oui : l'audit porte sur votre logement, pas sur la commune en général. Thierry a besoin de l'adresse complète, du nombre de chambres et du nombre de salles de bain. Pour un premier ordre de grandeur sans adresse, chaque page commune du site affiche la fourchette de revenus observée." },
+  { "q": "Faut-il donner l'adresse exacte de mon bien ?", "a": "Oui : l'audit porte sur votre logement, pas sur la commune en général. Thierry a besoin de l'adresse complète, du nombre de chambres et du nombre de salles de bain. Pour un premier ordre de grandeur sans adresse, chaque page commune du site affiche la fourchette de revenus estimée." },
   { "q": "Combien rapporte un T2 en location courte durée en Île-de-France ?", "a": "Cela dépend fortement de la commune. Sur les prix de liste relevés le 3 septembre 2026 pour sept nuits en octobre, la médiane des logements entiers, toutes tailles confondues, s'affichait à 125 € par nuit à Serris, 116 € à Versailles, 112 € à Vincennes et 81 € à Melun, frais inclus. Chaque page commune donne la fourchette de revenus mensuels correspondante, et l'audit la précise pour votre logement." },
   { "q": "Vos chiffres tiennent-ils compte de la réglementation ?", "a": "Oui : avant de chiffrer, Thierry vérifie le régime de votre commune, parce qu'un plafond de nuits ou une autorisation de changement d'usage change complètement le calcul. Notre guide sur la [loi Le Meur](/blog/loi-le-meur) détaille le cadre national." },
   { "q": "Que se passe-t-il si ma commune n'est pas dans la liste ?", "a": "Choisissez « Autre commune d'Île-de-France » et précisez son nom : nous n'avons pas publié de fourchette pour toutes les communes, mais Thierry fait l'audit de la même façon, sous 48 h ouvrées." }

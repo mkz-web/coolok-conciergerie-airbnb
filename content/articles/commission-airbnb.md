@@ -91,7 +91,7 @@ Une commission ne se juge pas sans le nombre de nuits que la mairie vous laisse 
 | Nuits à louer pour retrouver le même reste qu'avant | 107 | 141 |
 | Commission d'Airbnb sur le ménage dans l'année (50 € par séjour) | 279 € (hypothèse : 30 séjours de 3 nuits) | 549 € (hypothèse : 59 séjours de 2 nuits) |
 
-Calcul Coolok, novembre 2026, arrondi à l'euro. Ces deux prix sont le bas des fourchettes publiées pour chaque commune (estimations issues d'un relevé AirDNA croisé du 9 juillet 2026), sans être un plancher, et le plafond atteint est un maximum : aucune de ces lignes n'est un revenu mesuré.
+Calcul Coolok, novembre 2026, arrondi à l'euro. Ces deux prix sont des hypothèses de travail, proches du bas des fourchettes publiées pour chaque commune, sans être un plancher, et le plafond atteint est un maximum : aucune de ces lignes n'est un revenu mesuré.
 
 **À Vincennes, il faudrait 107 nuits pour retrouver ce que 90 nuits rapportaient.** La Ville vous en donne 90. Au plafond, le volume ne rattrape plus un prix oublié : il ne compense que si vous vendiez moins de 76 nuits par an. Si le logement n'est pas votre résidence principale, il n'y a pas de limite de jours, mais il vous faut l'autorisation de changement d'usage demandée en mairie, l'accord formel du syndic, un immeuble qui ne dépasse pas 30 % de locations de courte durée et une compensation : dès le premier bien pour une société ; pour un particulier, la page de la Ville écrit « à partir du 3e bien », puis plus bas que la résidence secondaire doit « obligatoirement » la respecter. Faites-le préciser en mairie. La page [conciergerie Airbnb à Vincennes](/conciergerie-airbnb-vincennes) détaille ce dossier et ce que je vérifie sur votre immeuble.
 
@@ -171,7 +171,7 @@ Sur les pages de 17 conciergeries relevées le 4 novembre 2026, par une commis
 - [Impôt sur le revenu : revenus d'une location meublée](https://www.service-public.gouv.fr/particuliers/vosdroits/F32744), fiche F32744, service-public.gouv.fr, vérifiée le 15 avril 2026, consultée le 5 novembre 2026
 - [About the pay-per-booking model](https://help.vrbo.com/articles/How-is-the-booking-fee-calculated?locale=fr_FR), aide Abritel, page en anglais, consultée le 5 novembre 2026
 - Relevé Airbnb de MKZ Consulting pour Coolok, 5 novembre 2026 : logements entiers, 7 nuits du 11 au 18 janvier 2027, 2 adultes, prix indiqués taxes et frais inclus, une page de résultats par commune. Vincennes : 24 annonces lues, 16 appartements que la carte situe dans la commune retenus (ce libellé peut varier d'une lecture à l'autre). Bussy-Saint-Georges : 24 annonces lues, 24 appartements retenus
-- Fourchettes de prix, taxe de séjour et prix au m² publiés sur les pages Vincennes et Bussy-Saint-Georges de coolok.co (estimations issues d'un relevé AirDNA croisé du 9 juillet 2026 ; Figaro Immobilier au 1er août 2026 ; taxe de séjour relevée le 3 septembre 2026)
+- Fourchettes de prix, taxe de séjour et prix au m² publiés sur les pages Vincennes et Bussy-Saint-Georges de coolok.co (Vincennes : prix affichés sur Airbnb, relevés le 13 décembre 2026 ; Bussy-Saint-Georges : relevé AirDNA croisé du 9 juillet 2026 ; Figaro Immobilier au 1er août 2026 ; taxe de séjour relevée le 3 septembre 2026)
 - Relevé de 17 conciergeries actives en France, MKZ Consulting pour Coolok, 4 novembre 2026
 - Tarif Coolok, 20 % HT des revenus encaissés, après frais des plateformes et hors taxe de séjour, coolok.co/tarifs, consulté le 5 novembre 2026
 - Forfait de ménage de 50 € par séjour : hypothèse de la méthode Coolok, non mesurée dans cet article

@@ -19,6 +19,7 @@ const { esc, stripTags, wordCount, slugify, truncate } = require('./lib/html');
 const md = require('./lib/md');
 const schema = require('./lib/schema');
 const chat = require('./lib/chat');
+const agents = require('./lib/agents');
 const layout = require('./templates/layout');
 const blocks = require('./templates/blocks');
 const pages = require('./templates/pages');
@@ -430,6 +431,7 @@ const data = { communes, departements, zones, articles, pages: pagesByUrl };
     c.insee = l[1]; c.codesPostaux = l[2];
   }
   const brut = Buffer.from(JSON.stringify(liste.communes));
+  site.listeCommunes = liste.communes;
   site.assets.communes = `/assets/communes.${hash8(brut)}.json`;
   fs.writeFileSync(path.join(OUT, site.assets.communes), brut);
 }
@@ -669,7 +671,7 @@ const geoLines = departements.map((d) => {
   const zs = zones.filter((z) => z.dept === d.code);
   return `- [${d.name} (${d.code})](${schema.abs(site, d.url)})${zs.length ? ' · ' + zs.map((z) => `[${z.name}](${schema.abs(site, z.url)})`).join(', ') : ''}${cs.length ? ' : ' + cs.map((c) => `[${c.name}](${schema.abs(site, c.url)})`).join(', ') : ''}`;
 });
-const llms = `# ${site.org.name}\n\n> ${L.intro}\n\n${L.zonesIntro}\n\n## Pages clés\n${L.keyPages.map((u) => pagesByUrl[u]).filter(Boolean).map((p) => line(p, p.llmsLine || p.description)).join('\n')}\n\n## Zones d'intervention\n- [Île-de-France (hub)](${schema.abs(site, HUB)})\n${geoLines.join('\n')}\n\n## Guides location courte durée\n${articles.map((a) => line(a, a.llmsLine || a.description)).join('\n')}\n- [Tous les guides](${schema.abs(site, '/blog')})\n\n## Données citables\n- [Texte intégral et données par commune (llms-full.txt)](${site.baseUrl}/llms-full.txt) : ${L.fullLine}\n\n## Contact\n- Email : ${site.org.email} · Téléphone : ${site.org.telephoneDisplay} · [Formulaire](${schema.abs(site, '/contact')}) · [Simulateur](${schema.abs(site, '/simulateur-locatif')})\n- Mentions : ${site.org.legalName}, SIREN ${site.org.siren}, ${site.org.address.street}, ${site.org.address.postalCode} ${site.org.address.locality}. Licence des données : ${L.licence}\n`;
+const llms = `# ${site.org.name}\n\n> ${L.intro}\n\n${L.zonesIntro}\n\n## Pages clés\n${L.keyPages.map((u) => pagesByUrl[u]).filter(Boolean).map((p) => line(p, p.llmsLine || p.description)).join('\n')}\n\n## Zones d'intervention\n- [Île-de-France (hub)](${schema.abs(site, HUB)})\n${geoLines.join('\n')}\n\n## Guides location courte durée\n${articles.map((a) => line(a, a.llmsLine || a.description)).join('\n')}\n- [Tous les guides](${schema.abs(site, '/blog')})\n\n## Données citables\n- [Texte intégral et données par commune (llms-full.txt)](${site.baseUrl}/llms-full.txt) : ${L.fullLine}\n- Adresse ${site.baseUrl}/mcp : ${L.connecteur}\n\n## Contact\n- Email : ${site.org.email} · Téléphone : ${site.org.telephoneDisplay} · [Formulaire](${schema.abs(site, '/contact')}) · [Simulateur](${schema.abs(site, '/simulateur-locatif')})\n- Mentions : ${site.org.legalName}, SIREN ${site.org.siren}, ${site.org.address.street}, ${site.org.address.postalCode} ${site.org.address.locality}. Licence des données : ${L.licence}\n`;
 fs.writeFileSync(path.join(OUT, 'llms.txt'), llms);
 const order = { home: 0, service: 1, tarifs: 2, simulateur: 3, equipe: 4, logements: 5, hub: 6, zone: 7, departement: 8, commune: 9, 'blog-index': 10, article: 11 };
 llmsFull.sort((a, b) => (order[a.type] || 50) - (order[b.type] || 50) || a.url.localeCompare(b.url));
@@ -722,6 +724,25 @@ if (CHAT) {
   fs.writeFileSync(path.join(OUT, '_chat', 'index.json'), brut);
   console.log(`  assistant : ${index.blocs.length} blocs, ${Object.keys(index.termes).length} termes, ${(brut.length / 1024).toFixed(0)} Ko ; fiche de connaissances ${(connaissances.length / 1024).toFixed(0)} Ko (environ ${Math.round(connaissances.length / 2200)} k jetons, à 2,2 caractères par jeton mesurés) ; détail de ${details.length} pages géographiques, ${(details.reduce((s, d) => s + d.texte.length, 0) / 1024).toFixed(0)} Ko`);
 }
+
+// Outils pour agents IA (13/12/2026) : données lues par le serveur MCP (/mcp du Worker) et par WebMCP, modules du
+// navigateur, annonce /.well-known/ard.json. Une règle manquante ou une annonce hors format arrête le build.
+agents.controlerJetons(site, err, warn);
+try {
+  const dossier = path.join(OUT, 'agents');
+  ensureDir(dossier);
+  const donnees = JSON.stringify(agents.construireDonnees({ site, communes, departements, articles, tarifs: pagesByUrl['/tarifs'], listeCommunes: site.listeCommunes }));
+  fs.writeFileSync(path.join(dossier, 'donnees.json'), donnees);
+  for (const f of ['catalogue.mjs', 'outils.mjs', 'webmcp.mjs']) fs.copyFileSync(path.join(ROOT, 'worker', 'agents', f), path.join(dossier, f));
+  require('child_process').execFileSync(process.execPath, [path.join(ROOT, 'lib', 'generer-ard.mjs'), OUT], { stdio: ['ignore', 'ignore', 'pipe'] });
+  // Les adresses contiennent des mots sans accent (/blog/declaration-meuble-de-tourisme) : elles sortent du contrôle.
+  const textes = [['/agents/donnees.json', donnees], ['worker/agents/catalogue.mjs', fs.readFileSync(path.join(ROOT, 'worker', 'agents', 'catalogue.mjs'), 'utf8')], ['worker/agents/outils.mjs', fs.readFileSync(path.join(ROOT, 'worker', 'agents', 'outils.mjs'), 'utf8').split('const MOTS_VIDES')[0]]];
+  for (const [ou, brut] of textes) {
+    const t = brut.replace(/https?:[^\s"',)]+|"\/[a-z0-9/-]+"/g, '').replace(/proches: \[[\s\S]*?\],|motsCommuns: \[[^\]]*\],/g, '');
+    for (const r of FORBIDDEN.filter((x) => !x.warn)) { const m = t.match(r.re); if (m) err(ou, `${r.why} : « ${t.slice(Math.max(0, m.index - 40), m.index + 40).replace(/\s+/g, ' ')} »`); }
+  }
+  console.log(`  agents IA : ${JSON.parse(donnees).fiches.length} fiches de règles, ${(donnees.length / 1024).toFixed(0)} Ko`);
+} catch (e) { err('outils pour agents IA', String((e.stderr && e.stderr.toString().trim()) || e.message)); }
 
 // _headers et _redirects
 fs.writeFileSync(path.join(OUT, '_headers'), `/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n`);

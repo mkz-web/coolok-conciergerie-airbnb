@@ -2,7 +2,8 @@
  * Worker Cloudflare du site Coolok (assets statiques + API des formulaires).
  * Déployé par deploy.js avec le dossier dist/ en assets statiques (binding ASSETS).
  * Dépendances : aucune. Secrets optionnels : SOFTR_API_KEY, SOFTR_DB, SOFTR_TABLE, LEAD_WEBHOOK, ANTHROPIC_API_KEY (assistant).
- * Bindings optionnels : CHAT_LIMITE, LEAD_LIMITE, ETAPE_LIMITE et ADRESSE_LIMITE (limitation de débit, posés par deploy.js).
+ * Bindings optionnels : CHAT_LIMITE, LEAD_LIMITE, ETAPE_LIMITE, ADRESSE_LIMITE et MCP_LIMITE (limitation de débit, posés par deploy.js).
+ * Outils pour agents IA (serveur MCP /mcp, sa carte) : modules de worker/agents/, envoyés avec ce fichier par deploy.js.
  * Tâche planifiée (scheduled) : purge du journal des conversations de l'assistant, table Softr « Conversations assistant ».
  * Hôte technique (*.workers.dev, *.pages.dev) : jamais indexable (X-Robots-Tag + robots.txt fermé).
  * Sous-domaine de campagne (CAMPAGNES) : une page d'atterrissage à sa racine, jamais indexable (X-Robots-Tag).
@@ -912,6 +913,69 @@ async function handleChat(request, env, url, dev, ctx) {
   return json(Object.assign({ ok: true, reponse: texte, sources }, mesure(Object.assign({ vocabulaire }, usage))));
 }
 
+// Serveur MCP public du site (13/12/2026) : les outils en lecture seule de worker/agents/, sans compte ni session.
+// Les réponses viennent de /agents/donnees.json (build), lu par le binding ASSETS : aucun appel sortant, rien de payant.
+// Le journal ne porte que le nom de l'outil, sa durée et le pays, jamais ce qui a été demandé.
+// Modules chargés à la demande : les bancs d'essai des autres routes importent ce fichier seul.
+const MAX_CORPS_MCP = 16 * 1024;
+const SORTIE_MCP = 6000; // la plus longue fiche tient entière ; le navigateur, lui, reçoit 1 500 caractères au plus
+const ENTETES_MCP = { 'content-type': 'application/json', 'cache-control': 'no-store', 'access-control-allow-origin': '*', 'x-content-type-options': 'nosniff', 'x-robots-tag': 'noindex' };
+const erreurMcp = (code, message, statut, extra) => new Response(JSON.stringify({ jsonrpc: '2.0', id: null, error: { code, message } }), { status: statut, headers: Object.assign({}, ENTETES_MCP, extra) });
+
+async function handleMcp(request, env, url) {
+  const [{ servirMcp }, C, { appelerOutil }] = await Promise.all([import('./agents/protocole.mjs'), import('./agents/catalogue.mjs'), import('./agents/outils.mjs')]);
+  let demande = request;
+  if (request.method === 'POST') {
+    // Débit par adresse IP, large : Claude et ChatGPT appellent depuis les adresses partagées de leur hébergeur.
+    if (env.MCP_LIMITE) {
+      const { success } = await env.MCP_LIMITE.limit({ key: 'mcp:' + (request.headers.get('cf-connecting-ip') || 'inconnue') });
+      if (!success) return erreurMcp(-32000, 'Trop de demandes : patientez une minute', 429, { 'retry-after': '60' });
+    }
+    let octets;
+    try { octets = await lireOctets(request, MAX_CORPS_MCP); } catch (e) {
+      if (e.trop) return erreurMcp(-32600, 'Demande trop longue', 413);
+      return erreurMcp(-32700, 'Demande illisible', 400);
+    }
+    demande = new Request(request.url, { method: 'POST', headers: request.headers, body: octets });
+  }
+  const acces = {
+    max: SORTIE_MCP,
+    async lire(chemin) {
+      const r = await env.ASSETS.fetch(new Request(url.origin + chemin));
+      if (!r.ok) throw new Error('lecture ' + r.status);
+      return r.text();
+    },
+  };
+  return withHeaders(await servirMcp(demande, {
+    adresse: C.ADRESSE_MCP, serveur: C.SERVEUR, consignes: C.CONSIGNES, outils: C.OUTILS, actuelles: C.VERSIONS_ACTUELLES, anciennes: C.VERSIONS_ANCIENNES,
+    appeler: async (nom, entree) => {
+      const debut = Date.now();
+      const r = await appelerOutil(nom, entree, acces);
+      console.log(JSON.stringify({ event: 'mcp', outil: nom, erreur: r.erreur, ms: Date.now() - debut, pays: request.headers.get('cf-ipcountry') || '' }));
+      return r;
+    },
+  }));
+}
+
+// Carte du serveur MCP (modelcontextprotocol/ext-server-card) : son propre type de contenu, lisible de toute origine, ETag.
+async function handleCarteMcp(request) {
+  const { CARTE } = await import('./agents/catalogue.mjs');
+  const entetes = {
+    'content-type': 'application/mcp-server-card+json', 'cache-control': 'public, max-age=3600', 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET',
+    'access-control-allow-headers': 'Content-Type, If-None-Match', 'access-control-expose-headers': 'ETag', 'x-content-type-options': 'nosniff', 'x-robots-tag': 'noindex',
+  };
+  if (request.method === 'OPTIONS') return withHeaders(new Response(null, { status: 204, headers: entetes }));
+  if (request.method !== 'GET' && request.method !== 'HEAD') return withHeaders(new Response(null, { status: 405, headers: Object.assign({ allow: 'GET, HEAD, OPTIONS' }, entetes) }));
+  const corps = JSON.stringify(CARTE, null, 2);
+  const empreinte = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(corps));
+  const etag = '"' + [...new Uint8Array(empreinte)].slice(0, 8).map((o) => o.toString(16).padStart(2, '0')).join('') + '"';
+  entetes.etag = etag;
+  // Cloudflare affaiblit l'ETag quand il compresse : « W/"…" » désigne la même carte.
+  const connu = (request.headers.get('if-none-match') || '').split(',').map((v) => v.trim().replace(/^W\//, ''));
+  if (connu.includes(etag) || connu.includes('*')) return withHeaders(new Response(null, { status: 304, headers: entetes }));
+  return withHeaders(new Response(request.method === 'HEAD' ? null : corps, { headers: entetes }));
+}
+
 export default {
   // Purges planifiées par deploy.js sur le Worker de production : à la 47e minute les étapes de la page de campagne,
   // à toute autre heure (la 17e) le journal des conversations.
@@ -965,6 +1029,9 @@ export default {
     // (09/12/2026), toute page sur les hôtes techniques pour la recette.
     if (path === '/api/etape' && dev) return handleEtape(request, env, url, ctx);
     if (path === '/api/etape' && host === 'www.coolok.co') return handleEtape(request, env, url, ctx, PAGES_ETAPES_SITE);
+    // Outils pour agents IA (13/12/2026) : serveur MCP public, sa carte, les modules du navigateur et l'annonce ard.json.
+    if (path === '/mcp') return handleMcp(request, env, url);
+    if (path === '/mcp/server-card') return handleCarteMcp(request);
     if (path === '/api/chat') {
       if (request.method !== 'POST') return json({ ok: false, erreur: 'POST attendu' }, 405);
       return handleChat(request, env, url, isDiagnosticHost(host), ctx);
@@ -986,6 +1053,10 @@ export default {
     if (ct.includes('text/html')) extra['Cache-Control'] = 'public, max-age=0, must-revalidate';
     else if (/\.[0-9a-f]{8}\.(css|js|json)$/.test(path)) extra['Cache-Control'] = 'public, max-age=31536000, immutable';
     else if (path.startsWith('/assets/') || path === '/favicon.ico') extra['Cache-Control'] = 'public, max-age=86400';
+    // Modules et données des outils pour agents : jamais dans un index, revalidés à chaque chargement (leurs adresses
+    // sont fixes : une version gardée en cache mélangerait un ancien module et de nouvelles données).
+    if (path.startsWith('/agents/')) { extra['X-Robots-Tag'] = 'noindex'; extra['Cache-Control'] = 'public, max-age=0, must-revalidate'; }
+    if (path === '/.well-known/ard.json') { extra['Access-Control-Allow-Origin'] = '*'; extra['Cache-Control'] = 'public, max-age=3600'; }
     // Le chemin /404 lui-même répondait 200 (404.html servi comme une page ordinaire, mesuré le 11/10/2026) : le statut suit le sens de la page.
     if (path === '/404' && res.status === 200) return withHeaders(new Response(res.body, { status: 404, headers: res.headers }), extra);
     return withHeaders(res, extra);

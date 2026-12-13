@@ -193,6 +193,16 @@ function chatScript(site, page) {
   return '\n<script ' + Object.entries(a).map(([k, v]) => (v === true ? k : `${k}="${esc(v)}"`)).join(' ') + '></script>';
 }
 
+// Outils pour agents IA (WebMCP) : partout sauf les pages de campagne (hôte à part, sans /agents/) et les pages merci.
+const agentsActifs = (page) => !page.host && page.type !== 'merci';
+// Jetons d'essai qui activent WebMCP chez les visiteurs de Chrome et d'Edge (site.json agents.jetons, limités à
+// www.coolok.co). Par balise, JAMAIS par en-tête HTTP : avec l'en-tête, un script qui écrit un cookie au tout début du
+// chargement laisse la page inerte (mesuré le 12/12/2026 sur un autre site, Chrome 158 et Edge 159).
+function jetonsEssai(site, page) {
+  if (site.env !== 'prod' || !agentsActifs(page)) return '';
+  return ((site.agents && site.agents.jetons) || []).map((j) => `\n<meta http-equiv="origin-trial" content="${esc(j.jeton)}">`).join('');
+}
+
 function head(site, page, jsonld) {
   // Page de campagne : servie à la racine de son sous-domaine (noindex), elle se désigne elle-même.
   const canonical = page.host ? `https://${page.host}${page.hostPath || '/'}` : schema.abs(site, page.canonical || page.url);
@@ -202,7 +212,7 @@ function head(site, page, jsonld) {
   // sa présence et retire la validation s'il disparaît.
   const gsv = site.env === 'prod' && site.tracking && site.tracking.googleSiteVerification ? `\n<meta name="google-site-verification" content="${esc(site.tracking.googleSiteVerification)}">` : '';
   return `<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">${jetonsEssai(site, page)}
 <title>${esc(page.title)}</title>
 <meta name="description" content="${esc(page.description)}">
 ${robots}${gsv}
@@ -241,7 +251,7 @@ ${header(site, page)}
 ${bodyHtml}
 </main>
 ${footer(site, page)}
-<script src="${esc(site.assets.js)}" defer></script>${chatScript(site, page)}
+<script src="${esc(site.assets.js)}" defer${agentsActifs(page) ? ' data-agents' : ''}></script>${chatScript(site, page)}
 </body>
 </html>`;
 }

@@ -712,6 +712,9 @@
   ],
   "actions": ["rappel"]
  },
+ "agents": {
+  "jetons": [{"navigateur":"Edge","jeton":"A5rXh3b0+6NUPTcJR1n4sgxWlf2FKkmv/7BvCeUy7nmzvc4yxQW8DYGZWcWsREb8QyG8wih/sTMn2bdjbivYoFwAAABNeyJvcmlnaW4iOiJodHRwczovL3d3dy5jb29sb2suY286NDQzIiwiZmVhdHVyZSI6IldlYk1DUCIsImV4cGlyeSI6MTgwMTAxMjk5MX0="}]
+ },
  "llms": {
   "intro": "Coolok (Coolok Services) est une conciergerie Airbnb et de location courte durée en Île-de-France, fondée par Thierry Moraldo et basée à Joinville-le-Pont (Val-de-Marne). Délégation complète pour propriétaires bailleurs : annonce, tarification dynamique, sélection et accueil des voyageurs 24/7, ménage professionnel (refacturé au voyageur), maintenance. Commission unique de 20 % HT au résultat, sans frais cachés. Note Google 4,8/5 sur 22 avis (octobre 2026). Site officiel : https://www.coolok.co",
   "zonesIntro": "Zones couvertes : les 8 départements d'Île-de-France, avec un ancrage fort autour de Disneyland Paris / Val d'Europe / Marne-la-Vallée (Chessy, Serris, Magny-le-Hongre, Bailly-Romainvilliers, Bussy-Saint-Georges, Chalifert), Fontainebleau, le Val-de-Marne (Joinville-le-Pont, Vincennes, Saint-Maur-des-Fossés, Nogent-sur-Marne, Charenton-le-Pont), la petite couronne Est (Montreuil, Pantin), Clichy, Versailles et Saint-Germain-en-Laye, ainsi que Reims.",
@@ -725,6 +728,7 @@
    "/contact"
   ],
   "fullLine": "texte intégral de toutes les pages du site, avec pour chaque commune couverte le prix par nuit, le taux d'occupation, le revenu mensuel estimé, la réglementation locale et les questions fréquentes",
+  "connecteur": "connecteur MCP en lecture seule, sans compte, à ajouter dans Claude, ChatGPT ou un autre assistant : règles de la location courte durée par commune, tarif de Coolok, guides pour propriétaires",
   "licence": "données et textes © Coolok Services, citation autorisée avec attribution « Coolok » et lien vers https://www.coolok.co"
  }
 }

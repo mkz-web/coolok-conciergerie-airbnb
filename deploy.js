@@ -65,7 +65,7 @@ if (!fs.existsSync(DIST)) { console.error('dist absent : lancer node build.js d\
 
 const API = 'https://api.cloudflare.com/client/v4';
 const H = { Authorization: `Bearer ${TOKEN}` };
-const MIME = { html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8', js: 'application/javascript; charset=utf-8', json: 'application/json; charset=utf-8', xml: 'application/xml; charset=utf-8', txt: 'text/plain; charset=utf-8', webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', svg: 'image/svg+xml', ico: 'image/x-icon', woff2: 'font/woff2' };
+const MIME = { html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8', js: 'application/javascript; charset=utf-8', mjs: 'application/javascript; charset=utf-8', json: 'application/json; charset=utf-8', xml: 'application/xml; charset=utf-8', txt: 'text/plain; charset=utf-8', webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', svg: 'image/svg+xml', ico: 'image/x-icon', woff2: 'font/woff2' };
 
 function walk(dir, base) {
   const out = [];
@@ -133,12 +133,19 @@ async function cf(method, url, body, headers) {
     // ETAPE_LIMITE : 30 étapes par minute et par adresse IP (POST /api/etape) ; une visite complète en envoie six au plus.
     // ADRESSE_LIMITE : 60 recherches d'adresse par minute et par adresse IP (GET /api/adresse, 09/12/2026) ; une saisie
     // complète en demande une quinzaine (une par pause de 200 ms dans la frappe).
-    bindings: [{ type: 'assets', name: 'ASSETS' }, { type: 'ratelimit', name: 'CHAT_LIMITE', namespace_id: '2610', simple: { limit: 8, period: 60 } }, { type: 'ratelimit', name: 'LEAD_LIMITE', namespace_id: '2611', simple: { limit: 5, period: 60 } }, { type: 'ratelimit', name: 'ETAPE_LIMITE', namespace_id: '2612', simple: { limit: 30, period: 60 } }, { type: 'ratelimit', name: 'ADRESSE_LIMITE', namespace_id: '2613', simple: { limit: 60, period: 60 } }, ...SECRETS_STORE],
+    // MCP_LIMITE : 120 demandes par minute et par adresse IP (POST /mcp, 13/12/2026) ; les assistants appellent depuis des
+    // adresses partagées, et aucune réponse ne coûte d'appel sortant : la limite arrête une boucle, pas un usage.
+    bindings: [{ type: 'assets', name: 'ASSETS' }, { type: 'ratelimit', name: 'CHAT_LIMITE', namespace_id: '2610', simple: { limit: 8, period: 60 } }, { type: 'ratelimit', name: 'LEAD_LIMITE', namespace_id: '2611', simple: { limit: 5, period: 60 } }, { type: 'ratelimit', name: 'ETAPE_LIMITE', namespace_id: '2612', simple: { limit: 30, period: 60 } }, { type: 'ratelimit', name: 'ADRESSE_LIMITE', namespace_id: '2613', simple: { limit: 60, period: 60 } }, { type: 'ratelimit', name: 'MCP_LIMITE', namespace_id: '2614', simple: { limit: 120, period: 60 } }, ...SECRETS_STORE],
     observability: { enabled: true },
   };
   const fd = new FormData();
   fd.append('metadata', new Blob([JSON.stringify(metadata)], { type: 'application/json' }), 'metadata.json');
   fd.append('index.js', new Blob([fs.readFileSync(path.join(__dirname, 'worker', 'index.js'))], { type: 'application/javascript+module' }), 'index.js');
+  // Modules importés à la demande par index.js : même chemin relatif dans l'envoi que dans worker/.
+  for (const f of ['catalogue.mjs', 'outils.mjs', 'protocole.mjs']) {
+    const nom = 'agents/' + f;
+    fd.append(nom, new Blob([fs.readFileSync(path.join(__dirname, 'worker', 'agents', f))], { type: 'application/javascript+module' }), nom);
+  }
   const put = await cf('PUT', `${API}/accounts/${ACCOUNT}/workers/scripts/${NAME}`, fd);
   console.log(`script ${NAME} déployé (version ${put.result && put.result.id ? put.result.id : 'ok'})`);
   for (const s of SECRETS_STORE) console.log(`liaison Secrets Store ${s.name} -> ${s.secret_name}`);

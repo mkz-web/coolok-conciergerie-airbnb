@@ -64,6 +64,19 @@
     lienBarre.addEventListener('click', commencerSaisie);
   }
 
+  // Outils pour agents IA (WebMCP, 13/12/2026) : chargés seulement dans un navigateur qui sait s'en servir.
+  if ('modelContext' in document && $('script[data-agents]')) {
+    import('/agents/webmcp.mjs').then(function (m) { return m.demarrer(); }).catch(function (err) { console.warn('WebMCP indisponible', err); });
+    // L'accord pour être recontacté est un geste de la personne : la case que l'agent aurait cochée est vidée dès qu'il a
+    // rempli le formulaire, et l'envoi reste bloqué tant qu'elle ne la coche pas elle-même.
+    // Contrôle des champs repris par le script du site (noValidate) : celui de Chrome romprait l'appel de l'agent.
+    var retirerAccord = function () {
+      $$('form[toolname] input[name="consent"]').forEach(function (c) { c.checked = false; c.form.noValidate = true; });
+    };
+    if (document.modelContext.addEventListener) document.modelContext.addEventListener('toolactivated', retirerAccord);
+    window.addEventListener('toolactivated', retirerAccord);
+  }
+
   // Formulaires : envoi en JSON avec repli sur l'envoi natif
   function serialize(form) {
     var data = {};
@@ -87,7 +100,14 @@
     p.textContent = msg;
   }
   $$('form.lead-form').forEach(function (form) {
+    var rendre = null;
     form.addEventListener('submit', function (e) {
+      // Formulaire rempli par l'agent IA du navigateur (WebMCP) : il attend le résultat de l'envoi réel, rendu avant de
+      // changer de page, même si la personne a d'abord oublié un champ. Sinon il reçoit une annulation et pourrait renvoyer.
+      if (window.fetch && e.agentInvoked && typeof e.respondWith === 'function') {
+        e.preventDefault();
+        e.respondWith(new Promise(function (ok) { rendre = ok; }));
+      }
       if (!form.checkValidity()) { form.reportValidity(); e.preventDefault(); return; }
       var duree = $('input[name="duree"]', form);
       if (duree) duree.value = String(Date.now() - t0);
@@ -98,7 +118,12 @@
       fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(serialize(form)) })
         .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, statut: r.status, j: j }; }); })
         .then(function (res) {
-          if (res.ok && res.j && res.j.redirect) { resultatEnvoi(form, 'envoi_ok'); location.href = res.j.redirect; return; }
+          if (res.ok && res.j && res.j.redirect) {
+            resultatEnvoi(form, 'envoi_ok');
+            if (rendre) rendre('Demande envoyée à Coolok. Réponse sous 24 h ouvrées.');
+            setTimeout(function () { location.href = res.j.redirect; }, rendre ? 600 : 0);
+            return;
+          }
           var err = new Error((res.j && res.j.error) || 'Envoi impossible');
           err.statut = res.statut;
           throw err;
@@ -107,6 +132,7 @@
           // Refus du serveur (4xx : lien dans le message, champ refusé, trop d'envois) ou échec (réseau, 5xx, réponse illisible).
           resultatEnvoi(form, err && err.statut >= 400 && err.statut < 500 ? 'envoi_refuse' : 'envoi_echec');
           if (btn) { btn.disabled = false; btn.textContent = btn.dataset.label; }
+          if (rendre) rendre('Demande NON envoyée : ' + err.message);
           showError(form, 'Désolé, l\'envoi a échoué (' + err.message + '). Vous pouvez nous écrire sur WhatsApp ou réessayer.');
         });
     });

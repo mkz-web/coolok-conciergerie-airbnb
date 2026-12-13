@@ -511,6 +511,7 @@ for (const p of allPages) {
 // ---------- Rendu
 function htmlToText(html) {
   return String(html)
+    .replace(/(<figure class="figure"[^>]*>)<svg[\s\S]*?<\/svg>/gi, (m, f) => f + ((m.match(/<title>([\s\S]*?)<\/title>/i) || [])[1] || '') + '\n')
     .replace(/<form[\s\S]*?<\/form>/gi, ' ')
     .replace(/<script[\s\S]*?<\/script>/gi, ' ')
     .replace(/<style[\s\S]*?<\/style>/gi, ' ')

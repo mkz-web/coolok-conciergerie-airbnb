@@ -728,7 +728,7 @@
    "/contact"
   ],
   "fullLine": "texte intégral de toutes les pages du site, avec pour chaque commune couverte le prix par nuit, le taux d'occupation, le revenu mensuel estimé, la réglementation locale et les questions fréquentes",
-  "connecteur": "connecteur MCP en lecture seule, sans compte, à ajouter dans Claude, ChatGPT ou un autre assistant : règles de la location courte durée par commune, tarif de Coolok, guides pour propriétaires",
+  "connecteur": "connecteur MCP sans compte, à ajouter dans Claude, ChatGPT ou un autre assistant : fourchettes de revenus et règles de la location courte durée par commune, tarif de Coolok, guides pour propriétaires, demande d'audit gratuit envoyée avec l'accord de la personne",
   "licence": "données et textes © Coolok Services, citation autorisée avec attribution « Coolok » et lien vers https://www.coolok.co"
  }
 }

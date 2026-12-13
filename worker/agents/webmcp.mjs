@@ -4,7 +4,7 @@
 // Chargé par assets/js/site.js seulement quand `document.modelContext` existe : sans WebMCP, rien n'est téléchargé.
 // Le formulaire de contact est un outil à part, déclaré par ses attributs (templates/blocks.js).
 
-import { OUTILS } from "./catalogue.mjs";
+import { OUTILS, estLecture } from "./catalogue.mjs";
 import { appelerOutil } from "./outils.mjs";
 
 /** Enregistre tous les outils, ou aucun (consigne de Chrome). */
@@ -12,7 +12,7 @@ export async function demarrer(controleur = new AbortController()) {
   const contexte = document.modelContext;
   if (!contexte || typeof contexte.registerTool !== "function") return controleur;
   const pret = Promise.all(
-    OUTILS.map((o) =>
+    OUTILS.filter(estLecture).map((o) =>
       contexte.registerTool(
         {
           name: o.name,

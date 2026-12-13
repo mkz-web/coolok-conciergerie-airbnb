@@ -218,8 +218,10 @@ function origineLead(adresse, referent) {
   return campagne ? o + ' (' + campagne + ')' : o;
 }
 
-async function handleLead(request, env, url) {
-  const wantsJson = (request.headers.get('accept') || '').includes('application/json');
+// connecteur : demande d'audit venue du serveur MCP (outil demander_audit), déjà lue et déjà acceptée par la personne.
+// Mêmes règles que le formulaire, sauf celles qui n'ont de sens que dans une page : origine, pot de miel, durée.
+async function handleLead(request, env, url, connecteur) {
+  const wantsJson = !!connecteur || (request.headers.get('accept') || '').includes('application/json');
   const refus = (msg, statut) => wantsJson ? json({ ok: false, error: msg }, statut || 422) : new Response(msg + '.', { status: statut || 422 });
   const ecarte = (raison, kind, extra) => console.log(JSON.stringify(Object.assign({ event: 'lead-filtre', raison, kind: kind || '', pays: request.headers.get('cf-ipcountry') || '' }, extra)));
 
@@ -227,15 +229,15 @@ async function handleLead(request, env, url) {
   // formulaire par ses propres visiteurs est refusée (leurs adresses IP échapperaient à la limite de débit). Sans
   // en-tête (envoi hors navigateur), les filtres suivants s'appliquent.
   const origine = request.headers.get('origin');
-  if (origine && origine !== url.origin) { ecarte('origine'); return refus('Envoi refusé : utilisez le formulaire du site, ou écrivez-nous à contact@coolok.co', 403); }
+  if (!connecteur && origine && origine !== url.origin) { ecarte('origine'); return refus('Envoi refusé : utilisez le formulaire du site, ou écrivez-nous à contact@coolok.co', 403); }
   // Débit : chaque envoi accepté crée une ligne dans la table et un e-mail chez Thierry ; une rafale est coupée avant
   // même la lecture du corps.
   if (env.LEAD_LIMITE) {
     const { success } = await env.LEAD_LIMITE.limit({ key: 'lead:' + (request.headers.get('cf-connecting-ip') || 'inconnue') });
     if (!success) { ecarte('debit'); return refus("Plusieurs envois d'affilée : patientez une minute, ou écrivez-nous à contact@coolok.co", 429); }
   }
-  let body;
-  try { body = await readBody(request, MAX_CORPS_LEAD); } catch (e) {
+  let body = connecteur;
+  if (!connecteur) try { body = await readBody(request, MAX_CORPS_LEAD); } catch (e) {
     if (e.trop) { ecarte('trop-volumineux'); return refus('Envoi trop volumineux', 413); }
     return json({ ok: false, error: 'Corps illisible' }, 400);
   }
@@ -253,8 +255,8 @@ async function handleLead(request, env, url) {
   // mesurés le 12/10/2026 avaient l'URL et le référent vides), ou page ouverte avant un déploiement,
   // d'où le message. Trop courte : succès simulé, rien n'est écrit.
   const duree = Number(clean(body.duree, 12));
-  if (!clean(body.duree, 12) || !Number.isFinite(duree)) { filtre('sans-duree'); return refus('Rechargez la page puis réessayez, ou écrivez-nous à contact@coolok.co'); }
-  if (duree < DUREE_MIN_MS) { filtre('trop-rapide'); return done(); }
+  if (!connecteur && (!clean(body.duree, 12) || !Number.isFinite(duree))) { filtre('sans-duree'); return refus('Rechargez la page puis réessayez, ou écrivez-nous à contact@coolok.co'); }
+  if (!connecteur && duree < DUREE_MIN_MS) { filtre('trop-rapide'); return done(); }
 
   const lead = {
     kind,
@@ -275,7 +277,7 @@ async function handleLead(request, env, url) {
     user_agent: clean(request.headers.get('user-agent'), 200),
   };
   lead.nom_complet = (lead.prenom + ' ' + lead.nom).trim();
-  lead.origine = origineLead(lead.url, lead.referrer);
+  lead.origine = connecteur ? origineConnecteur(lead.user_agent) : origineLead(lead.url, lead.referrer);
   // Avant les champs obligatoires et le consentement : un envoi sans consentement qui porte un lien prouve le filtre en
   // ligne sans créer de lead (recette-durcissement.mjs). Refus visible : une personne réelle peut retirer le lien.
   const hote = lienRefuse(lead);
@@ -334,6 +336,8 @@ async function handleLead(request, env, url) {
   }
   console.log(JSON.stringify({ event: 'lead', kind, commune: lead.commune, page: lead.page, origine: lead.origine, adresse_verifiee: lead.adresse_verifiee, results }));
   if (results.softrError && !results.webhook) console.log('lead non enregistré : ' + results.softrError);
+  // L'assistant IA répète à la personne ce qu'on lui rend : il n'annonce un envoi que si la demande est écrite.
+  if (connecteur && !(results.softr >= 200 && results.softr < 300)) return json({ ok: false, error: "enregistrement impossible pour le moment" }, 502);
   return done();
 }
 
@@ -913,13 +917,30 @@ async function handleChat(request, env, url, dev, ctx) {
   return json(Object.assign({ ok: true, reponse: texte, sources }, mesure(Object.assign({ vocabulaire }, usage))));
 }
 
-// Serveur MCP public du site (13/12/2026) : les outils en lecture seule de worker/agents/, sans compte ni session.
-// Les réponses viennent de /agents/donnees.json (build), lu par le binding ASSETS : aucun appel sortant, rien de payant.
+// Serveur MCP public du site (13/12/2026) : les outils de worker/agents/, sans compte ni session. Les lectures viennent
+// de /agents/donnees.json (build), lu par le binding ASSETS. Seul demander_audit écrit : un lead, par handleLead.
 // Le journal ne porte que le nom de l'outil, sa durée et le pays, jamais ce qui a été demandé.
 // Modules chargés à la demande : les bancs d'essai des autres routes importent ce fichier seul.
 const MAX_CORPS_MCP = 16 * 1024;
 const SORTIE_MCP = 6000; // la plus longue fiche tient entière ; le navigateur, lui, reçoit 1 500 caractères au plus
 const ENTETES_MCP = { 'content-type': 'application/json', 'cache-control': 'no-store', 'access-control-allow-origin': '*', 'x-content-type-options': 'nosniff', 'x-robots-tag': 'noindex' };
+// Assistant d'où vient la demande, d'après le nom que son serveur annonce.
+const origineConnecteur = (ua) => ((/claude|anthropic/i.test(ua) && 'Claude') || (/openai|chatgpt/i.test(ua) && 'ChatGPT') || (/mistral/i.test(ua) && 'Mistral') || 'Assistant IA') + ' (connecteur Coolok)';
+
+// Demande d'audit faite depuis une conversation. Un assistant qui n'a pas lu la réponse rappelle souvent l'outil : la
+// même demande (e-mail et adresse) n'est écrite qu'une fois par heure. Seule une empreinte est gardée, dans le cache.
+async function envoyerAudit(request, env, url, demande) {
+  const cache = typeof caches !== 'undefined' && caches.default;
+  const empreinte = await crypto.subtle.digest('SHA-256', new TextEncoder().encode([demande.email, demande.adresse].join('|').toLowerCase().replace(/\s+/g, ' ')));
+  const cle = url.origin + '/_audit-mcp/' + [...new Uint8Array(empreinte)].map((o) => o.toString(16).padStart(2, '0')).join('');
+  if (cache && (await cache.match(cle))) return { ok: true, doublon: true };
+  const r = await handleLead(request, env, url, Object.assign({ page: '/mcp (connecteur IA)' }, demande));
+  const j = await r.json();
+  if (!j.ok) return { ok: false, erreur: j.error };
+  if (cache) await cache.put(cle, new Response('1', { headers: { 'cache-control': 'public, max-age=3600' } }));
+  return { ok: true };
+}
+
 const erreurMcp = (code, message, statut, extra) => new Response(JSON.stringify({ jsonrpc: '2.0', id: null, error: { code, message } }), { status: statut, headers: Object.assign({}, ENTETES_MCP, extra) });
 
 async function handleMcp(request, env, url) {
@@ -940,6 +961,7 @@ async function handleMcp(request, env, url) {
   }
   const acces = {
     max: SORTIE_MCP,
+    envoyer: (demande) => envoyerAudit(request, env, url, demande),
     async lire(chemin) {
       const r = await env.ASSETS.fetch(new Request(url.origin + chemin));
       if (!r.ok) throw new Error('lecture ' + r.status);

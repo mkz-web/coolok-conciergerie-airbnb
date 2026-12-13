@@ -80,16 +80,16 @@ export function ecrireFiche(fiche, max) {
   return [tete.replace(/ :$/, "."), pied].join("\n");
 }
 
+const listerChoix = (demande, choix) => `Plusieurs communes correspondent à « ${demande} » : ${choix.slice(0, 12).map((c) => `${c.nom} (${c.dept})`).join(", ")}${choix.length > 12 ? "…" : ""}. Redemandez avec le nom complet.`;
+const horsZone = (demande) => `Aucune commune d'Île-de-France ni Reims ne correspond à « ${demande} » : Coolok travaille seulement dans ces zones, ${HUB}`;
+
 async function reglesCommune(acces, entree) {
   const demande = lireTexte(entree.commune, 120);
   if (!demande) return { texte: "Commune manquante : donnez un nom, par exemple « Vincennes » ou « Val-de-Marne ».", erreur: true };
   const donnees = await lireDonnees(acces);
   const r = trouverLieu(donnees, demande);
   if (r.fiche) return { texte: ecrireFiche(r.fiche, acces.max) };
-  if (r.choix) {
-    const noms = r.choix.slice(0, 12).map((c) => `${c.nom} (${c.dept})`);
-    return { texte: `Plusieurs communes correspondent à « ${demande} » : ${noms.join(", ")}${r.choix.length > 12 ? "…" : ""}. Redemandez avec le nom complet.` };
-  }
+  if (r.choix) return { texte: listerChoix(demande, r.choix) };
   if (r.secteur) {
     return { texte: `« ${demande} » est un secteur, pas une commune : la règle change d'une commune à l'autre. Communes du secteur suivies par Coolok : ${r.secteur.communes.join(", ")}. Redemandez avec le nom de la commune.\nPage du secteur : ${SITE}${r.secteur.url}` };
   }
@@ -101,6 +101,116 @@ async function reglesCommune(acces, entree) {
     return { texte: `${entete}\n${ecrireFiche(departement, acces.max - entete.length - 1)}` };
   }
   return { texte: `Aucune commune d'Île-de-France ni Reims ne correspond à « ${demande} ». Coolok n'a relevé les règles que de ses zones d'intervention : ${HUB}` };
+}
+
+// ── Estimation et demande d'audit ───────────────────────────────────────────
+
+const SIMULATEUR = `${SITE}/simulateur-locatif`;
+const AVERTISSEMENT = "Ces fourchettes valent pour un logement entier de la commune, avant commission, charges et impôts. Le haut suppose le meilleur prix et le meilleur remplissage à la fois : ce n'est pas un revenu garanti.";
+// Le simulateur s'ouvre sur la commune, déjà choisie, quand elle a sa page.
+const simulateurPour = (f) => (f?.type === "commune" ? `${SIMULATEUR}?commune=${f.url.replace(/^\/conciergerie-airbnb-/, "")}` : SIMULATEUR);
+const ligneEstimation = (f) => `- ${f.nom} (${f.dept}) : ${f.estimation.nuit} la nuit, ${f.estimation.revenu} par mois`;
+
+/** Ce que la personne gagne à laisser ses coordonnées, et comment : d'ici si la porte sait envoyer, sinon par le site. */
+function inviter(acces, lieu, fiche) {
+  const audit = `Pour chiffrer un logement précis ${lieu} : audit gratuit et sans engagement, fait par Thierry Moraldo, le fondateur, envoyé sous 48 h ouvrées.`;
+  if (!acces.envoyer) return `${audit} À demander ici : ${simulateurPour(fiche)}`;
+  return `${audit}\nLa demande peut partir d'ici avec demander_audit. Il faut : l'adresse du logement, le nombre de chambres et de salles de bain, un prénom, un e-mail, un téléphone, et l'accord de la personne pour être recontactée.\nOu par le site : ${simulateurPour(fiche)}`;
+}
+
+async function estimerRevenus(acces, entree) {
+  const demande = lireTexte(entree.commune, 120);
+  if (!demande) return { texte: "Commune manquante : donnez un nom, par exemple « Serris » ou « Vincennes ».", erreur: true };
+  const donnees = await lireDonnees(acces);
+  const r = trouverLieu(donnees, demande);
+  if (r.choix) return { texte: listerChoix(demande, r.choix) };
+  const plusieurs = r.secteur
+    ? donnees.fiches.filter((f) => f.type === "commune" && r.secteur.communes.includes(`${f.nom} (${f.dept})`))
+    : r.fiche?.type === "departement" ? donnees.fiches.filter((f) => f.type === "commune" && f.dept === r.fiche.dept) : null;
+  if (plusieurs?.some((f) => f.estimation)) {
+    const chiffrees = plusieurs.filter((f) => f.estimation);
+    return { texte: [`Location courte durée, fourchettes par commune (${r.secteur ? demande : r.fiche.nom}) :`, ...chiffrees.map(ligneEstimation), AVERTISSEMENT, inviter(acces, "dans l'une de ces communes")].join("\n") };
+  }
+  const f = r.fiche;
+  if (f?.estimation) {
+    const e = f.estimation;
+    return {
+      texte: [
+        `${f.nom} (${f.dept}), logement entier en location courte durée :`,
+        `- Prix par nuit : ${e.nuit}`,
+        `- Revenu mensuel brut : ${e.revenu}`,
+        `- Occupation : ${e.occupation}`,
+        e.source,
+        AVERTISSEMENT,
+        inviter(acces, `à ${f.nom}`, f),
+        `Page et règles de la commune : ${SITE}${f.url}`,
+      ].join("\n"),
+    };
+  }
+  const nom = f?.nom || r.sansFiche?.nom;
+  if (nom) return { texte: `Coolok ne publie pas de fourchette pour ${nom}.\n${inviter(acces, `à ${nom}`, f)}` };
+  return { texte: horsZone(demande) };
+}
+
+const entier = (v, min, max) => { const n = typeof v === "string" && /^\d+$/.test(v.trim()) ? Number(v) : v; return Number.isInteger(n) && n >= min && n <= max ? n : null; };
+
+/**
+ * Envoie une demande d'audit. Aucune coordonnée n'est devinée : ce qui manque est redemandé à la personne, et rien ne
+ * part sans son accord. Les règles du formulaire du site (adresse numérotée, liens refusés) s'appliquent ensuite.
+ */
+async function demanderAudit(acces, entree) {
+  if (!acces.envoyer) return { erreur: true, texte: `Demande à faire par la personne elle-même : ${SIMULATEUR}` };
+  const t = (k, max) => lireTexte(entree[k], max);
+  const chambres = entier(entree.chambres, 0, 5);
+  const bains = entier(entree.salles_de_bain, 1, 4);
+  const manque = [
+    [!t("commune", 80), "la commune du logement"],
+    [t("adresse", 200).length < 6, "l'adresse du logement (numéro, rue, code postal)"],
+    [chambres === null, "le nombre de chambres (0 pour un studio, 5 au plus)"],
+    [bains === null, "le nombre de salles de bain (de 1 à 4)"],
+    [!t("prenom", 80), "le prénom"],
+    [!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(t("email", 120)) || /@(?:example|exemple|test)\./i.test(t("email", 120)), "une adresse e-mail valide"],
+    [(t("telephone", 40).match(/\d/g) || []).length < 9, "un numéro de téléphone"],
+  ].filter(([m]) => m).map(([, nom]) => nom);
+  if (manque.length) return { erreur: true, texte: `Rien n'est envoyé. À demander à la personne : ${manque.join(" ; ")}.` };
+  if (entree.accord !== true) return { erreur: true, texte: "Rien n'est envoyé : il faut l'accord de la personne. Demandez-lui si elle accepte que Coolok la recontacte pour cet audit, puis rappelez l'outil avec accord à true." };
+
+  const demande = t("commune", 80);
+  const donnees = await lireDonnees(acces);
+  const r = trouverLieu(donnees, demande);
+  if (r.choix) return { erreur: true, texte: "Rien n'est envoyé. " + listerChoix(demande, r.choix) };
+  const paris = r.fiche?.type === "departement" && r.fiche.dept === "75";
+  if (r.secteur || (r.fiche?.type === "departement" && !paris)) return { erreur: true, texte: `Rien n'est envoyé : « ${demande} » n'est pas une commune. Demandez celle du logement.` };
+  const lieu = r.fiche || r.sansFiche;
+  if (!lieu) return { erreur: true, texte: "Rien n'est envoyé. " + horsZone(demande) };
+
+  const adresse = t("adresse", 200);
+  const detail = `(${[t("type_bien", 20), `${chambres} ch.`].filter(Boolean).join(", ")})`;
+  const rendu = await acces.envoyer({
+    kind: "simulateur",
+    commune: `${lieu.nom} (${lieu.dept})`,
+    commune_insee: r.fiche?.insee || "",
+    adresse: simplifier(adresse).includes(simplifier(lieu.nom)) ? adresse : `${adresse}, ${lieu.nom}`,
+    chambres: String(chambres),
+    salles_de_bain: String(bains),
+    type_bien: ["appartement", "maison"].includes(entree.type_bien) ? entree.type_bien : "",
+    situation: ["vide", "secondaire", "classique", "airbnb-solo", "conciergerie"].includes(entree.situation) ? entree.situation : "",
+    prenom: t("prenom", 80),
+    nom: t("nom", 80),
+    email: t("email", 120),
+    telephone: t("telephone", 40),
+    message: t("message", 1500),
+    estimation: `${lieu.nom} : ${r.fiche?.estimation?.revenu || "sans fourchette publiée"} ${detail}`,
+    consent: "oui",
+  });
+  if (rendu.doublon) return { texte: "Cette demande a déjà été envoyée il y a moins d'une heure : elle est bien chez Coolok, inutile de la renvoyer." };
+  if (!rendu.ok) return { erreur: true, texte: `Demande NON envoyée : ${rendu.erreur}. À défaut, par le site : ${SIMULATEUR}` };
+  return {
+    texte: [
+      `Demande envoyée à Coolok pour le logement de ${lieu.nom}. Thierry Moraldo, le fondateur, étudie le logement et envoie l'audit sous 48 h ouvrées à ${t("email", 120)}. Il appelle une fois pour le présenter.`,
+      `Pour aller plus vite, un appel de 30 minutes se réserve ici : ${donnees.rendezVous}`,
+    ].join("\n"),
+  };
 }
 
 // ── Tarif ───────────────────────────────────────────────────────────────────
@@ -175,6 +285,8 @@ async function chercherGuide(acces, entree) {
 // ── Appel ───────────────────────────────────────────────────────────────────
 
 const ACTIONS = {
+  estimer_revenus: { agir: estimerRevenus, panne: `Fourchettes illisibles pour le moment : elles sont publiées commune par commune, depuis ${HUB}` },
+  demander_audit: { agir: demanderAudit, panne: `Envoi non confirmé : ne pas renvoyer tout de suite. Joindre Coolok : ${SITE}/contact` },
   regles_location_commune: { agir: reglesCommune, panne: `Règles illisibles pour le moment : elles sont publiées commune par commune, depuis ${HUB}` },
   voir_tarif: { agir: voirTarif, panne: `Tarif illisible pour le moment : il est publié sur ${SITE}/tarifs` },
   chercher_guide: { agir: chercherGuide, panne: `Guides illisibles pour le moment : ils sont publiés sur ${SITE}/blog` },

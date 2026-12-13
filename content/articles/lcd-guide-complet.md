@@ -4,7 +4,7 @@ seo_title: "Location courte durée : les nouvelles règles 2026 (90 jours)"
 meta_description: "Plafond de 120 ou 90 jours, enregistrement, changement d'usage, DPE, amendes : les nouvelles règles de la location courte durée, commune par commune."
 slug: lcd-guide-complet
 date: 2025-11-11
-updated: 2026-10-20
+updated: 2026-12-13
 category: "Réglementation"
 image: /assets/img/articles/lcd-guide-complet.webp
 image_alt: "Séjour d'une maison louée en courte durée : canapé, grande table et cheminée allumée sous les poutres"
@@ -15,7 +15,7 @@ tribune_a_valider: true
 
 ## L'essentiel
 
-- **Plafond de 120 jours par année civile** pour une résidence principale, abaissable à 90 jours par délibération motivée de la commune (article L324-1-1 du code du tourisme, Légifrance, lu le 3 septembre 2026). Cinq communes de notre périmètre l'appliquent : Paris, Vincennes, Vanves, Roissy-en-France et Montévrain.
+- **Plafond de 120 jours par année civile** pour une résidence principale, abaissable à 90 jours par délibération motivée de la commune (article L324-1-1 du code du tourisme, Légifrance, lu le 3 septembre 2026). Six communes de notre périmètre l'ont voté : Paris, Vincennes, Vanves, Roissy-en-France, Montévrain et Ivry-sur-Seine.
 - **Le changement d'usage ne s'applique plus « de plein droit » nulle part.** Dans sa version en vigueur au 21 février 2026, l'article L631-7 du code de la construction et de l'habitation ne le prévoit que dans les communes classées en zone tendue, et seulement si le conseil municipal ou l'intercommunalité l'a voté ; dans les autres communes, l'article L631-9 permet de l'instaurer par délibération motivée.
 - **Le numéro d'enregistrement national n'était pas encore délivrable le 3 septembre 2026** : prévu par la loi au plus tard le 20 mai 2026, il est annoncé pour le quatrième trimestre 2026 par service-public.gouv.fr (actualité A18880 du 27 juillet 2026) et la Direction générale des entreprises.
 - **DPE** : classe A à E exigée depuis le 21 novembre 2024 pour toute autorisation de changement d'usage, classe A à D au 1er janvier 2034 pour tous les meublés de tourisme, sauf la résidence principale du loueur (loi n° 2024-1039, article 3).
@@ -45,7 +45,7 @@ Le socle national tient en quelques lignes ; tout le reste se joue en mairie. Av
 
 Le plafond national est de 120 jours par année civile et ne concerne qu'un seul cas : la location de votre résidence principale, le logement que vous occupez au moins huit mois par an. Depuis le 1er janvier 2025, une commune peut l'abaisser jusqu'à 90 jours par délibération motivée. Ce n'est donc pas une règle nationale, c'est une décision locale, qui se vérifie ville par ville.
 
-Au 3 septembre 2026, cinq communes de notre périmètre appliquaient les 90 jours : Paris (délibération 2024 DLH 398, applicable au 1er janvier 2025), [Vincennes](/conciergerie-airbnb-vincennes) depuis le 1er novembre 2025, [Vanves](/conciergerie-airbnb-vanves), Roissy-en-France et Montévrain depuis le 1er janvier 2026. Ivry-sur-Seine a voté le principe le 2 juillet 2026, sans mise en vigueur constatée à cette date.
+Au 3 septembre 2026, cinq communes de notre périmètre appliquaient les 90 jours : Paris (délibération 2024 DLH 398, applicable au 1er janvier 2025), [Vincennes](/conciergerie-airbnb-vincennes) depuis le 1er novembre 2025, [Vanves](/conciergerie-airbnb-vanves), Roissy-en-France et Montévrain depuis le 1er janvier 2026. [Ivry-sur-Seine](/conciergerie-airbnb-ivry-sur-seine) les a rejointes avec le règlement voté le 15 octobre 2026, et la Ville demande une déclaration à tous les loueurs à partir du 1er janvier 2027.
 
 Vanves assume ce durcissement avec ses propres comptes, publiés dans la délibération du conseil municipal du 24 juin 2025 : 284 meublés de tourisme déclarés sur le téléservice communal en 2024, contre 34 autorisations de changement d'usage délivrées la même année. La ville en conclut qu'une partie des meublés est déclarée en résidence principale à tort. Le contrôle n'est plus une hypothèse.
 
@@ -131,7 +131,7 @@ Voici le classement que nous utilisons avant d'accepter un mandat. Il ne remplac
 |---|---|---|
 | **Aucune autorisation** | Déclaration en mairie, plafond de 120 jours pour la résidence principale | [Bussy-Saint-Georges](/conciergerie-airbnb-bussy-saint-georges) (filtre par zone du plan local d'urbanisme), [Chalifert](/conciergerie-airbnb-chalifert), [Saint-Germain-en-Laye](/conciergerie-airbnb-saint-germain-en-laye), Fontainebleau, Melun, Massy |
 | **Autorisation sans compensation** | Un dossier à monter, une durée limitée, un DPE de classe A à E | [Montreuil](/conciergerie-airbnb-montreuil) et [Pantin](/conciergerie-airbnb-pantin), [Clichy](/conciergerie-airbnb-clichy) et [Asnières-sur-Seine](/conciergerie-airbnb-asnieres-sur-seine), [Versailles](/conciergerie-airbnb-versailles), [Créteil](/conciergerie-airbnb-creteil) et [Vitry-sur-Seine](/conciergerie-airbnb-vitry-sur-seine) (relevé du 5 décembre 2026), [Saint-Maur-des-Fossés](/conciergerie-airbnb-saint-maur-des-fosses), [Joinville-le-Pont](/conciergerie-airbnb-joinville-le-pont), [Nogent-sur-Marne](/conciergerie-airbnb-nogent-sur-marne), [Magny-le-Hongre](/conciergerie-airbnb-magny-le-hongre), [Bailly-Romainvilliers](/conciergerie-airbnb-bailly-romainvilliers), [Reims](/conciergerie-airbnb-reims), Enghien-les-Bains |
-| **Compensation, quota ou 90 jours** | L'équation change : à vérifier avant tout achat | [Paris](/conciergerie-airbnb-paris) (compensation jusqu'au triple de la surface dans neuf arrondissements, 90 jours), [Vincennes](/conciergerie-airbnb-vincennes) (90 jours, compensation au 3e bien), [Vanves](/conciergerie-airbnb-vanves) (90 jours, autorisation de 3 ans, reconduction sur nouvelle demande), [Charenton-le-Pont](/conciergerie-airbnb-charenton-le-pont) (un logement par foyer fiscal), [Chessy](/conciergerie-airbnb-chessy) et [Serris](/conciergerie-airbnb-serris) (compensation pour les sociétés dans certaines ZAC), Roissy-en-France, Montévrain |
+| **Compensation, quota ou 90 jours** | L'équation change : à vérifier avant tout achat | [Paris](/conciergerie-airbnb-paris) (compensation jusqu'au triple de la surface dans neuf arrondissements, 90 jours), [Vincennes](/conciergerie-airbnb-vincennes) (90 jours, compensation au 3e bien), [Vanves](/conciergerie-airbnb-vanves) (90 jours, autorisation de 3 ans, reconduction sur nouvelle demande), [Charenton-le-Pont](/conciergerie-airbnb-charenton-le-pont) (un logement par foyer fiscal), [Ivry-sur-Seine](/conciergerie-airbnb-ivry-sur-seine) (90 jours, une autorisation de 3 ans par propriétaire, quota par quartier, relevé du 13 décembre 2026), [Chessy](/conciergerie-airbnb-chessy) et [Serris](/conciergerie-airbnb-serris) (compensation pour les sociétés dans certaines ZAC), Roissy-en-France, Montévrain |
 
 *Relevés MKZ Consulting du 3 septembre 2026, à partir des délibérations et des pages officielles des communes et de leurs intercommunalités. Ces régimes se créent et se durcissent par simple délibération : la vérification en mairie reste indispensable avant tout engagement.*
 
@@ -183,6 +183,8 @@ En appelant le service urbanisme de la mairie, ou en cherchant la mention « meu
 - [Fiche F2043, résidence secondaire louée en meublé de tourisme](https://www.service-public.gouv.fr/particuliers/vosdroits/F2043), service-public.gouv.fr, consultée le 3 septembre 2026
 - [Actualité A18880 sur le calendrier de l'enregistrement](https://www.service-public.gouv.fr/particuliers/actualites/A18880), service-public.gouv.fr, publiée le 27 juillet 2026
 - [Guide pratique 2025 de la réglementation des meublés de tourisme](https://www.ecologie.gouv.fr/sites/default/files/documents/25113_GuidePratique2025MeubleTourisme.pdf), ministère de la Transition écologique, septembre 2025
+- [Délibération n° 2026-10-15_4543 de Grand-Orly Seine Bièvre sur les meublés de tourisme d'Ivry-sur-Seine](https://publiact.fr/documentPublic/1201528), votée le 15 octobre 2026, consultée le 13 décembre 2026
+- [Règlement du changement d'usage d'Ivry-sur-Seine](https://publiact.fr/documentPublic/1201530), annexé à cette délibération, consulté le 13 décembre 2026
 - [Décision n° 2025-1186 QPC du 19 mars 2026](https://www.conseil-constitutionnel.fr/decision/2026/20251186QPC.htm), Conseil constitutionnel
 - [Location limitée à 90 jours à Paris](https://www.paris.fr/pages/location-limitee-a-90-jours-paris-serre-la-vis-sur-les-meubles-touristiques-29653), Ville de Paris, délibération 2024 DLH 398
 - Délibérations et pages officielles des communes et intercommunalités concernées, relevées le 3 septembre 2026

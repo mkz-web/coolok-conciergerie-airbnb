@@ -47,7 +47,7 @@ D'où la méthode de cet article. Avant de comparer des noms, comparez des répo
 
 ## Votre annonce : les questions 4 à 7
 
-**4. À qui appartient l'annonce ?** Le compte Airbnb, l'adresse mail associée, les photos, le texte, et surtout l'historique des avis : à votre nom, ou au sien ? Une annonce avec des dizaines d'avis positifs se réserve mieux qu'une annonce neuve. Si le compte appartient à la conciergerie, cet actif part avec elle le jour de la rupture, et vous repartez de zéro.
+**4. À qui appartient l'annonce ?** Le compte Airbnb, l'adresse mail associée, les photos, le texte, et surtout l'historique des avis : à votre nom, ou au sien ? Une annonce avec des dizaines d'avis positifs se réserve mieux qu'une annonce neuve. Si le compte appartient à la conciergerie, cet actif part avec elle le jour de la rupture, et vous repartez de zéro. Avec un [co-hôte Airbnb](/blog/co-hote-airbnb), c'est vous qui invitez la personne sur votre annonce : vous en restez le titulaire.
 
 **5. Que récupérez-vous à la fin du contrat ?** Les réservations déjà enregistrées, le calendrier, les coordonnées de vos voyageurs réguliers, les données de performance de votre bien : le contrat doit dire noir sur blanc ce qui vous est restitué, sous quelle forme et sous quel délai. La sortie se négocie à l'entrée. Après, vous ne pesez plus rien.
 

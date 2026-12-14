@@ -66,7 +66,7 @@ Nuit à 100 €, hors ménage et taxe de séjour. Calcul Coolok, novembre 2026, 
 
 61,86 €. C'est le chiffre à mettre en face de votre crédit et de vos charges, et je ne vais pas vous dire que 38 € sur 100, c'est peu. Mais regardez de mon côté. Ma commission se calcule sur les revenus encaissés après frais des plateformes. Sur une nuit restée à 100 €, elle passe de 20,00 € à 16,28 € HT : quand Airbnb prend plus, je touche moins. Si le logement ne loue pas, je ne gagne rien.
 
-Toutes les conciergeries ne comptent pas comme ça. Sur 17 relevées le 4 novembre 2026, 2 calculent sur le brut, 7 après les frais de plateforme, et 8 ne le précisent pas sur la page lue. Le détail est dans le guide du [tarif d'une conciergerie Airbnb](/blog/tarif-conciergerie-airbnb), et ma base de calcul sur la [grille de tarifs](/tarifs).
+Toutes les conciergeries ne comptent pas comme ça. Sur 17 relevées le 4 novembre 2026, 2 calculent sur le brut, 7 après les frais de plateforme, et 8 ne le précisent pas sur la page lue. Le détail est dans le guide du [tarif d'une conciergerie Airbnb](/blog/tarif-conciergerie-airbnb), et ma base de calcul sur la [grille de tarifs](/tarifs). Vous hésitez avec un co-hôte ? Dans l'outil d'Airbnb, sa part se calcule elle aussi après les frais d'Airbnb : je pose les deux calculs côte à côte dans le guide [co-hôte Airbnb ou conciergerie](/blog/co-hote-airbnb).
 
 ## Frais Airbnb propriétaire : le ménage n'y échappe pas
 

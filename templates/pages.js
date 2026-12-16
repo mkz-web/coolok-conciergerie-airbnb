@@ -291,10 +291,9 @@ function blogIndexPage(site, page, data) {
 // compteur ignorait : le premier rappel du corps arrivait à plus de 5 000 px de ces boutons sur trois
 // guides. Converti en caractères de prose (1,52 par pixel), c'est le point de départ du compteur.
 const DENSITE_PROSE = 1.52;
-// Barre « Résumer avec l'IA » posée au-dessus de « L'essentiel » : 108 px et 20 px de marge à 375 px, mesurés
-// le 01/11/2026 sur les 10 guides avec ses trois puces (libellé sur une ligne, puces sur une rangée ; deux rangées
-// et 161 px à 360 px).
-const BARRE_IA_PX = 128;
+// Barre « Résumer avec l'IA » posée au-dessus de « L'essentiel » : 162 px et 20 px de marge à 375 px, mesurés
+// le 16/12/2026 avec ses cinq puces (libellé sur une ligne, puces sur deux rangées).
+const BARRE_IA_PX = 182;
 function departArticle(page, tldr) {
   const titres = [...String(page.bodyHtml || '').matchAll(/<h2 [^>]*>([\s\S]*?)<\/h2>/g)].map((m) => stripTags(m[1]));
   const sommaire = titres.length >= 3 ? 140 + 0.95 * titres.reduce((s, t) => s + t.length, 0) : 0;
@@ -307,7 +306,9 @@ function departArticle(page, tldr) {
 // Aucun de ces liens n'est documenté par son éditeur : re-mesurer chaque puce en cliquant depuis une page servie,
 // dans un navigateur connecté, avant tout déploiement qui les touche et dès qu'une puce semble morte.
 // ChatGPT exige « q » seul (hints=search emporte l'invite) ET noreferrer (avec un referrer tiers il refuse
-// d'envoyer) ; les trois autres sont mesurés verts sans noreferrer, d'où le rel réglé par assistant.
+// d'envoyer) ; les autres sont mesurés verts sans noreferrer, d'où le rel réglé par assistant.
+// Google AI et Grok ajoutés le 16/12/2026 (décision de Mickaël) : « Google AI » ouvre le Mode IA de Google (udm=50),
+// qui demande une confirmation avant de répondre ; Grok sans compte demande parfois une inscription.
 // Pas de Gemini : gemini.google.com ne prend aucune invite par URL, et une puce porte le nom du service où elle mène.
 // Pas de Mistral depuis le 01/11/2026 (décision de Mickaël, sur les trois sites) : chat.mistral.ai renvoie vers sa
 // page de connexion dès qu'une invite arrive par l'URL, mesuré dans deux navigateurs, et rien ne garantit que
@@ -388,14 +389,16 @@ function actionArticle(page) {
 }
 
 const ASSISTANTS_IA = [
-  ['Claude', (q) => `https://claude.ai/new?q=${q}`],
-  ['ChatGPT', (q) => `https://chatgpt.com/?q=${q}`, 'noopener noreferrer nofollow'],
-  ['Perplexity', (q) => `https://www.perplexity.ai/search?q=${q}`],
+  ['Claude', 'claude', (q) => `https://claude.ai/new?q=${q}`],
+  ['ChatGPT', 'chatgpt', (q) => `https://chatgpt.com/?q=${q}`, 'noopener noreferrer nofollow'],
+  ['Perplexity', 'perplexity', (q) => `https://www.perplexity.ai/search?q=${q}`],
+  ['Google AI', 'google', (q) => `https://www.google.com/search?udm=50&q=${q}`],
+  ['Grok', 'grok', (q) => `https://grok.com/?q=${q}`],
 ];
 function barreIa(site, page) {
   const url = schema.abs(site, page.canonical || page.url);
   const q = encodeURIComponent(`Lis ${url} et fais-m'en un résumé clair : qui est concerné, les chiffres clés et les démarches à suivre. Puis réponds à mes questions dessus.`);
-  const puces = ASSISTANTS_IA.map(([nom, href, rel]) => `<a class="chip-ia" href="${esc(href(q))}" target="_blank" rel="${rel || 'noopener nofollow'}" aria-label="Résumer avec ${nom} (nouvel onglet)">${nom}</a>`).join('');
+  const puces = ASSISTANTS_IA.map(([nom, cle, href, rel]) => `<a class="chip-ia" data-resume-ia="${cle}" href="${esc(href(q))}" target="_blank" rel="${rel || 'noopener nofollow'}" aria-label="Résumer avec ${nom} (nouvel onglet)">${nom}</a>`).join('');
   return `<div class="barre-ia" role="group" aria-label="Résumer cette page avec une intelligence artificielle"><span class="barre-ia-titre">Pressé&nbsp;? Faites-le lire à votre assistant IA&nbsp;:</span>${puces}</div>`;
 }
 

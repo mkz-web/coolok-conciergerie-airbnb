@@ -632,6 +632,17 @@
     if (typeof window.gtag === 'function') window.gtag('event', 'contact_telephone', { transport_type: 'beacon' });
   });
 
+  // Barre « Résumer avec l'IA » des guides (16/12/2026) : un événement par assistant cliqué, resume_ia_claude,
+  // resume_ia_chatgpt, resume_ia_perplexity, resume_ia_google ou resume_ia_grok. gtag n'existe qu'après consentement.
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-resume-ia]') : null;
+    if (!a) return;
+    var nom = 'resume_ia_' + a.getAttribute('data-resume-ia');
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: nom });
+    if (typeof window.gtag === 'function') window.gtag('event', nom, { page: location.pathname, transport_type: 'beacon' });
+  });
+
   // Bouton d'action d'un guide (05/12/2026) : data-cta vaut « famille:emplacement » (reglementation, rentabilite, tarifs
   // ou autre ; haut, corps, fin, cote ou auteur), posé par le gabarit des articles. Mesure quelle promesse fait cliquer.
   document.addEventListener('click', function (e) {

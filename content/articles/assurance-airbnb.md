@@ -6,7 +6,7 @@ slug: assurance-airbnb
 date: 2026-12-16
 category: "Conciergerie"
 image: /assets/img/articles/assurance-airbnb.webp
-image_alt: "Deux mains photographient au téléphone une lampe brisée sur le parquet d'un salon meublé, près d'un canapé bleu"
+image_alt: "Cuisine d'un logement meublé : îlot en marbre, tabourets en bois, placards verts et suspensions en laiton"
 keywords: ["assurance airbnb", "aircover airbnb", "assurance airbnb propriétaire", "assurance pno airbnb", "caution airbnb", "assurance location courte durée"]
 related: ["/blog/conciergerie-courte-duree", "/blog/meilleure-conciergerie-airbnb", "/blog/commission-airbnb"]
 tribune_a_valider: false

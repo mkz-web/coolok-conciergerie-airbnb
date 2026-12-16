@@ -4,6 +4,10 @@
  "base": "/simulateur-locatif",
  "host": "estimation.coolok.co",
  "noindex": true,
+ "hero": {
+  "eyebrow": "Audit gratuit",
+  "lead": "Deux minutes pour décrire votre bien et dire où il se trouve : Thierry Moraldo, le fondateur, l'étudie lui-même et vous envoie un audit chiffré sous 48 h ouvrées. Gratuit, sans engagement."
+ },
  "title": "Audit Airbnb gratuit de votre logement | Coolok",
  "leadPage": "estimation.coolok.co (campagne)",
  "bandeauEnBas": true,

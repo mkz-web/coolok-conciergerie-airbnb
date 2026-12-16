@@ -243,45 +243,50 @@ B.simulateur = (b, ctx) => {
   // etapes (ou suivi) : compteur d'étapes sans cookie vers /api/etape (data-etapes, assets/js/site.js, mentions légales 5.9).
   // Depuis le 09/12/2026, le fondateur et la note Google sont sur tous les simulateurs (l'option preuve n'a plus d'effet).
   const f = ctx.site.founder;
-  const nom = b.nomFacultatif ? '<label>Nom (facultatif)<input type="text" name="nom" autocomplete="family-name"></label>' : '<label>Nom<input type="text" name="nom" required autocomplete="family-name"></label>';
+  const nom = b.nomFacultatif ? '<label>Nom (facultatif)<input type="text" name="nom" autocomplete="family-name"></label>' : `<label>Nom<input type="text" name="nom" required autocomplete="family-name"${ctx.page.host ? '' : ' toolparamdescription="Nom de famille de la personne"'}></label>`;
   const alt = b.alt ? `\n  <p class="sim-alt">${inline(b.alt.text)} <a href="${esc(b.alt.href)}" rel="noopener" target="_blank">${inline(b.alt.label)}</a></p>` : '';
   // Tunnel à une question par écran (09/12/2026, d'après les meilleurs tunnels relevés : HostnFly, Airbnb, Venture Harbour,
   // NN/g ; note _build/tunnel-parfait-2026-12-09/) : la commune, puis quatre réponses au toucher, l'adresse, enfin les
   // coordonnées. Une tuile est un bouton radio habillé ; un toucher passe à la question suivante (assets/js/site.js).
-  const tuiles = (name, items, cols) => `<div class="sim-tuiles sim-tuiles-${cols}" role="radiogroup">${items.map(([v, grand, petit]) => `<label class="sim-tuile"><input type="radio" name="${name}" value="${esc(v)}" required><span><strong>${esc(grand)}</strong>${petit ? `<small>${esc(petit)}</small>` : ''}</span></label>`).join('')}</div>`;
+  const tuiles = (name, items, cols) => `<div class="sim-tuiles sim-tuiles-${cols}" role="radiogroup">${items.map(([v, grand, petit]) => `<label class="sim-tuile"><input type="radio" name="${name}" value="${esc(v)}" required><span><strong>${esc(grand)}</strong>${petit ? `${agent ? ' ' : ''}<small>${esc(petit)}</small>` : ''}</span></label>`).join('')}</div>`;
   // Commune et adresse : une case de saisie avec propositions (09/12/2026, demande de Mickaël : « privilégier l'ensemble
   // des villes ») : toutes les communes d'Île-de-France (liste du build, chargée par le script), puis les adresses de la
   // Base Adresse Nationale de la commune choisie (/api/adresse du Worker). Les cases visibles n'ont pas de nom : seuls
   // les champs cachés, remplis au choix d'une proposition, partent avec le formulaire.
-  const combo = (id, libelle, placeholder, inputmode) => `<div class="sim-combo">
+  // Outil WebMCP « preparer_demande_audit » (16/12/2026) : seulement là où les outils du site sont chargés, donc jamais sur la
+  // page de campagne. Les cases sans nom y en reçoivent un pour entrer dans le schéma lu par l'agent ; le script ne les
+  // envoie pas (serialize), il en tire la commune et l'adresse des champs cachés, comme pour un visiteur.
+  const agent = !ctx.page.host;
+  const dit = (texte) => agent ? ` toolparamdescription="${esc(texte)}"` : '';
+  const combo = (id, libelle, placeholder, nomAgent, texteAgent) => `<div class="sim-combo">
         <label for="${id}">${libelle}</label>
-        <input type="text" id="${id}" class="sim-saisie" required autocomplete="off" autocapitalize="off" spellcheck="false"${inputmode ? ` inputmode="${inputmode}"` : ''} placeholder="${esc(placeholder)}" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="${id}-liste" aria-describedby="${id}-statut">
+        <input type="text" id="${id}"${agent ? ` name="${nomAgent}"` : ''} class="sim-saisie" required autocomplete="off" autocapitalize="off" spellcheck="false"${dit(texteAgent)} placeholder="${esc(placeholder)}" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="${id}-liste" aria-describedby="${id}-statut">
         <ul class="sim-liste" id="${id}-liste" role="listbox" aria-label="${esc(libelle)}" hidden></ul>
         <p class="sim-statut" id="${id}-statut" aria-live="polite"></p>
       </div>`;
   const NB = 7;
-  const q = (n, titre, corps, aide) => `<fieldset class="sim-step" data-step="${n}"${n > 1 ? ' hidden' : ''}><legend class="sim-q" tabindex="-1">${titre}</legend>${aide ? `<p class="sim-aide">${aide}</p>` : ''}
+  const q = (n, titre, corps, aide, texteAgent) => `<fieldset class="sim-step" data-step="${n}"${n > 1 ? ' hidden' : ''}${texteAgent ? dit(texteAgent) : ''}><legend class="sim-q" tabindex="-1">${titre}</legend>${aide ? `<p class="sim-aide">${aide}</p>` : ''}
       ${corps}
     </fieldset>`;
   return `${sectionOpen(b, 'simulateur-section')}<div class="sim sim-quiz${b.compact ? ' sim-compact' : ''}" id="simulateur" data-nb="${NB}"${b.suivi ? ` data-suivi="${esc(b.suivi)}"` : ''}${b.suivi || b.etapes ? ' data-etapes' : ''} data-communes='${esc(JSON.stringify(communes))}' data-liste="${esc(ctx.site.assets.communes)}">
   <div class="sim-tete"><button class="sim-retour" type="button" data-prev hidden>‹ Retour</button><p class="sim-compteur" aria-live="polite">Question <span class="sim-n">1</span> sur ${NB}</p><div class="sim-barre" aria-hidden="true"><span style="width:${Math.round(100 / (NB + 1))}%"></span></div></div>
-  <form class="lead-form sim-form" method="post" action="/api/lead" data-kind="simulateur" novalidate>
-    <input type="hidden" name="kind" value="simulateur"><input type="hidden" name="page" value="${esc(ctx.page.leadPage || ctx.page.url)}"><input type="hidden" name="estimation" value=""><input type="hidden" name="duree" value=""><div class="hp" aria-hidden="true"><label>Site web<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+  <form class="lead-form sim-form" method="post" action="/api/lead" data-kind="simulateur" novalidate${agent ? ` toolname="preparer_demande_audit" tooldescription="${esc("Prépare une demande d'audit gratuit d'un logement à louer en courte durée en Île-de-France, étudiée par le fondateur de Coolok sous 48 h ouvrées. Pour le propriétaire du logement. Demander à la personne chaque information, ne rien inventer. L'agent remplit, la personne relit, coche son accord et envoie elle-même. Prepares a free rental audit request; the person reviews and sends it.")}"` : ''}>
+    <input type="hidden" name="kind" value="simulateur"><input type="hidden" name="page" value="${esc(ctx.page.leadPage || ctx.page.url)}"><input type="hidden" name="estimation" value=""><input type="hidden" name="duree" value=""><div class="hp" aria-hidden="true"><label>Site web<input type="text" name="website" tabindex="-1" autocomplete="off"${dit('Laisser vide')}></label></div>
     ${q(1, 'Où se trouve votre logement ?', `<input type="hidden" name="commune" value=""><input type="hidden" name="commune_insee" value="">
-      ${combo('sim-commune', 'Commune du logement', 'Nom ou code postal')}
+      ${combo('sim-commune', 'Commune du logement', 'Nom ou code postal', 'commune_saisie', "Commune du logement, en Île-de-France : son nom, sans code postal")}
       <button class="btn btn-primary btn-lg" type="button" data-next="2">Continuez</button>`)}
-    ${q(2, 'Quel type de logement ?', tuiles('type_bien', [['appartement', 'Appartement'], ['maison', 'Maison']], 2))}
-    ${q(3, 'Combien de chambres ?', tuiles('chambres', [['0', 'Studio', 'sans chambre'], ['1', '1', 'chambre'], ['2', '2', 'chambres'], ['3', '3', 'chambres'], ['4', '4', 'chambres'], ['5', '5 et +', 'chambres']], 3))}
-    ${q(4, 'Combien de salles de bain ?', tuiles('salles_de_bain', [['1', '1'], ['2', '2'], ['3', '3'], ['4', '4 et +']], 4))}
-    ${q(5, 'Où en est le logement aujourd’hui ?', tuiles('situation', [['vide', 'Vide ou en cours d’achat'], ['secondaire', 'Résidence secondaire', 'que j’utilise parfois'], ['classique', 'Loué à l’année', 'location classique'], ['airbnb-solo', 'Déjà en courte durée', 'je m’en occupe seul'], ['conciergerie', 'Confié à une conciergerie', 'je veux changer']], 1))}
+    ${q(2, 'Quel type de logement ?', tuiles('type_bien', [['appartement', 'Appartement'], ['maison', 'Maison']], 2), '', 'Type de logement')}
+    ${q(3, 'Combien de chambres ?', tuiles('chambres', [['0', 'Studio', 'sans chambre'], ['1', '1', 'chambre'], ['2', '2', 'chambres'], ['3', '3', 'chambres'], ['4', '4', 'chambres'], ['5', '5 et +', 'chambres']], 3), '', 'Nombre de chambres : 0 pour un studio, 5 pour cinq et plus')}
+    ${q(4, 'Combien de salles de bain ?', tuiles('salles_de_bain', [['1', '1'], ['2', '2'], ['3', '3'], ['4', '4 et +']], 4), '', 'Nombre de salles de bain : 4 pour quatre et plus')}
+    ${q(5, 'Où en est le logement aujourd’hui ?', tuiles('situation', [['vide', 'Vide ou en cours d’achat'], ['secondaire', 'Résidence secondaire', 'que j’utilise parfois'], ['classique', 'Loué à l’année', 'location classique'], ['airbnb-solo', 'Déjà en courte durée', 'je m’en occupe seul'], ['conciergerie', 'Confié à une conciergerie', 'je veux changer']], 1), '', "Situation actuelle. vide : vide ou en cours d'achat ; secondaire : résidence secondaire ; classique : loué à l'année ; airbnb-solo : déjà en courte durée, sans aide ; conciergerie : confié à une conciergerie")}
     ${q(6, 'Quelle est son adresse ?', `<input type="hidden" name="adresse" value=""><input type="hidden" name="adresse_id" value=""><input type="hidden" name="adresse_libre" value="">
-      ${combo('sim-adresse', 'Numéro et rue', 'Numéro puis nom de la rue')}
-      <label class="consent sim-libre"><input type="checkbox"> <span>Mon adresse n’est pas proposée</span></label>
+      ${combo('sim-adresse', 'Numéro et rue', 'Numéro puis nom de la rue', 'adresse_saisie', 'Numéro puis nom de la rue du logement, sans la commune')}
+      <label class="consent sim-libre"><input type="checkbox"${agent ? ' name="adresse_hors_liste"' : ''}${dit("Donner false : la personne la coche elle-même si son adresse n'est pas proposée")}> <span>Mon adresse n’est pas proposée</span></label>
       <button class="btn btn-primary btn-lg" type="button" data-next="7">Continuez</button>`, 'Thierry compare votre logement aux annonces de votre quartier. Elle ne sert qu’à cet audit.')}
     ${q(7, 'Où vous envoyer votre audit ?', `<div class="sim-preuve"><img src="${esc(f.image)}" alt="${esc(f.name)}" width="56" height="56" loading="lazy"><p><strong>${esc(f.name)}, le fondateur, étudie votre logement lui-même.</strong> Il vous appelle une fois pour vous présenter l’audit, jamais pour du démarchage.</p></div>
-      <div class="form-row"><label>Prénom<input type="text" name="prenom" required autocomplete="given-name"></label>${nom}</div>
-      <div class="form-row"><label>Email<input type="email" name="email" required autocomplete="email"></label><label>Téléphone<input type="tel" name="telephone" required autocomplete="tel" inputmode="tel"></label></div>
-      <label class="consent"><input type="checkbox" name="consent" required> <span>J'accepte que Coolok me recontacte pour cet audit (<a href="/mentions-legales#donnees-personnelles"${ctx.page.host ? ' rel="noopener" target="_blank"' : ''}>données personnelles</a>).</span></label>
+      <div class="form-row"><label>Prénom<input type="text" name="prenom" required autocomplete="given-name"${dit('Prénom de la personne')}></label>${nom}</div>
+      <div class="form-row"><label>Email<input type="email" name="email" required autocomplete="email"${dit("Adresse e-mail où recevoir l'audit")}></label><label>Téléphone<input type="tel" name="telephone" required autocomplete="tel" inputmode="tel"${dit("Téléphone où Thierry présente l'audit, un seul appel")}></label></div>
+      <label class="consent"><input type="checkbox" name="consent" required${dit('Donner false : la personne coche elle-même son accord pour être recontactée')}> <span>J'accepte que Coolok me recontacte pour cet audit (<a href="/mentions-legales#donnees-personnelles"${ctx.page.host ? ' rel="noopener" target="_blank"' : ''}>données personnelles</a>).</span></label>
       <button class="btn btn-primary btn-lg" type="submit">Recevez votre audit sous 48 h</button>
       <p class="form-note">Gratuit, sans engagement. Audit envoyé sous 48 h ouvrées.</p>`)}
   </form>${alt}

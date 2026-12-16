@@ -81,7 +81,7 @@
   function serialize(form) {
     var data = {};
     $$('input,select,textarea', form).forEach(function (el) {
-      if (!el.name) return;
+      if (!el.name || /^(commune_saisie|adresse_saisie|adresse_hors_liste)$/.test(el.name)) return; // seuls leurs champs cachés partent
       if (el.type === 'radio') { if (el.checked) data[el.name] = el.value; return; }
       if (el.type === 'checkbox') data[el.name] = el.checked ? 'oui' : '';
       else data[el.name] = el.value;
@@ -120,7 +120,7 @@
         .then(function (res) {
           if (res.ok && res.j && res.j.redirect) {
             resultatEnvoi(form, 'envoi_ok');
-            if (rendre) rendre('Demande envoyée à Coolok. Réponse sous 24 h ouvrées.');
+            if (rendre) rendre(form.getAttribute('data-kind') === 'simulateur' ? 'Demande d\'audit envoyée à Coolok. Audit sous 48 h ouvrées.' : 'Demande envoyée à Coolok. Réponse sous 24 h ouvrées.');
             setTimeout(function () { location.href = res.j.redirect; }, rendre ? 600 : 0);
             return;
           }
@@ -235,7 +235,8 @@
       if (numero) numero.textContent = String(n);
       if (barreSim) barreSim.style.width = Math.round(n / (NB + 1) * 100) + '%';
     }
-    function go(n) {
+    // amener : remonte ou descend jusqu'au simulateur (rempli par un agent alors que la personne est ailleurs dans la page).
+    function go(n, amener) {
       if (n < 1 || n > NB) return;
       signaler(n);
       if (n > 1) { etape('bouton_vu'); etape('premier_champ'); }
@@ -251,7 +252,7 @@
         if (r.height > 0 && r.top < 1 && r.bottom > masque) masque = r.bottom;
       });
       var top = Math.max(0, sim.getBoundingClientRect().top + window.pageYOffset - masque - 16);
-      if (window.pageYOffset > top) {
+      if (amener || window.pageYOffset > top) {
         var html = document.documentElement;
         var avant = html.style.scrollBehavior;
         html.style.scrollBehavior = 'auto';
@@ -547,6 +548,68 @@
       for (var i = 0; i < communes.length; i++) if (slug && communes[i].s === slug && communes[i].i) { choisirCommune(communes[i], false); afficher(2); return; }
     }
     preselection();
+
+    // Simulateur rempli par l'agent IA du navigateur (WebMCP, 16/12/2026). Il écrit dans les cases sans passer par les
+    // écrans : la commune et l'adresse sont rapprochées des listes comme pour un visiteur, puis le simulateur s'ouvre sur
+    // le premier écran à compléter, sinon sur le dernier, avec le rappel de toutes les réponses à relire. Rien ne part :
+    // la personne coche son accord et envoie.
+    function rappelAgent() {
+      var dernier = steps[NB - 1];
+      var p = $('.sim-relire', dernier);
+      if (!p) { p = document.createElement('p'); p.className = 'callout callout-info sim-relire'; p.setAttribute('role', 'status'); dernier.insertBefore(p, $('.form-row', dernier)); }
+      var choix = ['type_bien', 'chambres', 'salles_de_bain', 'situation'].map(function (nom) {
+        var el = $('input[name="' + nom + '"]:checked', form);
+        var t = el ? $('strong', el.parentNode).textContent.toLowerCase() : '';
+        if (nom === 'chambres' && el && el.value !== '0') t += el.value === '1' ? ' chambre' : ' chambres';
+        if (nom === 'salles_de_bain') t += el && el.value === '1' ? ' salle de bain' : ' salles de bain';
+        return t;
+      });
+      var fine = String.fromCharCode(160); // espace insécable : la ponctuation ne passe jamais seule à la ligne
+      p.textContent = 'Rempli par votre assistant, à relire' + fine + ': ' + [champAdresse.value || champCommune.value].concat(choix).join(', ') + '. Pour corriger, touchez «' + fine + 'Retour' + fine + '».';
+    }
+    function ouvrirPourRelire() {
+      var n = 1;
+      while (n < NB && $$('input', steps[n - 1]).every(function (el) { return el.checkValidity(); })
+        && (n !== 1 || champCommune.value) && (n !== 6 || champAdresse.value)) n++;
+      estimate();
+      if (n === NB) rappelAgent();
+      go(n, true);
+    }
+    function remplirParAgent() {
+      var rue = saisieAdresse.value.trim();
+      clearTimeout(minuteurAdresse);
+      if (libre()) { caseLibre.checked = false; champLibre.value = ''; }
+      controlerCommune();
+      if (!champInsee.value) { ouvrirPourRelire(); return; }
+      // Changer de commune vide l'adresse : celle de l'agent est remise avant d'être cherchée.
+      if (saisieAdresse.value !== rue) saisieAdresse.value = rue;
+      if (rue.length < 3) { ouvrirPourRelire(); return; }
+      fetch('/api/adresse?q=' + encodeURIComponent(rue) + '&citycode=' + encodeURIComponent(champInsee.value), { credentials: 'omit' })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (j) {
+          var fs = (j && j.features) || [];
+          var debut = norm(rue).split(' ')[0];
+          var nums = fs.filter(function (f) { return f.type === 'housenumber' && norm(f.nom).split(' ')[0] === debut; });
+          var justes = nums.filter(function (f) { return norm(rue).indexOf(norm(f.nom)) === 0; });
+          if (justes.length === 1 || nums.length === 1) choisirAdresse(justes[0] || nums[0]);
+          else { ca.montrer(fs, rendreAdresse); ca.statut(fs.length ? 'Choisissez votre adresse dans la liste.' : 'Aucune adresse trouvée : vérifiez le numéro et la rue, ou cochez « Mon adresse n’est pas proposée ».'); }
+        })
+        .catch(function () { passerEnLibre('La recherche d’adresse ne répond pas : relisez l’adresse, elle sera vérifiée par Thierry.'); controlerAdresse(); })
+        .then(ouvrirPourRelire);
+    }
+    if ('modelContext' in document && form.hasAttribute('toolname') && saisieCommune && saisieAdresse) {
+      var dernierAppel = 0;
+      var surAppel = function (e) {
+        if (e.toolName && e.toolName !== form.getAttribute('toolname')) return;
+        if (Date.now() - dernierAppel < 500) return; // l'événement arrive par le document et par la fenêtre
+        dernierAppel = Date.now();
+        // Une commune absente de la liste tant qu'elle se charge : on attend le fichier avant de la chercher.
+        if (liste || listeEchec) remplirParAgent(); else apresListe = remplirParAgent;
+      };
+      if (document.modelContext.addEventListener) document.modelContext.addEventListener('toolactivated', surAppel);
+      window.addEventListener('toolactivated', surAppel);
+    }
+
     form.addEventListener('submit', function (e) {
       if (courant < NB) { e.preventDefault(); e.stopImmediatePropagation(); suivant(); return; }
       estimate();

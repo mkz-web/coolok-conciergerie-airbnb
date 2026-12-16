@@ -241,8 +241,8 @@ async function handleLead(request, env, url, connecteur) {
     if (e.trop) { ecarte('trop-volumineux'); return refus('Envoi trop volumineux', 413); }
     return json({ ok: false, error: 'Corps illisible' }, 400);
   }
-  const kind = clean(body.kind, 20) === 'simulateur' ? 'simulateur' : 'contact';
-  const redirect = kind === 'simulateur' ? '/merci-simulateur' : '/merci-contact';
+  const kind = ['simulateur', 'livret'].includes(clean(body.kind, 20)) ? clean(body.kind, 20) : 'contact';
+  const redirect = '/merci-' + kind;
   const done = () => wantsJson ? json({ ok: true, redirect }) : Response.redirect(url.origin + redirect, 303);
 
   const filtre = (raison, extra) => ecarte(raison, kind, extra);
@@ -277,6 +277,17 @@ async function handleLead(request, env, url, connecteur) {
     user_agent: clean(request.headers.get('user-agent'), 200),
   };
   lead.nom_complet = (lead.prenom + ' ' + lead.nom).trim();
+  // Livret à télécharger (16/12/2026) : l'e-mail seul est obligatoire. Les deux accords sont facultatifs, et le message
+  // dit à Thierry ce qu'il a le droit de faire : sans accord, ni e-mail ni appel commercial.
+  if (kind === 'livret') {
+    const ecrire = clean(body.ecrire, 5) === 'oui', rappel = clean(body.rappel, 5) === 'oui';
+    if (!rappel) lead.telephone = '';
+    lead.prenom = ''; lead.nom = ''; lead.adresse = '';
+    lead.nom_complet = 'Demande de livret';
+    lead.consent = ecrire || rappel ? 'oui' : 'non';
+    lead.message = `Peut recevoir un e-mail de Coolok : ${ecrire ? 'OUI' : 'NON'}. Demande à être rappelé : ${rappel ? 'OUI' : 'NON'}.`;
+    lead.rappel = rappel;
+  }
   lead.origine = connecteur ? origineConnecteur(lead.user_agent) : origineLead(lead.url, lead.referrer);
   // Avant les champs obligatoires et le consentement : un envoi sans consentement qui porte un lien prouve le filtre en
   // ligne sans créer de lead (recette-durcissement.mjs). Refus visible : une personne réelle peut retirer le lien.
@@ -286,6 +297,10 @@ async function handleLead(request, env, url, connecteur) {
   if (kind === 'contact') {
     // Contact : téléphone facultatif ; l'e-mail reste obligatoire (il sert de « Répondre à » dans l'e-mail de notification).
     if (!lead.prenom || !emailOk) return refus('Prénom et email sont obligatoires');
+  } else if (kind === 'livret') {
+    if (!emailOk) return refus('Indiquez une adresse e-mail valide pour obtenir le livret');
+    if (lead.rappel && lead.telephone.replace(/\D/g, '').length < 9) return refus('Indiquez votre téléphone pour être rappelé, ou décochez la case');
+    delete lead.rappel;
   } else {
     if (!lead.prenom || !emailOk || !lead.telephone) return refus('Prénom, email et téléphone sont obligatoires');
     // Depuis le tunnel à une question par écran (09/12/2026), la surface n'est plus demandée : elle reste acceptée
@@ -306,7 +321,7 @@ async function handleLead(request, env, url, connecteur) {
     if (numero && !lead.adresse.toLowerCase().startsWith(numero.toLowerCase())) lead.adresse = (numero + ' ' + lead.adresse).slice(0, 214);
     if (lead.adresse.length < 8 || !ADRESSE_AVEC_NUMERO.test(lead.adresse)) return refus("Adresse complète du logement obligatoire : numéro de rue, rue et code postal (rechargez la page si ces champs ne s'affichent pas)");
   }
-  if (lead.consent !== 'oui') return wantsJson ? json({ ok: false, error: 'Merci de cocher la case de consentement' }, 422) : new Response('Consentement requis.', { status: 422 });
+  if (kind !== 'livret' && lead.consent !== 'oui') return wantsJson ? json({ ok: false, error: 'Merci de cocher la case de consentement' }, 422) : new Response('Consentement requis.', { status: 422 });
   // Adresse du simulateur contrôlée dans la Base Adresse Nationale (09/12/2026), après tous les refus : seul un envoi
   // qui sera écrit coûte un appel au géocodage.
   if (kind === 'simulateur') lead.adresse_verifiee = await verifierAdresse(env, lead.adresse, clean(body.commune_insee, 5).toUpperCase());
@@ -1077,6 +1092,8 @@ export default {
     else if (path.startsWith('/assets/') || path === '/favicon.ico') extra['Cache-Control'] = 'public, max-age=86400';
     // Modules et données des outils pour agents : jamais dans un index, revalidés à chaque chargement (leurs adresses
     // sont fixes : une version gardée en cache mélangerait un ancien module et de nouvelles données).
+    // Livret (16/12/2026) : il se demande par le formulaire, jamais dans un moteur ; revalidé, il peut être remplacé sans changer d'adresse.
+    if (path.startsWith('/assets/livret/')) { extra['X-Robots-Tag'] = 'noindex'; extra['Cache-Control'] = 'public, max-age=0, must-revalidate'; }
     if (path.startsWith('/agents/')) { extra['X-Robots-Tag'] = 'noindex'; extra['Cache-Control'] = 'public, max-age=0, must-revalidate'; }
     if (path === '/.well-known/ard.json') { extra['Access-Control-Allow-Origin'] = '*'; extra['Cache-Control'] = 'public, max-age=3600'; }
     // Le chemin /404 lui-même répondait 200 (404.html servi comme une page ordinaire, mesuré le 11/10/2026) : le statut suit le sens de la page.

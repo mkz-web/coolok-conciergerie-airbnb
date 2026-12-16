@@ -599,4 +599,21 @@ button.sim-tuile{font:inherit;padding:0;border:0;background:none;text-align:inhe
 .header-cta{display:none}
 @media(min-width:768px){.header-cta{display:inline-flex}}
 span.rating-link:hover{text-decoration:none}
+/* Livret à télécharger (16/12/2026), sous « Ce que dit la loi ». */
+.livret-section{padding-top:0}
+.livret{max-width:860px;margin:0 auto;background:var(--cream);border:1px solid var(--line-2);border-radius:var(--radius);display:grid;gap:1.1rem;padding:1.25rem}
+.livret-haut{display:grid;gap:1rem}
+.livret-haut img{width:100%;max-width:420px;height:auto;border-radius:var(--radius-sm);box-shadow:var(--shadow-2)}
+.livret-haut h3{margin:0 0 .4rem;font-size:var(--fs-2);line-height:1.2}
+.livret-haut p{margin:0}
+.livret .lead-form{background:none;border:0;box-shadow:none;padding:0;align-content:start}
+.livret .lead-form .consent{font-size:1rem!important;min-height:44px;align-items:center;color:var(--ink)!important}
+.livret .lead-form .consent input{margin-top:0}
+.livret .livret-tel[hidden]{display:none}
+.livret .btn{width:100%}
+@media(min-width:768px){.livret{grid-template-columns:5fr 6fr;gap:2rem;padding:2rem;align-items:center}}
+.merci h2{margin-top:2.5rem}
+.merci .narrow>ul:not(.check-list){max-width:60ch}
+.merci .narrow>ul:not(.check-list) li{margin-bottom:.8rem}
+.merci .check-list:empty{display:none}
 @media print{.site-header,.sticky-cta,.wa-bubble,.cta-band,.mid-cta{display:none}}

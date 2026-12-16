@@ -138,6 +138,21 @@
     });
   });
 
+  // Livret (16/12/2026) : le téléphone n'apparaît, et n'est obligatoire, que si la personne demande un rappel. Un livret
+  // obtenu envoie livret_demande à GA4 (après consentement seulement).
+  $$('form[data-kind="livret"]').forEach(function (f) {
+    var caseRappel = $('input[data-ouvre="telephone"]', f), bloc = $('.livret-tel', f);
+    var tel = bloc && $('input', bloc);
+    if (!caseRappel || !tel) return;
+    var regler = function () { bloc.hidden = !caseRappel.checked; tel.required = caseRappel.checked; };
+    caseRappel.addEventListener('change', regler);
+    regler();
+    f.addEventListener('lead-resultat', function (e) {
+      if (!e || e.detail !== 'envoi_ok') return;
+      if (typeof window.gtag === 'function') window.gtag('event', 'livret_demande', { page: location.pathname, transport_type: 'beacon' });
+    });
+  });
+
   // Simulateur à une question par écran (09/12/2026, d'après les meilleurs tunnels relevés : HostnFly, Airbnb,
   // Venture Harbour, NN/g ; note _build/tunnel-parfait-2026-12-09/). Écrans : commune, type, chambres, salles de bain,
   // situation, adresse, coordonnées. Un toucher sur une tuile passe à la question suivante ; au clavier, Espace choisit

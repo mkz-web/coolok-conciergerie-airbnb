@@ -1,0 +1,33 @@
+{
+ "url": "/merci-livret",
+ "type": "merci",
+ "noindex": true,
+ "title": "Votre livret est prêt à télécharger | Coolok",
+ "description": "Téléchargez le livret Coolok « Louer en règle en petite couronne » et lisez les règles qui ont changé depuis son relevé du 3 septembre 2026.",
+ "h1": "Votre livret est prêt",
+ "text": "Ouvrez-le maintenant et gardez-le sur votre appareil : nous ne l'envoyons pas par e-mail.",
+ "next": [],
+ "ctas": [
+  {
+   "label": "Ouvrez le livret (PDF, 11 pages)",
+   "href": "/assets/livret/coolok-louer-en-regle-petite-couronne.pdf",
+   "icon": "doc"
+  }
+ ],
+ "misesAJour": {
+  "h2": "Ce qui a changé depuis le livret",
+  "intro": "Le livret donne les règles relevées le 3 septembre 2026. Pour ces quatre points, suivez cette page, mise à jour le 16 décembre 2026.",
+  "items": [
+   "**Ivry-sur-Seine (pages 5 et 9)** : le règlement a été voté le 15 octobre 2026. Une résidence secondaire demande une autorisation de trois ans, dès le premier jour de location et pour un seul logement par propriétaire. Une résidence principale se loue 90 jours par an au plus. [Lisez la page Ivry-sur-Seine](/conciergerie-airbnb-ivry-sur-seine)",
+   "**Charenton-le-Pont (pages 7 et 9)** : l'autorisation de deux ans peut être renouvelée, sur une nouvelle demande déposée au plus tard deux mois avant la fin. La Ville peut refuser. [Lisez la page Charenton-le-Pont](/conciergerie-airbnb-charenton-le-pont)",
+   "**Vincennes (page 9)** : le règlement demande aussi un acte de propriété d'au moins trois ans. [Lisez la page Vincennes](/conciergerie-airbnb-vincennes)",
+   "**Téléservice national (pages 2 et 4)** : son ouverture est annoncée pour le premier trimestre 2027, et non plus pour la fin de 2026. Une fois qu'il sera ouvert, ne pas y déclarer son meublé exposera à une amende pouvant aller jusqu'à 10 000 €. [Lisez le guide de la déclaration](/blog/declaration-meuble-de-tourisme)"
+  ],
+  "cta": {
+   "label": "Demandez votre audit",
+   "href": "/simulateur-locatif",
+   "icon": "calc"
+  }
+ },
+ "articlesTitle": "Pour aller plus loin"
+}

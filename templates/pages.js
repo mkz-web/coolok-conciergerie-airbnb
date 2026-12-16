@@ -21,8 +21,8 @@ const { encartQuestions } = require('../lib/questions-assistant');
 const ACTION_MAX = 4000;
 const ACTION_ECART_MIN = 1200; // jamais un rappel collé à une action qui vient de passer
 // Seul le téléphone de Coolok est une action (celui d'une mairie n'en est pas une) : numéro sans le signe plus, égal à org.telephoneRaw.
-const RE_ACTION = /href="(?:\/simulateur-locatif|\/contact)[#?"]|href="(?:tel:.33673937501|mailto:)|wa\.me\/|calendly\.com/g;
-const RE_CONTACT = /href="\/contact[#?"]|href="(?:tel:.33673937501|mailto:)|wa\.me\/|calendly\.com/g;
+const RE_ACTION = /data-kind="livret"|href="(?:\/simulateur-locatif|\/contact)[#?"]|href="(?:tel:.33673937501|mailto:)|wa\.me\/|calendly\.com/g;
+const RE_CONTACT = /data-kind="livret"|href="\/contact[#?"]|href="(?:tel:.33673937501|mailto:)|wa\.me\/|calendly\.com/g;
 
 // Un tableau se lit en cartes sous 768 px (site.css) : chaque cellule y affiche son en-tête et prend
 // sa propre boîte. Mesuré le 19/10/2026 à 375 px sur les 71 tableaux du site : la prose fait 1,52
@@ -155,6 +155,11 @@ function geoPage(site, page, data) {
   if (page.data && page.data.revenu_mensuel && page.showData !== false) blocks.push({ type: 'datacard', intro: page.dataIntro, source: page.data.source, cta: { label: 'Demandez votre audit ' + (page.inName || 'à ' + page.name), href: '/simulateur-locatif', style: 'primary' } });
   blocks.push({ type: 'toc' });
   blocks.push(...(page.sections || []));
+  if (site.livret && site.livret.pages.includes(page.url)) {
+    const loi = blocks.findIndex((b) => b.type === 'callout' && /^Ce que dit la loi/.test(b.title || ''));
+    if (loi < 0) throw new Error('livret demandé (site.livret.pages) sur une page sans bloc « Ce que dit la loi »');
+    blocks.splice(loi + 1, 0, { type: 'livret', bg: blocks[loi].bg });
+  }
   if (page.quote) blocks.push(Object.assign({ type: 'quote', bg: 'cream' }, page.quote));
   if (page.pricing !== false) blocks.push(Object.assign({ type: 'pricing', bg: 'white' }, page.pricing || {}));
   const testis = page.testimonials || (page.type === 'commune' ? { limit: 3 } : { limit: 3 });
@@ -485,11 +490,11 @@ function legalPage(site, page, data) {
 }
 
 function merciPage(site, page, data) {
-  const blocks = [{ type: 'html', html: `<section class="section merci"><div class="container narrow"><h1>${inline(page.h1)}</h1>${paragraphs(page.text)}<ul class="check-list">${(page.next || []).map((n) => `<li>${ic('check')}${inline(n)}</li>`).join('')}</ul><div class="cta-row">${(page.ctas || []).map((c) => btn(c)).join('')}</div></div></section>` }];
+  const blocks = [{ type: 'html', html: `<section class="section merci"><div class="container narrow"><h1>${inline(page.h1)}</h1>${paragraphs(page.text)}<ul class="check-list">${(page.next || []).map((n) => `<li>${ic('check')}${inline(n)}</li>`).join('')}</ul><div class="cta-row">${(page.ctas || []).map((c) => btn(c)).join('')}</div>${page.misesAJour ? `<h2>${inline(page.misesAJour.h2)}</h2><p>${inline(page.misesAJour.intro)}</p><ul>${page.misesAJour.items.map((n) => `<li>${inline(n)}</li>`).join('')}</ul>${page.misesAJour.cta ? `<div class="cta-row">${btn(page.misesAJour.cta)}</div>` : ''}` : ''}</div></section>` }];
   // Page merci de campagne (articles: false) : l'appel avec le fondateur plutôt que des guides qui font quitter la page.
   // Sur téléphone et tablette, les guides tombent dans le premier écran : leurs trois images se chargent tout de suite
   // (contrôle IMG-06, une image à 360 px et la deuxième à 768 px).
-  if (page.articles !== false) blocks.push({ type: 'articles', bg: 'cream', limit: 3, h2: 'En attendant notre réponse', imagesImmediates: true });
+  if (page.articles !== false) blocks.push({ type: 'articles', bg: 'cream', limit: 3, h2: page.articlesTitle || 'En attendant notre réponse', imagesImmediates: true });
   return { blocks, schemas: [schema.webPage(site, page)] };
 }
 

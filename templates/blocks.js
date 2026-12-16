@@ -217,6 +217,24 @@ B.logements = (b, ctx) => {
   return `${sectionOpen(b, 'logements')}${heading(Object.assign({ h2: 'Des logements que nous faisons vivre' }, b), 2, 'section-title')}${b.intro ? `<p class="section-intro">${inline(b.intro)}</p>` : ''}<div class="grid grid-4 logement-grid">${list.map((l) => `<figure class="logement-card"><img src="${esc(l.src)}"${srcsetLogement(l)} alt="${esc(l.alt)}" width="640" height="480" loading="lazy"><figcaption><span class="logement-place">${esc(l.place)}</span><strong>${esc(l.title)}</strong>${l.text ? `<p>${inline(l.text)}</p>` : ''}</figcaption></figure>`).join('')}</div>${b.cta ? `<p class="section-cta${b.cta2 ? ' cta-row' : ''}">${btn(b.cta)}${b.cta2 ? btn(b.cta2) : ''}</p>` : ''}${sectionClose}`;
 };
 
+// Livret de Thierry « Louer en règle en petite couronne » (16/12/2026), sous « Ce que dit la loi » des pages qu'il couvre
+// (site.livret.pages). E-mail obligatoire (décision du 13/12/2026), deux accords facultatifs jamais cochés d'avance :
+// télécharger un document ne vaut pas accord pour être écrit ou appelé. Le Worker redirige vers /merci-livret.
+B.livret = (b, ctx) => {
+  const id = 'livret';
+  return `${sectionOpen(b, 'livret-section')}<div class="livret" id="${id}"><div class="livret-haut"><img src="${esc(ctx.site.livret.image)}" alt="Couverture du livret Coolok : votre logement est-il prêt à être loué ?" width="720" height="504" loading="lazy" decoding="async"><div><h3>Emportez les règles : le livret de Thierry</h3><p>Plafonds de jours, autorisations commune par commune à Paris et en petite couronne, et une checklist en cinq étapes.</p></div></div>
+<form class="lead-form" method="post" action="/api/lead" data-kind="livret">
+  <input type="hidden" name="kind" value="livret"><input type="hidden" name="page" value="${esc(ctx.page.url)}"><input type="hidden" name="commune" value="${esc(ctx.page.name)}"><input type="hidden" name="duree" value=""><div class="hp" aria-hidden="true"><label>Site web<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+  <label>Votre e-mail<input type="email" name="email" required autocomplete="email" inputmode="email"></label>
+  <label class="consent"><input type="checkbox" name="ecrire"> <span>Coolok peut m'écrire au sujet de mon logement (facultatif).</span></label>
+  <label class="consent"><input type="checkbox" name="rappel" data-ouvre="telephone"> <span>Je souhaite que Thierry me rappelle (facultatif).</span></label>
+  <label class="livret-tel" hidden>Votre téléphone<input type="tel" name="telephone" autocomplete="tel" inputmode="tel"></label>
+  <button class="btn btn-primary btn-lg" type="submit">Téléchargez le livret</button>
+  <p class="form-note">Gratuit, PDF de 11 pages. Relevé du 3 septembre 2026 : les règles changées depuis sont indiquées avec le livret. <a href="/mentions-legales#donnees-personnelles">Données personnelles</a></p>
+  <noscript><p class="callout callout-info">Le téléchargement demande JavaScript. Écrivez-nous à <a href="mailto:${esc(ctx.site.org.email)}">${esc(ctx.site.org.email)}</a>.</p></noscript>
+</form></div>${sectionClose}`;
+};
+
 B.contactForm = (b, ctx) => {
   const s = ctx.site;
   return `${sectionOpen(b, 'contact-section')}<div class="contact-grid"><div class="contact-side">${heading(Object.assign({ h2: 'Parlons de votre bien' }, b), 2)}${b.intro ? paragraphs(b.intro) : ''}<ul class="contact-list"><li>${ic('phone')}<a href="tel:${esc(s.org.telephoneRaw)}">${esc(s.org.telephoneDisplay)}</a></li><li>${ic('check')}<a href="${esc(s.org.whatsappUrl)}" rel="noopener" target="_blank">WhatsApp, réponse rapide</a></li><li>${ic('calendar')}<a href="${esc(s.org.calendly)}" rel="noopener" target="_blank">Réservez un appel de 30 minutes</a></li><li>${ic('doc')}<a href="mailto:${esc(s.org.email)}">${esc(s.org.email)}</a></li></ul></div>

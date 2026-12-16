@@ -102,6 +102,17 @@
   }
  },
  "dataSource": "Fourchettes observées par Coolok sur les logements entiers de la commune : données de marché AirDNA croisées avec les plateformes de réservation, mise à jour juillet 2026. Estimations indicatives, hors charges et commission.",
+ "livret": {
+  "fichier": "/assets/livret/coolok-louer-en-regle-petite-couronne.pdf",
+  "image": "/assets/img/livret-coolok-petite-couronne.webp",
+  "pages": [
+   "/conciergerie-airbnb-paris", "/conciergerie-airbnb-hauts-de-seine", "/conciergerie-airbnb-seine-saint-denis", "/conciergerie-airbnb-val-de-marne",
+   "/conciergerie-airbnb-alfortville", "/conciergerie-airbnb-asnieres-sur-seine", "/conciergerie-airbnb-charenton-le-pont", "/conciergerie-airbnb-chennevieres-sur-marne",
+   "/conciergerie-airbnb-clichy", "/conciergerie-airbnb-ivry-sur-seine", "/conciergerie-airbnb-joinville-le-pont", "/conciergerie-airbnb-maisons-alfort",
+   "/conciergerie-airbnb-montreuil", "/conciergerie-airbnb-nogent-sur-marne", "/conciergerie-airbnb-pantin", "/conciergerie-airbnb-saint-mande",
+   "/conciergerie-airbnb-saint-maur-des-fosses", "/conciergerie-airbnb-saint-maurice", "/conciergerie-airbnb-vanves", "/conciergerie-airbnb-vincennes"
+  ]
+ },
  "guidesPrioritaires": ["/blog/tarif-conciergerie-airbnb", "/blog/conciergerie-courte-duree"],
  "defaultCta": {
   "label": "Demandez votre audit",

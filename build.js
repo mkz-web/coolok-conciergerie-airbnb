@@ -243,6 +243,8 @@ if (ENV !== 'prod') site.baseUrl = site.devBaseUrl || site.baseUrl;
 if (fs.existsSync(OUT)) fs.rmSync(OUT, { recursive: true, force: true });
 ensureDir(path.join(OUT, 'assets'));
 copyDir(path.join(ROOT, 'assets', 'img'), path.join(OUT, 'assets', 'img'));
+copyDir(path.join(ROOT, 'assets', 'livret'), path.join(OUT, 'assets', 'livret'));
+if (site.livret && !fs.existsSync(path.join(OUT, site.livret.fichier))) throw new Error('livret absent : ' + site.livret.fichier);
 const css = fs.readFileSync(path.join(ROOT, 'assets', 'css', 'site.css'));
 const js = fs.readFileSync(path.join(ROOT, 'assets', 'js', 'site.js'));
 site.assets.css = `/assets/site.${hash8(css)}.css`;
@@ -513,6 +515,7 @@ function htmlToText(html) {
   return String(html)
     .replace(/(<figure class="figure"[^>]*>)<svg[\s\S]*?<\/svg>/gi, (m, f) => f + ((m.match(/<title>([\s\S]*?)<\/title>/i) || [])[1] || '') + '\n')
     .replace(/<form[\s\S]*?<\/form>/gi, ' ')
+    .replace(/<div class="livret-haut">[\s\S]*?<\/div><\/div>/gi, ' ')
     .replace(/<script[\s\S]*?<\/script>/gi, ' ')
     .replace(/<style[\s\S]*?<\/style>/gi, ' ')
     .replace(/<nav class="toc"[\s\S]*?<\/nav>/gi, ' ')

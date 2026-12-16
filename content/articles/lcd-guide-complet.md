@@ -79,6 +79,8 @@ Le détail local change tout. À [Montreuil](/conciergerie-airbnb-montreuil) et 
 
 Trois règles issues de la loi Le Meur. Le copropriétaire qui déclare un meublé de tourisme en informe le syndic, et le sujet passe à l'ordre du jour de l'assemblée générale suivante. Les règlements établis depuis le 21 novembre 2024 se prononcent explicitement sur l'activité. Enfin, une copropriété dont le règlement interdit déjà toute activité commerciale peut interdire le meublé de tourisme, hors résidence principale, à la majorité des copropriétaires représentant au moins les deux tiers des voix (Conseil constitutionnel, décision n° 2025-1186 QPC du 19 mars 2026).
 
+En plus de ces trois règles, chaque copropriétaire doit assurer sa responsabilité civile. Le contrat à choisir est décrit dans le guide de l'[assurance Airbnb](/blog/assurance-airbnb).
+
 ## Déclaration, autorisation, enregistrement : trois démarches à ne pas confondre
 
 Trois mots, trois choses différentes : les confondre est la première cause de dossier refusé.

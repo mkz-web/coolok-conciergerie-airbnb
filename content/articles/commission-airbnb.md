@@ -138,7 +138,7 @@ Je suis payé au résultat. Quand votre prix est faux, je le paie aussi. Alors n
 
 ### Quel pourcentage prend Airbnb au propriétaire ?
 
-Airbnb prend 15,5 % du prix des nuits et des frais ajoutés, ménage compris, pour la plupart des hôtes, déduits du versement. Pour un propriétaire qui ne récupère pas la TVA, comptez 18,6 % une fois les 20 % de TVA ajoutés.
+Airbnb prend 15,5 % du prix des nuits et des frais ajoutés, ménage compris, pour la plupart des hôtes, déduits du versement. Pour un propriétaire qui ne récupère pas la TVA, comptez 18,6 % une fois les 20 % de TVA ajoutés. AirCover est inclus dans chaque séjour réservé sur Airbnb, sans supplément : je détaille ce qu'il paie dans le guide de l'[assurance Airbnb](/blog/assurance-airbnb).
 
 ### Quelles sont les nouvelles règles de tarification pour Airbnb en 2026 ?
 

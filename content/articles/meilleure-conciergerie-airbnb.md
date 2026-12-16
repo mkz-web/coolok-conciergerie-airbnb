@@ -61,7 +61,7 @@ D'où la méthode de cet article. Avant de comparer des noms, comparez des répo
 
 **9. Qui fait le ménage, et qui le contrôle ?** Équipe interne ou sous-traitant ? Qui vérifie après chaque passage ? Qui paie le second nettoyage quand un voyageur laisse le logement en mauvais état ? Le ménage est un motif récurrent de mauvais avis en location courte durée : c'est un sujet d'organisation, pas un détail d'intendance.
 
-**10. Qui répond aux voyageurs et qui prend en charge les dégâts ?** Demandez le délai de réponse, l'astreinte de nuit et de week-end, la procédure en cas de sinistre. Puis les assurances : la couverture des biens confiés, et ce que la police de la conciergerie exclut. Les garanties doivent être comprises pour être bien appliquées.
+**10. Qui répond aux voyageurs et qui prend en charge les dégâts ?** Demandez le délai de réponse, l'astreinte de nuit et de week-end, la procédure en cas de sinistre. Puis les assurances : la couverture des biens confiés, et ce que la police de la conciergerie exclut. Les garanties doivent être comprises pour être bien appliquées. Côté propriétaire, voyez ce que couvre [AirCover et ce qui reste à votre charge](/blog/assurance-airbnb) avant de comparer les réponses.
 
 ## Le tableau de bord : 10 questions, 10 signaux d'alerte
 

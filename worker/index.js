@@ -1093,7 +1093,7 @@ export default {
     // Modules et données des outils pour agents : jamais dans un index, revalidés à chaque chargement (leurs adresses
     // sont fixes : une version gardée en cache mélangerait un ancien module et de nouvelles données).
     // Livret (16/12/2026) : il se demande par le formulaire, jamais dans un moteur ; revalidé, il peut être remplacé sans changer d'adresse.
-    if (path.startsWith('/assets/livret/')) { extra['X-Robots-Tag'] = 'noindex'; extra['Cache-Control'] = 'public, max-age=0, must-revalidate'; }
+    if (path.startsWith('/assets/livret/')) { if (path.endsWith('.pdf') && res.status === 200) extra['Content-Type'] = 'application/pdf'; extra['X-Robots-Tag'] = 'noindex'; extra['Cache-Control'] = 'public, max-age=0, must-revalidate'; }
     if (path.startsWith('/agents/')) { extra['X-Robots-Tag'] = 'noindex'; extra['Cache-Control'] = 'public, max-age=0, must-revalidate'; }
     if (path === '/.well-known/ard.json') { extra['Access-Control-Allow-Origin'] = '*'; extra['Cache-Control'] = 'public, max-age=3600'; }
     // Le chemin /404 lui-même répondait 200 (404.html servi comme une page ordinaire, mesuré le 11/10/2026) : le statut suit le sens de la page.

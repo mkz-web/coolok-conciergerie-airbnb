@@ -160,9 +160,10 @@ function lienRefuse(lead) {
 
 // Origine d'une demande (07/11/2026, demande de Mickaël : repérer dans l'e-mail de Thierry les demandes venues d'une
 // campagne payante, Google Ads ou Meta, avant de les rappeler). Lue sur ce que le formulaire envoie déjà : l'adresse de
-// la page (utm_*, gclid, fbclid...) et son référent ; rien n'est déposé ni lu chez le visiteur. Limite : sur
-// www.coolok.co, un visiteur arrivé par une annonce qui change de page avant d'envoyer perd ces paramètres et sort en
-// « Site » ; la page de campagne porte le formulaire sur sa page d'arrivée, elle est mesurée à coup sûr. Le sous-domaine
+// la page (utm_*, gclid, fbclid...) et son référent ; rien n'est déposé ni lu chez le visiteur. Un visiteur qui
+// change de page une fois avant d'envoyer garde son origine : le référent est alors la page d'arrivée, avec ses
+// paramètres (18/12/2026, demande venue de ChatGPT et rangée en « Site »). Limite : au deuxième changement de page,
+// ces paramètres sont perdus et la demande sort en « Site » ; la page de campagne porte le formulaire sur sa page d'arrivée, elle est mesurée à coup sûr. Le sous-domaine
 // de campagne vaut annonce payante même sans utm_medium. Source et campagne viennent de l'adresse, donc du visiteur :
 // elles ne gardent que lettres, chiffres, espace, tiret et tiret bas, car elles vont dans l'objet et le corps de
 // l'e-mail, où un point ou une barre ferait d'un texte un lien cliquable.
@@ -207,7 +208,8 @@ function origineLead(adresse, referent) {
   else if (ia(src) || ia(hoteRef)) o = ia(src) || ia(hoteRef);
   else if (motsSurs(src, 30)) o = (payant ? 'Campagne ' : 'Lien ') + motsSurs(src, 30);
   else if (surCampagne) o = 'Campagne, source non précisée';
-  else if (!hoteRef || RE_HOTES_SITE.test(hoteRef)) o = 'Site';
+  else if (hoteRef && RE_HOTES_SITE.test(hoteRef)) return origineLead(referent, '');
+  else if (!hoteRef) o = 'Site';
   else if (RE_REF_GOOGLE.test(hoteRef)) o = 'Recherche Google';
   else if (RE_REF_BING.test(hoteRef)) o = 'Recherche Bing';
   else if (RE_REF_MOTEURS.test(hoteRef)) o = 'Autre moteur de recherche';
@@ -268,7 +270,7 @@ async function handleLead(request, env, url, connecteur) {
     estimation: clean(body.estimation, 200),
     message: clean(body.message, 2000),
     // L'adresse porte les paramètres de campagne (utm_*, fbclid) : 600 caractères pour ne pas les tronquer.
-    page: clean(body.page, 200), url: clean(body.url, 600), referrer: clean(body.referrer, 300),
+    page: clean(body.page, 200), url: clean(body.url, 600), referrer: clean(body.referrer, 600),
     consent: clean(body.consent, 5) ? 'oui' : 'non',
     date: new Date().toISOString(),
     nom_complet: '',

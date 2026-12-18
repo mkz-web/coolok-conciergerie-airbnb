@@ -10,44 +10,99 @@
  "imageHeight": 640,
  "hero": {
   "eyebrow": "Conciergerie Airbnb et location courte durée",
-  "lead": "Annonce, tarification, accueil des voyageurs, ménage, maintenance : on s'occupe de tout, et vous encaissez. Une commission unique de 20 % HT, payée au résultat, sans frais cachés."
+  "lead": "Zéro charge mentale, mais 100 % de contrôle. On s'occupe de tout, et vous encaissez. Le propriétaire qui ne s'occupe de rien touche souvent plus que celui qui s'occupe de tout. Ce n'est pas de la chance, c'est une méthode. Coolok fait partie du programme co-hôte d'Airbnb (Superhôte)."
  },
  "sections": [
-  { "type": "trustbar" },
+  {
+   "type": "trustbar"
+  },
   {
    "type": "rich",
    "bg": "white",
-   "h2": "Coolok en trois phrases",
+   "h2": "Coolok en quelques mots",
    "narrow": true,
-   "md": "Coolok Services est une conciergerie de meublés de tourisme basée à Joinville-le-Pont, dans le Val-de-Marne, fondée par Thierry Moraldo, investisseur immobilier depuis plus de dix ans. Nous proposons les meilleurs services pour que votre logement excelle sur Airbnb et Booking.com, dans les huit départements d'Île-de-France, avec un ancrage fort autour de Disneyland Paris et du Val d'Europe, dans le Val-de-Marne et à Versailles.\n\nUne seule offre, tout compris : nous prenons 20 % HT des revenus que votre logement encaisse réellement. Pas de forfait mensuel, pas de frais d'installation, pas d'option facturée en cours de route. Tous nos clients sont Superhôtes sur Airbnb.",
-   "cta": { "label": "Demandez votre audit", "href": "/simulateur-locatif", "style": "primary", "icon": "calc" },
-   "cta2": { "label": "Découvrez Coolok et son fondateur", "href": "/qui-sommes-nous", "style": "ghost" }
+   "md": "Thierry Moraldo, le fondateur, s'est occupé lui-même de ses biens pendant plus de dix ans. L'expérience a un coût : 30 heures par mois, des prix à deviner, des voyageurs à qui répondre tard le soir. Il a tout vécu avant de créer Coolok. Aujourd'hui, son équipe applique à vos logements ce qu'il a mis des années à construire : une annonce qui convertit, des prix ajustés chaque jour. Avec un principe non négociable : on travaille et vous encaissez.",
+   "cta": {
+    "label": "Demandez votre audit",
+    "href": "/simulateur-locatif",
+    "style": "primary",
+    "icon": "calc"
+   },
+   "cta2": {
+    "label": "Découvrez Coolok et son fondateur",
+    "href": "/qui-sommes-nous",
+    "style": "ghost"
+   }
+  },
+  {
+   "type": "testimonials",
+   "bg": "white",
+   "intro": "Six avis publics laissés par des propriétaires que nous accompagnons.",
+   "items": [
+    {
+     "name": "Nicolas",
+     "place": "propriétaire à Versailles",
+     "stars": 5,
+     "text": "Très satisfait. La conciergerie gère les réservations et le ménage de mon appartement à Versailles depuis cet été. Tout est fluide. Je ne m'occupe plus de rien. Quand j'ai une question, j'obtiens une réponse assez rapidement. Très pro. Je ne peux que recommander."
+    },
+    {
+     "name": "Marieke",
+     "stars": 5,
+     "text": "Thierry est quelqu'un de très professionnel. Grâce à ses conseils et à son équipe, les locations se multiplient. Toujours disponible pour répondre aux voyageurs dans les meilleurs délais, il trouve toujours une solution à leurs questionnements. Tout le monde est ravi ! Il fait toute la différence. Vous pouvez lui confier vos biens les yeux fermés !"
+    },
+    {
+     "name": "Sarah",
+     "stars": 5,
+     "text": "Coolok a repris la gestion de mon logement et depuis, tout est géré sans que j'aie à m'en occuper. Communication fluide, voyageurs satisfaits et logement toujours impeccable. Je suis totalement sereine grâce à eux ! Je recommande vivement !"
+    },
+    {
+     "name": "Philippe",
+     "stars": 5,
+     "text": "Thierry et son équipe sont de vrais professionnels à l'écoute, extrêmement sérieux, fiables et dignes de confiance. Toujours très réactif, ce service de conciergerie donne le maximum pour que le séjour des voyageurs se déroule pour le mieux. Je recommande les yeux fermés."
+    },
+    {
+     "name": "Marie-Claude",
+     "stars": 5,
+     "text": "Équipe professionnelle, efficace, mais surtout très humaine. Je me suis sentie en confiance dès le début et ça continue. Je recommande vivement !"
+    },
+    {
+     "name": "Anne-Laure",
+     "stars": 5,
+     "text": "Thierry est quelqu'un de confiance qui a une belle expérience dans l'immobilier et travaille avec des outils avancés de gestion de réservation, d'automatisation et de calculs de prix. Un pro que je conseille car les résultats sont là !"
+    }
+   ]
+  },
+  {
+   "type": "pricing",
+   "bg": "cream",
+   "note": "Le ménage est facturé au voyageur selon la typologie du logement. Aucun frais d'entrée, aucun forfait mensuel.",
+   "cta2": false
   },
   {
    "type": "steps",
    "bg": "cream",
-   "h2": "Votre logement en ligne en trois étapes",
-   "intro": "Zéro charge mentale, 100 % contrôle. Chaque étape a son importance.",
-   "items": [
-    { "title": "Vous recevez votre audit chiffré sous 48 h", "text": "Vous renseignez votre commune et votre logement en deux minutes. Thierry vous rappelle avec un audit réel du marché, la réglementation de votre commune et ce qu'il faut préparer. Gratuit et sans engagement." },
-    { "title": "Nous préparons l'annonce et le logement", "text": "Photos professionnelles, annonce rédigée, équipements et linge conseillés, boîtier à clé connecté, diffusion sur Airbnb et Booking.com avec calendriers synchronisés, grille de prix construite sur les données de votre marché local." },
-    { "title": "Vous encaissez et nous travaillons", "text": "Sélection des voyageurs, assistance 24/7, ménage et linge entre chaque séjour, maintenance, échanges avec les voyageurs. Vous recevez votre argent et nous nous occupons du reste." }
-   ],
-   "cta": { "label": "Demandez votre audit Airbnb", "href": "/simulateur-locatif", "style": "primary", "icon": "calc" }
-  },
-  {
-   "type": "cards",
-   "bg": "white",
    "h2": "Récupérez votre temps, nous travaillons pour vous",
-   "intro": "Libérez-vous des 30 heures de gestion mensuelles qu'impose la location saisonnière. Nos équipes opèrent chaque jour pour valoriser votre bien et soigner vos voyageurs. Reprenez le contrôle de votre vie et de votre patrimoine.",
-   "cols": 4,
+   "intro": "**Libérez-vous des 30 heures de gestion mensuelles qu'impose la location saisonnière. Reprenez le contrôle de votre vie et de votre patrimoine.** Votre logement en ligne en trois étapes :",
    "items": [
-    { "icon": "camera", "title": "Annonce et visibilité", "text": "Photos professionnelles, annonce rédigée pour convertir, diffusion Airbnb et Booking.com, calendriers synchronisés par Beds24." },
-    { "icon": "chart", "title": "Prix ajustés en temps réel", "text": "Tarification dynamique orchestrée via PriceLabs, après une étude de marché avec AirDNA : événements, vacances scolaires, tension locale. Rien n'est laissé au hasard." },
-    { "icon": "key", "title": "Voyageurs et accueil", "text": "Profils vérifiés, arrivée autonome avec boîtier à clé connecté Igloohome ou TTLock, assistance 24/7 pendant le séjour." },
-    { "icon": "clean", "title": "Ménage, linge, maintenance", "text": "Ménage professionnel et linge hôtelier entre chaque séjour, contrôle qualité, petites réparations coordonnées avec nos artisans." }
+    {
+     "title": "L'état des lieux avec l'audit chiffré",
+     "text": "Deux minutes pour compléter notre formulaire. Sous 48 h, on vous rappelle avec un audit réel : revenus observés sur votre marché, règles de votre commune, points à préparer. Si la courte durée n'est pas le bon choix pour votre bien, vous le saurez ce jour-là, pas après signature."
+    },
+    {
+     "title": "La préparation et la transformation",
+     "text": "Photos professionnelles, annonce rédigée pour convertir, diffusion avec calendriers synchronisés, prix ajustés sur les données de votre marché (AirDNA, PriceLabs), boîtier connecté posé, linge préparé. On échange, vous validez, on exécute."
+    },
+    {
+     "title": "Votre logement devient une source de revenus",
+     "text": "Voyageurs soignés, accueil personnalisé, assistance 24/7, ménage hôtelier entre chaque séjour, maintenance coordonnée. Les avis s'accumulent, le calendrier se remplit, les revenus arrivent sur votre compte, et vous, vous vivez votre vie. Vous bloquez vos dates quand vous le souhaitez : le logement reste à vous, la vie est belle."
+    }
    ],
-   "cta": { "label": "Découvrez nos services en détail", "href": "/services", "style": "secondary" }
+   "cta": {
+    "label": "Demandez votre audit Airbnb",
+    "href": "/simulateur-locatif",
+    "style": "primary",
+    "icon": "calc"
+   }
   },
   {
    "type": "callout",
@@ -56,8 +111,7 @@
    "variant": "info",
    "icon": "law",
    "title": "La conformité fait partie du service",
-   "md": "La loi Le Meur (loi n° 2024-1039 du 19 novembre 2024) généralise le numéro d'enregistrement sur chaque annonce de meublé de tourisme, résidence principale comprise : exigé aujourd'hui dans certaines communes, il le sera partout à l'ouverture du téléservice national, annoncée pour le premier trimestre 2027. Selon votre commune, une autorisation de changement d'usage peut s'ajouter. Nous vérifions votre situation avant de mettre le logement en ligne et nous vous disons franchement quand ce n'est pas possible.",
-   "cta": { "label": "Comprenez la loi Le Meur", "href": "/blog/loi-le-meur", "style": "secondary" }
+   "md": "La loi Le Meur (loi n° 2024-1039 du 19 novembre 2024) généralise le numéro d'enregistrement sur chaque annonce de meublé de tourisme, résidence principale comprise : exigé aujourd'hui dans certaines communes, il le sera partout à l'ouverture du téléservice national, annoncée pour le premier trimestre 2027. Selon votre commune, une autorisation de changement d'usage peut s'ajouter. Nous vérifions votre situation avant de mettre le logement en ligne et nous vous disons franchement quand ce n'est pas possible."
   },
   {
    "type": "logements",
@@ -65,11 +119,17 @@
    "h2": "Des logements que nous faisons vivre",
    "intro": "Studios en bord de Marne, maisons familiales près des parcs, appartements d'architecte : chaque bien a sa clientèle.",
    "limit": 4,
-   "cta": { "label": "Parcourez tous les logements", "href": "/logements", "style": "secondary" },
-   "cta2": { "label": "Demandez votre audit", "href": "/simulateur-locatif", "style": "primary" }
+   "cta": {
+    "label": "Ces logements vous ressemblent-ils ?",
+    "href": "/logements",
+    "style": "secondary"
+   },
+   "cta2": {
+    "label": "Demandez votre audit",
+    "href": "/simulateur-locatif",
+    "style": "primary"
+   }
   },
-  { "type": "testimonials", "bg": "white", "intro": "Six avis publics laissés par des propriétaires que nous accompagnons." },
-  { "type": "pricing", "bg": "cream", "note": "Le ménage est facturé au voyageur selon la typologie du logement. Aucun frais d'entrée, aucun forfait mensuel." },
   {
    "type": "links",
    "bg": "white",
@@ -77,52 +137,152 @@
    "intro": "Nous intervenons dans les huit départements d'Île-de-France, plus Reims. Chaque zone a son marché, sa clientèle et sa réglementation.",
    "cols": 3,
    "items": [
-    { "title": "Val d'Europe et Disneyland Paris", "href": "/conciergerie-airbnb-val-d-europe", "text": "Chessy, Serris, Magny-le-Hongre, Bailly, Bussy, Chalifert" },
-    { "title": "Val-de-Marne (94)", "href": "/conciergerie-airbnb-val-de-marne", "text": "Vincennes, Saint-Mandé, Créteil, Vitry, Ivry, Nogent, Saint-Maur, Maisons-Alfort, Alfortville, Saint-Maurice" },
-    { "title": "Seine-et-Marne (77)", "href": "/conciergerie-airbnb-seine-et-marne", "text": "Val d'Europe et Fontainebleau" },
-    { "title": "Yvelines (78)", "href": "/conciergerie-airbnb-yvelines", "text": "Versailles, Saint-Germain-en-Laye" },
-    { "title": "Hauts-de-Seine (92)", "href": "/conciergerie-airbnb-hauts-de-seine", "text": "Clichy, Vanves, Asnières-sur-Seine" },
-    { "title": "Seine-Saint-Denis (93)", "href": "/conciergerie-airbnb-seine-saint-denis", "text": "Montreuil, Pantin" },
-    { "title": "Paris (75)", "href": "/conciergerie-airbnb-paris", "text": "Ce qui reste possible intra-muros, et où aller sinon" },
-    { "title": "Essonne (91) et Val-d'Oise (95)", "href": "/conciergerie-airbnb-essonne", "text": "Grande couronne sud et nord" },
-    { "title": "Toutes nos zones et communes", "href": "/conciergerie-airbnb-ile-de-france", "text": "Le catalogue complet, département par département" }
+    {
+     "title": "Val d'Europe et Disneyland Paris",
+     "href": "/conciergerie-airbnb-val-d-europe",
+     "text": "Chessy, Serris, Magny-le-Hongre, Bailly, Bussy, Chalifert"
+    },
+    {
+     "title": "Val-de-Marne (94)",
+     "href": "/conciergerie-airbnb-val-de-marne",
+     "text": "Vincennes, Saint-Mandé, Créteil, Vitry, Ivry, Nogent, Saint-Maur, Maisons-Alfort, Alfortville, Saint-Maurice"
+    },
+    {
+     "title": "Seine-et-Marne (77)",
+     "href": "/conciergerie-airbnb-seine-et-marne",
+     "text": "Val d'Europe et Fontainebleau"
+    },
+    {
+     "title": "Yvelines (78)",
+     "href": "/conciergerie-airbnb-yvelines",
+     "text": "Versailles, Saint-Germain-en-Laye"
+    },
+    {
+     "title": "Hauts-de-Seine (92)",
+     "href": "/conciergerie-airbnb-hauts-de-seine",
+     "text": "Clichy, Vanves, Asnières-sur-Seine"
+    },
+    {
+     "title": "Seine-Saint-Denis (93)",
+     "href": "/conciergerie-airbnb-seine-saint-denis",
+     "text": "Montreuil, Pantin"
+    },
+    {
+     "title": "Paris (75)",
+     "href": "/conciergerie-airbnb-paris",
+     "text": "Ce qui reste possible intra-muros, et où aller sinon"
+    },
+    {
+     "title": "Essonne (91) et Val-d'Oise (95)",
+     "href": "/conciergerie-airbnb-essonne",
+     "text": "Grande couronne sud et nord"
+    },
+    {
+     "title": "Toutes nos zones et communes",
+     "href": "/conciergerie-airbnb-ile-de-france",
+     "text": "Le catalogue complet, département par département"
+    }
    ]
   },
   {
    "type": "links",
    "bg": "white",
-   "h2": "Nos conciergeries par commune",
+   "h2": "Notre présence par commune",
    "intro": "Six exemples, chacun avec sa clientèle, son calendrier et sa règle locale. Pour trouver votre commune, ouvrez [le catalogue complet](/conciergerie-airbnb-ile-de-france).",
    "cols": 3,
    "items": [
-    { "title": "Conciergerie Airbnb à Versailles", "href": "/conciergerie-airbnb-versailles", "text": "Château, spectacles et clientèle internationale" },
-    { "title": "Conciergerie Airbnb à Fontainebleau", "href": "/conciergerie-airbnb-fontainebleau", "text": "Château, forêt et INSEAD, trois demandes distinctes" },
-    { "title": "Conciergerie Airbnb à Créteil", "href": "/conciergerie-airbnb-creteil", "text": "Henri-Mondor, UPEC, peu d'hôtels" },
-    { "title": "Conciergerie Airbnb à Montreuil", "href": "/conciergerie-airbnb-montreuil", "text": "Hôpital, salons et bureaux, la semaine" },
-    { "title": "Conciergerie Airbnb à Vincennes", "href": "/conciergerie-airbnb-vincennes", "text": "90 jours, 30 % de meublés par immeuble au plus" },
-    { "title": "Conciergerie Airbnb à Chessy", "href": "/conciergerie-airbnb-chessy", "text": "Le parc, la gare, les arrivées tardives" }
+    {
+     "title": "Conciergerie Airbnb à Versailles",
+     "href": "/conciergerie-airbnb-versailles",
+     "text": "Château, spectacles et clientèle internationale"
+    },
+    {
+     "title": "Conciergerie Airbnb à Bussy-Saint-Georges",
+     "href": "/conciergerie-airbnb-bussy-saint-georges",
+     "text": "Prix d'entrée de la couronne Disney, RER A direct"
+    },
+    {
+     "title": "Conciergerie Airbnb à Créteil",
+     "href": "/conciergerie-airbnb-creteil",
+     "text": "Henri-Mondor, UPEC, peu d'hôtels"
+    },
+    {
+     "title": "Conciergerie Airbnb à Montreuil",
+     "href": "/conciergerie-airbnb-montreuil",
+     "text": "Hôpital, salons et bureaux, la semaine"
+    },
+    {
+     "title": "Conciergerie Airbnb à Vincennes",
+     "href": "/conciergerie-airbnb-vincennes",
+     "text": "90 jours, 30 % de meublés par immeuble au plus"
+    },
+    {
+     "title": "Conciergerie Airbnb à Chessy",
+     "href": "/conciergerie-airbnb-chessy",
+     "text": "Le parc, la gare, les arrivées tardives"
+    }
    ]
   },
-  { "type": "articles", "bg": "cream", "limit": 3, "h2": "Nos guides pour décider", "intro": "Tarifs, réglementation, rentabilité : ce qu'un propriétaire doit savoir avant de louer." },
-  { "type": "logos", "bg": "white", "h2": "Nos outils et partenaires", "intro": "Nous associons l'excellence des outils métiers à la force d'un réseau local pour garantir des résultats concrets." },
+  {
+   "type": "toc"
+  },
+  {
+   "type": "articles",
+   "bg": "cream",
+   "limit": 3,
+   "h2": "Nos guides pour décider",
+   "intro": "Tarifs, réglementation, rentabilité : ce qu'un propriétaire doit savoir avant de louer."
+  },
+  {
+   "type": "logos",
+   "bg": "white",
+   "h2": "Nos outils et partenaires",
+   "intro": "Nous associons l'excellence des outils métiers à la force d'un réseau local pour garantir des résultats concrets."
+  },
   {
    "type": "cta",
    "variant": "dark",
    "h2": "Combien votre bien peut-il vous rapporter ?",
-   "text": "Deux minutes pour décrire votre bien, 48 heures pour l'audit chiffré du fondateur. Gratuit, sans engagement, sans démarchage.",
+   "text": "Remplissez notre formulaire, recevez votre audit chiffré et partez avec une longueur d'avance sur la concurrence.",
    "ctas": [
-    { "label": "Demandez votre audit", "href": "/simulateur-locatif", "style": "primary", "icon": "calc" },
-    { "label": "Réservez un appel de 30 min", "href": "https://calendly.com/contact-coolok/30min", "style": "ghost-light", "icon": "calendar" }
+    {
+     "label": "Demandez votre audit",
+     "href": "/simulateur-locatif",
+     "style": "primary",
+     "icon": "calc"
+    }
    ]
   }
  ],
  "faq": [
-  { "q": "Combien coûte une conciergerie Airbnb chez Coolok ?", "a": "Une commission unique de **20 % HT** des revenus encaissés. Nous sommes payés au résultat : pas de revenus, pas de commission. Le ménage est facturé au voyageur selon la typologie du logement. Sur 17 conciergeries actives en France qui publient leur tarif, relevées le 4 novembre 2026, les taux vont de 12 à 30 %, et 10 affichent 20 %. Notre grille complète est sur la page [tarifs](/tarifs)." },
-  { "q": "Combien mon logement peut-il rapporter en location courte durée ?", "a": "Cela dépend de votre commune, de la taille du bien et de son emplacement. À titre de repère, le prix de liste médian d'un logement entier relevé sur Airbnb le 3 septembre 2026 pour sept nuits en octobre était de 125 € par nuit à Serris, 112 € à Vincennes, 79 € à Fontainebleau, frais inclus. Décrivez votre bien en deux minutes dans le [formulaire d'audit](/simulateur-locatif) : Thierry vous envoie un audit chiffré sous 48 h." },
-  { "q": "Sur quelles plateformes diffusez-vous mon logement ?", "a": "Airbnb et Booking.com, qui concentrent l'essentiel de la demande en Île-de-France, avec des calendriers synchronisés pour éviter toute double réservation. La grille de prix est ajustée en temps réel à partir des données de marché de votre commune." },
-  { "q": "Puis-je continuer à utiliser mon logement quand je veux ?", "a": "Oui. Vous avez accès aux dates disponibles dans le calendrier partagé et nous nous occupons du reste. Prévenez-nous simplement en amont pour faire le nécessaire à temps." },
-  { "q": "Quelle est la durée d'engagement ?", "a": "Le contrat court sur douze mois, le temps d'une saison complète : c'est la durée nécessaire pour construire l'historique de réservations et les avis qui font monter en puissance une annonce. Vous gardez le contrôle de votre activité en toute sérénité, nous optimisons vos revenus." },
-  { "q": "Faut-il déclarer mon logement en mairie ?", "a": "Cela dépend de votre logement et de votre commune, et cela va changer. Aujourd'hui, une résidence secondaire se déclare en mairie par le formulaire cerfa 14004*04, ou sur le téléservice de la commune quand elle en a un, alors qu'une résidence principale n'a aucune démarche à faire en mairie dans la plupart des communes (service-public.gouv.fr). La loi Le Meur (loi n° 2024-1039 du 19 novembre 2024) généralise le numéro d'enregistrement, y compris pour une résidence principale : à l'ouverture du téléservice national, annoncée pour le premier trimestre 2027 ([Direction générale des entreprises](https://www.entreprises.gouv.fr/espace-entreprises/s-informer-sur-la-reglementation/lapi-meubles-guichet-unique-de-centralisation), page lue le 13 décembre 2026), la déclaration se fera en ligne dans toutes les communes, et non plus auprès de la mairie. Selon la commune, une autorisation de changement d'usage peut s'y ajouter. Nous vérifions votre cas avant la mise en ligne : voir notre guide sur la [loi Le Meur](/blog/loi-le-meur)." }
+  {
+   "q": "Combien coûte une conciergerie Airbnb chez Coolok ?",
+   "a": "Une commission unique de **20 % HT** des revenus encaissés. Nous sommes payés au résultat : pas de revenus, pas de commission. Le ménage est facturé au voyageur selon la typologie du logement. Sur 17 conciergeries actives en France qui publient leur tarif, relevées le 4 novembre 2026, les taux vont de 12 à 30 %, et 10 affichent 20 %. Notre grille complète est sur la page [tarifs](/tarifs)."
+  },
+  {
+   "q": "Combien mon logement peut-il rapporter en location courte durée ?",
+   "a": "Cela dépend de votre commune, de la taille du bien et de son emplacement. À titre de repère, le prix de liste médian d'un logement entier relevé sur Airbnb le 3 septembre 2026 pour sept nuits en octobre était de 125 € par nuit à Serris, 112 € à Vincennes, 79 € à Fontainebleau, frais inclus. Décrivez votre bien en deux minutes dans le [formulaire d'audit](/simulateur-locatif) : Thierry vous envoie un audit chiffré sous 48 h."
+  },
+  {
+   "q": "Sur quelles plateformes diffusez-vous mon logement ?",
+   "a": "Airbnb et Booking.com, qui concentrent l'essentiel de la demande en Île-de-France, avec des calendriers synchronisés pour éviter toute double réservation. La grille de prix est ajustée en temps réel à partir des données de marché de votre commune."
+  },
+  {
+   "q": "Puis-je continuer à utiliser mon logement quand je veux ?",
+   "a": "Oui. Vous avez accès aux dates disponibles dans le calendrier partagé et nous nous occupons du reste. Prévenez-nous simplement en amont pour faire le nécessaire à temps."
+  },
+  {
+   "q": "Quelle est la durée d'engagement ?",
+   "a": "Le contrat court sur douze mois, le temps d'une saison complète : c'est la durée nécessaire pour construire l'historique de réservations et les avis qui font monter en puissance une annonce. Vous gardez le contrôle de votre activité en toute sérénité, nous optimisons vos revenus."
+  },
+  {
+   "q": "Faut-il déclarer mon logement en mairie ?",
+   "a": "Cela dépend de votre logement et de votre commune, et cela va changer. Aujourd'hui, une résidence secondaire se déclare en mairie par le formulaire cerfa 14004*04, ou sur le téléservice de la commune quand elle en a un, alors qu'une résidence principale n'a aucune démarche à faire en mairie dans la plupart des communes (service-public.gouv.fr). La loi Le Meur (loi n° 2024-1039 du 19 novembre 2024) généralise le numéro d'enregistrement, y compris pour une résidence principale : à l'ouverture du téléservice national, annoncée pour le premier trimestre 2027 ([Direction générale des entreprises](https://www.entreprises.gouv.fr/espace-entreprises/s-informer-sur-la-reglementation/lapi-meubles-guichet-unique-de-centralisation), page lue le 13 décembre 2026), la déclaration se fera en ligne dans toutes les communes, et non plus auprès de la mairie. Selon la commune, une autorisation de changement d'usage peut s'y ajouter. Nous vérifions votre cas avant la mise en ligne : voir notre guide sur la [loi Le Meur](/blog/loi-le-meur)."
+  }
  ],
- "keywords": ["conciergerie airbnb ile de france", "conciergerie airbnb", "conciergerie location courte durée"]
+ "keywords": [
+  "conciergerie airbnb ile de france",
+  "conciergerie airbnb",
+  "conciergerie location courte durée"
+ ]
 }

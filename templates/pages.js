@@ -200,10 +200,15 @@ function servicePage(site, page, data) {
 }
 
 function homePage(site, page, data) {
-  // Sommaire après la barre de confiance : build.js ne l'affiche qu'au-delà de 10 000 caractères.
+  // Sommaire après la barre de confiance, sauf si le contenu le place lui-même (section { "type": "toc" } : depuis le
+  // 17/12/2026, l'accueil le met avant « Nos guides pour décider », pour ne rien poser entre le héros et l'audit).
+  // build.js ne l'affiche qu'au-delà de 10 000 caractères.
   const sections = page.sections || [];
+  const place = sections.some((s) => s.type === 'toc');
   const apres = sections.length && sections[0].type === 'trustbar' ? 1 : 0;
-  const blocks = [heroFor(site, page), ...blocQuestions(site, page), ...sections.slice(0, apres), { type: 'toc' }, ...sections.slice(apres)];
+  const blocks = place
+    ? [heroFor(site, page), ...blocQuestions(site, page), ...sections]
+    : [heroFor(site, page), ...blocQuestions(site, page), ...sections.slice(0, apres), { type: 'toc' }, ...sections.slice(apres)];
   if ((page.faq || []).length) blocks.push({ type: 'faq', bg: 'white' });
   const schemas = [schema.organization(site), schema.website(site), schema.webPage(site, page)];
   if ((page.faq || []).length) schemas.push(schema.faqPage(site, page, page.faq));
@@ -248,7 +253,7 @@ function campagnePage(site, page, data) {
 }
 
 function contactPage(site, page, data) {
-  const blocks = [{ type: 'breadcrumb' }, Object.assign(heroFor(site, page), { ctas: page.hero && page.hero.ctas ? page.hero.ctas : [{ label: 'Réservez un appel de 30 min', href: site.org.calendly, style: 'primary', icon: 'calendar' }, { label: 'WhatsApp', href: site.org.whatsappUrl, style: 'secondary' }] }), { type: 'contactForm', bg: 'cream', h2: page.formTitle || 'Écrivez-nous', intro: page.formIntro }, ...(page.sections || [])];
+  const blocks = [{ type: 'breadcrumb' }, Object.assign(heroFor(site, page), { ctas: page.hero && page.hero.ctas ? page.hero.ctas : [{ label: 'Réservez un appel de 30 min', href: site.org.calendly, style: 'primary', icon: 'calendar' }, { label: 'WhatsApp', href: site.org.whatsappUrl, style: 'secondary' }] }), { type: 'contactForm', bg: 'cream', h2: page.formTitle || 'Écrivez-nous', intro: page.formIntro }, ...blocQuestions(site, page), ...(page.sections || [])];
   if ((page.faq || []).length) blocks.push({ type: 'faq', bg: 'white' });
   const schemas = [schema.webPage(site, page, { '@type': 'ContactPage' }), schema.breadcrumb(site, page.breadcrumb)];
   if ((page.faq || []).length) schemas.push(schema.faqPage(site, page, page.faq));

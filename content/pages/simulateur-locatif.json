@@ -13,8 +13,7 @@
   "h1": "Votre logement peut rapporter plus.\nEncore faut-il savoir combien.",
   "lead": "Deux minutes pour décrire votre bien. Dans cet audit, vous aurez le taux d'occupation, le prix à la nuitée et le CA annuel brut de votre logement. En plus, on vérifie ce que votre mairie autorise, et on vous appelle : avec des chiffres et l'expertise, les décisions deviennent faciles.",
   "ctas": [
-   { "label": "Décrivez votre bien", "href": "#simulateur", "style": "primary", "icon": "calc" },
-   { "label": "Parlez directement à Thierry", "href": "https://calendly.com/contact-coolok/30min", "style": "secondary", "icon": "calendar" }
+   { "label": "Décrivez votre bien", "href": "#simulateur", "style": "primary", "icon": "calc" }
   ]
  },
  "sections": [

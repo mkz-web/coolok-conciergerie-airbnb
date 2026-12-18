@@ -14,6 +14,8 @@
       toggle.setAttribute('aria-expanded', open ? 'false' : 'true');
       panel.classList.toggle('is-open', !open);
     });
+    // Bouton d'audit de la page d'audit (ancre vers le formulaire) : la page ne change pas, le menu se referme.
+    panel.addEventListener('click', function (e) { if (panel.classList.contains('is-open') && e.target.closest && e.target.closest('a[href^="#"]')) toggle.click(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && panel.classList.contains('is-open')) { toggle.click(); toggle.focus(); } });
   }
 
@@ -22,18 +24,23 @@
   var barre = $('.sticky-cta');
   // Le haut des guides est un .article-hero, qui porte lui aussi « Demandez votre audit » (lecture du 16/11/2026, second lot).
   var hero = $('.hero') || $('.article-hero');
+  // Deux raisons de ranger la barre, lues ensemble : le héros à bouton est à l'écran, ou le formulaire qu'elle vise l'est.
+  // Page à héros sans bouton (campagne) : le formulaire seul ne suffit pas, il faut que la saisie ait commencé (voir plus bas).
+  var heroPorteBouton = false, heroVisible = false, saisieCommencee = false, formulaireVisible = false;
+  var rangerBarre = function () { barre.classList.toggle('is-masquee', heroVisible || (formulaireVisible && (saisieCommencee || heroPorteBouton))); };
   // Seulement si le héros porte un bouton : sans lui (mentions légales, plan du site), la barre est la seule action du premier écran.
   if (barre && hero && hero.querySelector('.btn') && 'IntersectionObserver' in window) {
-    barre.classList.add('is-masquee');
+    heroPorteBouton = heroVisible = true;
+    rangerBarre();
     // La même classe sur <html> range aussi, sur téléphone, la clé des cookies et le bouton de l'assistant, qui se
     // posaient sur « Contactez-nous » (lecture du 16/11/2026) ; le lien « Préférences cookies » du pied reste.
     document.documentElement.classList.add('hero-a-lecran');
     // L'observateur est gardé sur la barre par précaution. Mesure : barre cachée au premier écran, visible
     // une fois le héros passé, cachée en remontant (sonde-lot-cdp.mjs, Chrome qui rend la page, 16/11/2026).
     barre.observateurHero = new IntersectionObserver(function (e) {
-      var visible = e[e.length - 1].isIntersecting;
-      barre.classList.toggle('is-masquee', visible);
-      document.documentElement.classList.toggle('hero-a-lecran', visible);
+      heroVisible = e[e.length - 1].isIntersecting;
+      rangerBarre();
+      document.documentElement.classList.toggle('hero-a-lecran', heroVisible);
     }, { rootMargin: '0px 0px -25% 0px' });
     barre.observateurHero.observe(hero);
   }
@@ -47,16 +54,11 @@
   var lienBarre = barre && barre.querySelectorAll('a').length === 1 ? barre.querySelector('a[href^="#"]') : null;
   var formulaireVise = lienBarre ? document.getElementById(lienBarre.getAttribute('href').slice(1)) : null;
   if (formulaireVise && 'IntersectionObserver' in window) {
-    var saisieCommencee = false;
-    var formulaireVisible = false;
-    var rangerBarre = function () {
-      barre.classList.toggle('is-masquee', saisieCommencee && formulaireVisible);
-      document.documentElement.classList.toggle('formulaire-a-lecran', formulaireVisible);
-    };
     var commencerSaisie = function () { if (!saisieCommencee) { saisieCommencee = true; rangerBarre(); } };
     barre.observateurFormulaire = new IntersectionObserver(function (e) {
       formulaireVisible = e[e.length - 1].isIntersecting;
       rangerBarre();
+      document.documentElement.classList.toggle('formulaire-a-lecran', formulaireVisible);
     });
     barre.observateurFormulaire.observe(formulaireVise);
     formulaireVise.addEventListener('focusin', commencerSaisie);

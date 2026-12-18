@@ -216,22 +216,22 @@ function controlerTraceurs(url, html, page) {
 // téléphone, ni autre lien). Seuls passent les ancres de la page et les liens légaux, qui doivent s'ouvrir dans un nouvel
 // onglet pour ne pas faire perdre la saisie. Le contenu de <noscript> (visiteur sans JavaScript, formulaire inopérant)
 // n'est pas jugé. Contrôlé avant la réécriture des liens vers le site principal, donc sur des adresses relatives.
-function controlerSorties(url, html) {
+function controlerSorties(url, html, quoi = 'page de campagne') {
   const visible = html.replace(/<noscript\b[\s\S]*?<\/noscript>/g, '');
   const liens = visible.match(/<a\b[^>]*>/g) || [];
-  if (!liens.some((a) => /\shref="#simulateur"/.test(a))) err(url, 'page de campagne sans bouton vers son formulaire (#simulateur)');
+  if (!liens.some((a) => /\shref="#simulateur"/.test(a))) err(url, quoi + ' sans bouton vers son formulaire (#simulateur)');
   for (const a of liens) {
     const m = /\shref=(?:"([^"]*)"|'([^']*)')/.exec(a);
     if (!m) continue;
     const href = m[1] !== undefined ? m[1] : m[2];
     if (href.charAt(0) === '#') continue;
     if (/^\/mentions-legales(?:#[a-z-]+)?$/.test(href)) {
-      if (!/\starget="_blank"/.test(a)) err(url, 'page de campagne : lien légal à ouvrir dans un nouvel onglet (la saisie serait perdue) : ' + href);
+      if (!/\starget="_blank"/.test(a)) err(url, quoi + ' : lien légal à ouvrir dans un nouvel onglet (la saisie serait perdue) : ' + href);
       continue;
     }
-    err(url, 'page de campagne : lien qui fait quitter le formulaire : ' + href);
+    err(url, quoi + ' : lien qui fait quitter le formulaire : ' + href);
   }
-  if (/class="(?:wa-bubble|nav-phone|btn btn-whatsapp)"/.test(visible)) err(url, 'page de campagne : bulle WhatsApp ou téléphone présents');
+  if (/class="(?:wa-bubble|nav-phone|btn btn-whatsapp)"/.test(visible)) err(url, quoi + ' : bulle WhatsApp ou téléphone présents');
 }
 // Date LOCALE du poste, jamais toISOString (date UTC) : entre minuit et 2 h à Paris, un build se datait de la veille (vu le 11/10/2026).
 function dateLocale(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
@@ -587,6 +587,11 @@ for (const page of allPages) {
   // Contrôles
   controlerTraceurs(page.url, html, page);
   if (page.type === 'campagne') controlerSorties(page.url, html);
+  // Page d'audit (18/12/2026) : même règle, hors menu, fil d'Ariane et pied de page, qui restent pour le référencement.
+  if (page.type === 'simulateur') {
+    controlerSorties(page.url, html.replace(/<nav class="breadcrumb[\s\S]*?<\/nav>/, '').replace(/<ul class="nav-list">[\s\S]*?<\/ul>/, '').replace(/<a class="(?:brand)"[^>]*>/, '').replace(/<footer[\s\S]*?<\/footer>/, ''), "page d'audit");
+    if (/data-chat\b/.test(html)) err(page.url, "page d'audit : l'assistant ne doit pas y être");
+  }
   const main =(html.match(/<main id="contenu">([\s\S]*)<\/main>/) || [])[1] || '';
   const mainText = droites(stripTags(main));
   const words = wordCount(main);

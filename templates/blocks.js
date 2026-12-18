@@ -304,7 +304,7 @@ B.simulateur = (b, ctx) => {
     ${q(7, 'Où vous envoyer votre audit ?', `<div class="sim-preuve"><img src="${esc(f.image)}" alt="${esc(f.name)}" width="56" height="56" loading="lazy"><p><strong>${esc(f.name)}, le fondateur, étudie votre logement lui-même.</strong> Il vous appelle une fois pour vous présenter l’audit, jamais pour du démarchage.</p></div>
       <div class="form-row"><label>Prénom<input type="text" name="prenom" required autocomplete="given-name"${dit('Prénom de la personne')}></label>${nom}</div>
       <div class="form-row"><label>Email<input type="email" name="email" required autocomplete="email"${dit("Adresse e-mail où recevoir l'audit")}></label><label>Téléphone<input type="tel" name="telephone" required autocomplete="tel" inputmode="tel"${dit("Téléphone où Thierry présente l'audit, un seul appel")}></label></div>
-      <label class="consent"><input type="checkbox" name="consent" required${dit('Donner false : la personne coche elle-même son accord pour être recontactée')}> <span>J'accepte que Coolok me recontacte pour cet audit (<a href="/mentions-legales#donnees-personnelles"${ctx.page.host ? ' rel="noopener" target="_blank"' : ''}>données personnelles</a>).</span></label>
+      <label class="consent"><input type="checkbox" name="consent" required${dit('Donner false : la personne coche elle-même son accord pour être recontactée')}> <span>J'accepte que Coolok me recontacte pour cet audit (<a href="/mentions-legales#donnees-personnelles" rel="noopener" target="_blank">données personnelles</a>).</span></label>
       <button class="btn btn-primary btn-lg" type="submit">Recevez votre audit sous 48 h</button>
       <p class="form-note">Gratuit, sans engagement. Audit envoyé sous 48 h ouvrées.</p>`)}
   </form>${alt}

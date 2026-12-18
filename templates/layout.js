@@ -31,6 +31,14 @@ function sansSortie(page) {
   return !!(page && page.host && page.type === 'campagne');
 }
 
+// Page d'audit du site (type simulateur) : tout mène au formulaire. Demande transmise par Mickaël le 18/12/2026 : « full gaz
+// sur l'audit, rien de plus, pour ne pas avoir de déperdition ». Le menu et le pied de page restent, la page sert aussi au
+// référencement ; le téléphone de l'en-tête, la bulle WhatsApp, l'assistant et les deux icônes de la barre du téléphone
+// n'y sont plus, et les boutons d'audit descendent au formulaire au lieu de recharger la page. build.js le contrôle.
+function pageAudit(page) {
+  return !!(page && page.type === 'simulateur');
+}
+
 function header(site, page) {
   // Logo sans lien ; à partir de 768 px, où la barre collante n'existe pas, le bouton vers le formulaire (classe header-cta).
   if (sansSortie(page)) return `<header class="site-header" id="haut">
@@ -50,7 +58,7 @@ function header(site, page) {
     const active = page.url === it.href || (it.href !== '/' && page.url.startsWith(it.href + (it.href.endsWith('/') ? '' : '/'))) || (it.match && page.url.startsWith(it.match));
     return `<li><a href="${esc(it.href)}"${active ? ' aria-current="page"' : ''}>${esc(it.label)}</a></li>`;
   }).join('');
-  const cta = site.nav.cta;
+  const cta = pageAudit(page) ? Object.assign({}, site.nav.cta, { href: '#simulateur' }) : site.nav.cta;
   return `<header class="site-header" id="haut">
   <div class="container header-inner">
     <a class="brand" href="/" aria-label="${esc(site.org.name)}, retour à l'accueil"><img src="${esc(site.assets.logo)}" alt="${esc(site.org.name)}" width="${site.assets.logoW}" height="${site.assets.logoH}"></a>
@@ -59,8 +67,8 @@ function header(site, page) {
       <div class="nav-panel" id="menu-principal">
         <ul class="nav-list">${nav}</ul>
         <div class="nav-actions">
-          <a class="btn btn-primary" href="${esc(cta.href)}">${icon('calc')}<span>${esc(cta.label)}</span></a>
-          <a class="nav-phone" href="tel:${esc(site.org.telephoneRaw)}">${icon('phone')}<span>${esc(site.org.telephoneDisplay)}</span></a>
+          <a class="btn btn-primary" href="${esc(cta.href)}">${icon('calc')}<span>${esc(cta.label)}</span></a>${pageAudit(page) ? '' : `
+          <a class="nav-phone" href="tel:${esc(site.org.telephoneRaw)}">${icon('phone')}<span>${esc(site.org.telephoneDisplay)}</span></a>`}
         </div>
       </div>
     </nav>
@@ -74,7 +82,7 @@ function footer(site, page) {
   // Page de campagne : pied de page réduit à l'identité et aux liens légaux, bouton collant vers le simulateur de la page.
   const cols = page.host ? '' : site.nav.footer.map((c) => col(c.title, c.items)).join('');
   // Sur la page merci de campagne, plus de simulateur : le bouton collant propose l'appel avec le fondateur.
-  const collant = !page.host ? { href: site.nav.cta.href, label: site.nav.cta.shortLabel || site.nav.cta.label, icon: 'calc' }
+  const collant = !page.host ? { href: pageAudit(page) ? '#simulateur' : site.nav.cta.href, label: site.nav.cta.shortLabel || site.nav.cta.label, icon: 'calc' }
     : page.type === 'merci' ? { href: site.org.calendly, label: 'Réservez un appel', icon: 'calendar', ext: true }
     : { href: '#simulateur', label: site.nav.cta.shortLabel || site.nav.cta.label, icon: 'calc' };
   const social = (site.org.sameAs || []).map((u) => {
@@ -119,11 +127,11 @@ function footer(site, page) {
   </div>
 </footer>
 <div class="sticky-cta" aria-label="Actions rapides">
-  <a class="btn btn-primary" href="${esc(collant.href)}"${collant.ext ? ' rel="noopener" target="_blank"' : ''}>${icon(collant.icon)}<span>${esc(collant.label)}</span></a>
+  <a class="btn btn-primary" href="${esc(collant.href)}"${collant.ext ? ' rel="noopener" target="_blank"' : ''}>${icon(collant.icon)}<span>${esc(collant.label)}</span></a>${pageAudit(page) ? '\n</div>' : `
   <a class="btn btn-ghost" href="tel:${esc(site.org.telephoneRaw)}" aria-label="Appeler Coolok">${icon('phone')}</a>
   <a class="btn btn-whatsapp" href="${esc(site.org.whatsappUrl)}" aria-label="Écrire à Coolok sur WhatsApp" rel="noopener" target="_blank">${icon('whatsapp')}</a>
 </div>
-<a class="wa-bubble" href="${esc(site.org.whatsappUrl)}" aria-label="Contacter Coolok sur WhatsApp" rel="noopener" target="_blank">${icon('whatsapp')}</a>`;
+<a class="wa-bubble" href="${esc(site.org.whatsappUrl)}" aria-label="Contacter Coolok sur WhatsApp" rel="noopener" target="_blank">${icon('whatsapp')}</a>`}`;
 }
 
 // Finalités iubenda (doc « manual tagging ») : 4 = Mesure (audience, cartes de chaleur, enregistrement de session),
@@ -173,9 +181,9 @@ ${sansConsentement ? '' : `<script type="text/javascript" src="https://cs.iubend
 }
 
 // Assistant du site : présent quand build.js a produit ses fichiers (environnement listé dans site.json chat.environnements),
-// jamais sur une page de campagne (atterrissage sans distraction) ni sur une page merci.
+// jamais sur une page de campagne (atterrissage sans distraction), sur la page d'audit ni sur une page merci.
 function chatActif(site, page) {
-  return !!(site.assets.chatJs && site.chat && !page.host && page.type !== 'merci');
+  return !!(site.assets.chatJs && site.chat && !page.host && page.type !== 'merci' && !pageAudit(page));
 }
 function chatScript(site, page) {
   if (!chatActif(site, page)) return '';

@@ -214,6 +214,10 @@ Filtre anti-robots, sans service tiers : le script du site envoie avec chaque fo
 
 Filtre des liens (depuis le 28 octobre 2026) : un envoi qui porte un lien est refusé (422, message visible qui invite à décrire le logement ou à écrire à contact@coolok.co), journalisé `lead-filtre` avec la raison `lien` et l'hôte visé. Aucun lien n'est accepté dans le prénom, le nom, le téléphone, la commune ou l'adresse ; dans le message, seuls passent les liens vers une annonce de location (Airbnb et son lien court, Abritel, Vrbo, Booking, Leboncoin, Gîtes de France, Clévacances) ou vers le site. Un lien, c'est une adresse en http(s), un « www. » ou un nom de domaine nu suivi d'un chemin ou terminé par une extension courante ; un faux hôte (« airbnb.fr.domaine-piege.com », « airbnb.fr@domaine-piege.com ») est refusé. Raison : un message frauduleux qui renvoyait vers une page d'hameçonnage est passé par le formulaire de contact ce jour-là depuis un vrai navigateur, que le filtre de durée ne pouvait pas arrêter. La liste des hôtes acceptés est `HOTES_ANNONCES` dans `worker/index.js`.
 
+## Page d'audit sans sortie (18 décembre 2026)
+
+Sur `/simulateur-locatif` (type `simulateur`), tout mène au formulaire : ni téléphone dans l'en-tête, ni bulle WhatsApp, ni assistant, ni relance sous la FAQ, ni grille de guides, ni lien dans le texte. Les boutons d'audit de l'en-tête et de la barre du téléphone descendent au formulaire (`#simulateur`), les données personnelles s'ouvrent dans un nouvel onglet. Le menu, le fil d'Ariane et le pied de page restent : la page sert aussi au référencement. La barre du téléphone se range tant que le héros ou le formulaire est à l'écran. `controlerSorties` de `build.js` refuse toute sortie qui reviendrait, donc un lien ajouté au contenu de cette page fait échouer le build.
+
 ## Pages de campagne sur sous-domaine
 
 Une campagne publicitaire atterrit sur un sous-domaine dédié, jamais sur une page du site : son trafic et ses demandes restent mesurables à part, et le référencement du site n'en reçoit ni doublon ni visites payantes. Première campagne, en ligne depuis le 14 octobre 2026 : https://estimation.coolok.co, page du simulateur.

@@ -4,9 +4,9 @@ seo_title: "Co-hôte Airbnb : définition, prix et comment le choisir"
 meta_description: "Co-hôte Airbnb : définition, prix (15 à 25 % selon Airbnb) et différence avec une conciergerie à 20 % HT. Notre relevé de 57 fiches en Île-de-France."
 slug: co-hote-airbnb
 date: 2026-12-14
-category: "Tarifs et contrat"
+category: "Conciergerie"
 image: /assets/img/articles/co-hote-airbnb.webp
-image_alt: "Deux trousseaux de clés et un téléphone posés sur la console d'entrée d'un appartement meublé, lampe allumée au fond"
+image_alt: "Salle de bain d'un logement meublé : douche vitrée, meuble vasque en bois, miroir rond et serviettes blanches prêtes"
 keywords: ["co hote airbnb", "co-hôte airbnb", "co hôte airbnb prix", "co-hôte définition", "co-hôte ou conciergerie", "trouver un co hote airbnb"]
 related: ["/blog/tarif-conciergerie-airbnb", "/blog/commission-airbnb", "/blog/meilleure-conciergerie-airbnb"]
 tribune_a_valider: false

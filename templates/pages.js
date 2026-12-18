@@ -372,6 +372,9 @@ const ACTION_ARTICLE_DEFAUT = {
 // Un guide dont la règle n'est pas d'abord communale garde sa famille (même clé GA4) mais pas la formule « votre
 // commune » : le DPE relève surtout de la loi nationale (remarque de la lecture des captures, 05/12/2026).
 const ACTIONS_PAR_GUIDE = {
+  // Rangé dans « Conciergerie » (18/12/2026), ce guide s'adresse à un lecteur qui compare : il garde les boutons et la
+  // clé de mesure de la famille « Tarifs et contrat ».
+  '/blog/co-hote-airbnb': ACTIONS_ARTICLE['Tarifs et contrat'],
   '/blog/dpe-airbnb': {
     label: 'Faites vérifier votre bien',
     corps: ['Votre DPE permet-il de louer ?', "Pendant l'audit gratuit, le fondateur regarde le DPE de votre logement et vous dit, avant toute signature, s'il peut être loué en meublé de tourisme."],

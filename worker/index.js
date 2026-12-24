@@ -352,9 +352,16 @@ async function handleLead(request, env, url, connecteur) {
     } catch (e) { results.webhookError = String(e.message || e); }
   }
   console.log(JSON.stringify({ event: 'lead', kind, commune: lead.commune, page: lead.page, origine: lead.origine, adresse_verifiee: lead.adresse_verifiee, results }));
-  if (results.softrError && !results.webhook) console.log('lead non enregistré : ' + results.softrError);
+  const reussi = (s) => s >= 200 && s < 300;
+  const ecrit = reussi(results.softr) || reussi(results.webhook);
+  if (results.softrError && !ecrit) console.log('lead non enregistré : ' + results.softrError);
   // L'assistant IA répète à la personne ce qu'on lui rend : il n'annonce un envoi que si la demande est écrite.
-  if (connecteur && !(results.softr >= 200 && results.softr < 300)) return json({ ok: false, error: "enregistrement impossible pour le moment" }, 502);
+  if (connecteur && !reussi(results.softr)) return json({ ok: false, error: "enregistrement impossible pour le moment" }, 502);
+  // Formulaires du site (24/12/2026) : une demande qui n'a pas pu être écrite n'annonce plus « merci ». Jusque-là, une
+  // écriture refusée laissait croire au visiteur que sa demande était partie. Un livret demandé sans rappel est remis
+  // quand même : la personne a ce qu'elle est venue chercher. Sans secrets (essais locaux), rien ne change.
+  const configure = !!((env.SOFTR_API_KEY && env.SOFTR_DB && env.SOFTR_TABLE) || env.LEAD_WEBHOOK);
+  if (configure && !ecrit && !(kind === 'livret' && !lead.telephone)) return refus("Votre demande n'a pas pu être enregistrée. Appelez-nous au 06 73 93 75 01 ou écrivez à contact@coolok.co", 502);
   return done();
 }
 

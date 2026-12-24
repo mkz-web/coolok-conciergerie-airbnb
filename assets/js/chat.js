@@ -332,7 +332,7 @@
         .catch(function (err) {
           envoi.disabled = false;
           envoi.textContent = 'Envoyez votre demande';
-          erreur.textContent = 'L’envoi a échoué (' + err.message + '). Vous pouvez écrire à ' + cfg.prenom + ' sur WhatsApp ou réessayer.';
+          erreur.textContent = 'L’envoi a échoué : ' + err.message + '. Vous pouvez aussi écrire à ' + cfg.prenom + ' sur WhatsApp ou réessayer.';
           erreur.hidden = false;
         });
     });

@@ -101,6 +101,27 @@
     if (!p) { p = document.createElement('p'); p.className = 'form-error'; p.setAttribute('role', 'alert'); form.appendChild(p); }
     p.textContent = msg;
   }
+  // Demande non enregistrée (panne réseau ou serveur) : la personne garde deux moyens de l'envoyer, sans rien retaper.
+  function secours(form) {
+    var d = serialize(form);
+    var lignes = [['Prénom', d.prenom], ['Nom', d.nom], ['Téléphone', d.telephone], ['Adresse du logement', d.adresse], ['Commune', d.commune], ['Type de bien', d.type_bien], ['Chambres', d.chambres], ['Salles de bain', d.salles_de_bain], ['Situation', d.situation], ['Message', d.message]]
+      .filter(function (l) { return l[1]; }).map(function (l) { return l[0] + " : " + l[1]; });
+    var objet = form.getAttribute('data-kind') === 'simulateur' ? "Demande d'audit" : 'Demande depuis le site';
+    showError(form, "Votre demande n'est pas partie. Réessayez, ou ");
+    var p = $('.form-error', form);
+    var liens = [
+      ['mailto:contact@coolok.co?subject=' + encodeURIComponent(objet) + '&body=' + encodeURIComponent(lignes.join(String.fromCharCode(13, 10))), 'envoyez-la par e-mail, déjà remplie'],
+      ['tel:+33673937501', 'appelez le 06 73 93 75 01']
+    ];
+    liens.forEach(function (l, i) {
+      if (i) p.appendChild(document.createTextNode(', ou '));
+      var a = document.createElement('a');
+      a.href = l[0];
+      a.textContent = l[1];
+      p.appendChild(a);
+    });
+    p.appendChild(document.createTextNode('.'));
+  }
   $$('form.lead-form').forEach(function (form) {
     var rendre = null;
     form.addEventListener('submit', function (e) {
@@ -135,7 +156,9 @@
           resultatEnvoi(form, err && err.statut >= 400 && err.statut < 500 ? 'envoi_refuse' : 'envoi_echec');
           if (btn) { btn.disabled = false; btn.textContent = btn.dataset.label; }
           if (rendre) rendre('Demande NON envoyée : ' + err.message);
-          showError(form, 'Désolé, l\'envoi a échoué (' + err.message + '). Vous pouvez nous écrire sur WhatsApp ou réessayer.');
+          // Refus : le serveur dit quoi corriger. Échec : la saisie reste en place, et l'e-mail proposé la reprend.
+          if (err && err.statut >= 400 && err.statut < 500) showError(form, err.message);
+          else secours(form);
         });
     });
   });

@@ -546,7 +546,7 @@ p,li,figcaption{text-wrap:pretty}
 /* Clé des cookies : réaction au survol. */
 html body .iubenda-tp-btn[data-tp-float]:hover{filter:brightness(1.08)!important;outline:2px solid var(--gold)!important;outline-offset:2px}
 /* Photo sans version plus grande : sur tablette, elle se range à côté du texte au lieu d'être étirée. */
-@media(min-width:720px) and (max-width:899px){.hero-inner.petite-photo{grid-template-columns:1.2fr .8fr}.hero-inner.petite-photo h1{font-size:2.15rem}.hero-inner.petite-photo .cta-row .btn{width:100%}.hero-inner.petite-photo .hero-media img{aspect-ratio:auto;height:auto}}
+@media(min-width:720px) and (max-width:899px){.hero-inner.petite-photo{grid-template-columns:1.2fr .8fr}.hero-inner.petite-photo h1{font-size:2.15rem}.hero-inner.petite-photo .cta-row .btn{width:100%}.hero-inner.petite-photo .entree+.cta-row .btn{width:auto}.hero-inner.petite-photo .hero-media img{aspect-ratio:auto;height:auto}}
 .petite-photo .hero-media img{object-position:center 25%}
 @media(min-width:720px) and (max-width:1023px){.article-hero-media.image-juste{width:100%;max-width:680px;margin-left:auto;margin-right:auto}}
 /* Page de campagne : à partir de 720 px, la première étape tient sur trois rangées, son bouton reste dans le premier écran. */

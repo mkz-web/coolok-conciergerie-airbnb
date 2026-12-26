@@ -591,6 +591,29 @@ button.sim-tuile{font:inherit;padding:0;border:0;background:none;text-align:inhe
 .sim-tuile input:checked+span{border-color:var(--gold);background:var(--cream);box-shadow:inset 0 0 0 1px var(--gold)}
 .sim-tuile input:focus-visible+span,button.sim-tuile:focus-visible>span{outline:3px solid var(--green);outline-offset:2px}
 .sim-tuile:active>span{transform:scale(.98)}
+/* Première question dans le premier écran du simulateur (24/12/2026) */
+.hero-question{padding:clamp(1.25rem,4vw,3rem) 0 clamp(2rem,5vw,3.5rem)}
+.hq{display:grid;gap:1.25rem}
+.hq>*{min-width:0}
+.hq-titre h1{margin:0}
+.hq-sim .sim{margin:0;max-width:none}
+.hq-reste .lead{margin:0}
+.hq-reste .hero-media{margin-top:1.5rem}
+@media(max-width:899px){.hq-titre .eyebrow{display:none}.hq-titre h1{font-size:clamp(1.5rem,6.6vw,2.2rem)}.hq-reste{margin-top:1rem}}
+@media(min-width:900px){.hq{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-areas:"titre sim" "reste sim";grid-template-rows:auto 1fr;gap:1rem 3rem}.hq-titre{grid-area:titre}.hq-sim{grid-area:sim}.hq-reste{grid-area:reste}}
+/* Première question posée sur les autres pages */
+.entree{display:grid;gap:.6rem;margin:1.25rem 0 0;max-width:560px}
+.entree-q{margin:0;font-weight:800;font-size:1.15rem;line-height:1.3;color:var(--green)}
+.entree-ligne{display:grid;gap:.6rem;align-items:start}
+.entree-champ{display:grid;gap:.35rem;min-width:0}
+.entree-champ input{font:inherit;font-size:1rem;width:100%;min-height:48px;padding:.6rem .9rem;border:2px solid #c9c5b0;border-radius:var(--radius-sm);background:var(--white);color:var(--ink)}
+.entree-champ input:focus{outline:3px solid var(--gold-3);border-color:var(--gold-2)}
+.entree-tuiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.625rem}
+.entree-tuile{display:flex;align-items:center;justify-content:center;min-height:60px;padding:.75rem .5rem;border:2px solid var(--gold);border-radius:var(--radius);background:var(--white);color:var(--green);font-weight:800;font-size:1.1rem;text-decoration:none;transition:background-color .15s}
+.entree-tuile:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+@media(hover:hover){.entree-tuile:hover{background:var(--gold-soft)}}
+@media(min-width:480px){.entree-ligne{grid-template-columns:minmax(0,1fr) auto}}
+.mid-cta-entree .entree{margin:0;flex:1 1 390px}
 /* Page de campagne sur téléphone : la première question dans le premier écran (le titre et la liste de confiance restent,
    la note Google y figure déjà). */
 @media(max-width:639px){.hero-campagne .lead,.hero-campagne .eyebrow{display:none}.hero-campagne{padding:1rem 0 .75rem}}

@@ -106,6 +106,33 @@ function mdHtml(text, ctx) {
 
 const B = {};
 
+// Première question du simulateur posée ailleurs que sur sa page (24/12/2026) : la réponse ouvre le simulateur à la question
+// suivante. Page commune : la commune est connue, on demande le type de logement, par deux liens. Accueil et guides : la case
+// de la commune, avec les propositions du simulateur (assets/js/site.js). Le bouton est un vrai lien : sans script, il mène
+// au simulateur. La réponse passe dans le fragment de l'adresse, jamais en paramètre : aucune adresse nouvelle pour Google.
+function entreeSimulateur(e, ctx) {
+  if (e.commune) {
+    const lien = (type, texte) => `<a class="entree-tuile" href="/simulateur-locatif#commune=${esc(e.commune)}&amp;type=${type}">${texte}</a>`;
+    return `<div class="entree" data-entree="${esc(e.emplacement)}" role="group" aria-labelledby="entree-${esc(e.emplacement)}"><p class="entree-q" id="entree-${esc(e.emplacement)}">${inline(e.question)}</p><div class="entree-tuiles">${lien('appartement', 'Appartement')}${lien('maison', 'Maison')}</div></div>`;
+  }
+  const id = 'entree-' + e.emplacement;
+  return `<div class="entree" data-entree="${esc(e.emplacement)}" data-liste="${esc(ctx.site.assets.communes)}"><label class="entree-q" for="${esc(id)}">${inline(e.question)}</label><div class="entree-ligne"><div class="entree-champ"><input type="text" id="${esc(id)}" class="sim-saisie" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Commune ou code postal" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="${esc(id)}-liste" aria-describedby="${esc(id)}-statut"><ul class="sim-liste" id="${esc(id)}-liste" role="listbox" aria-label="Communes proposées" hidden></ul><p class="sim-statut" id="${esc(id)}-statut" aria-live="polite"></p></div>${btn({ label: e.bouton || 'Continuez', href: '/simulateur-locatif', style: 'primary', suivi: e.suivi })}</div></div>`;
+}
+B.entreeSimulateur = entreeSimulateur;
+
+// Haut de la page du simulateur (24/12/2026) : le titre, puis tout de suite la première question. Avant, sur téléphone,
+// elle commençait à 1 292 px, sous un écran de texte et une photo. Le texte et la photo suivent ; sur ordinateur, la
+// question tient la colonne de droite.
+B.heroQuestion = (b, ctx) => {
+  const img = b.image;
+  const trust = (b.trust || []).map((t) => `<li>${ic('check')}${inline(t)}</li>`).join('');
+  return `<section class="hero hero-question"><div class="container hq">
+  <div class="hq-titre">${b.eyebrow ? `<p class="eyebrow">${inline(b.eyebrow)}</p>` : ''}<h1>${inline(b.h1 || ctx.page.h1)}</h1></div>
+  <div class="hq-sim">${corpsSimulateur(b.simulateur, ctx)}</div>
+  <div class="hq-reste">${b.lead ? `<p class="lead">${inline(b.lead)}</p>` : ''}${trust ? `<ul class="trust-list">${trust}</ul>` : ''}${img ? `<figure class="hero-media"><img src="${esc(img.src)}"${srcsetHd(img.src, ctx)} alt="${esc(img.alt || '')}" width="${img.width || 960}" height="${img.height || 640}" decoding="async"></figure>` : ''}</div>
+</div></section>`;
+};
+
 B.hero = (b, ctx) => {
   const img = b.image;
   const trust = (b.trust || []).map((t) => `<li>${ic('check')}${inline(t)}</li>`).join('');
@@ -114,6 +141,7 @@ B.hero = (b, ctx) => {
     ${b.eyebrow ? `<p class="eyebrow">${inline(b.eyebrow)}</p>` : ''}
     <h1>${inline(b.h1 || ctx.page.h1)}</h1>
     ${b.lead ? `<p class="lead">${inline(b.lead)}</p>` : ''}
+    ${b.entree ? entreeSimulateur(b.entree, ctx) : ''}
     ${b.ctas && b.ctas.length ? `<div class="cta-row">${b.ctas.map((c, i) => btn(c, i === 0 ? '' : '')).join('')}</div>` : ''}
     ${trust ? `<ul class="trust-list">${trust}</ul>` : ''}
   </div>
@@ -251,7 +279,8 @@ B.contactForm = (b, ctx) => {
 </form></div>${sectionClose}`;
 };
 
-B.simulateur = (b, ctx) => {
+B.simulateur = (b, ctx) => `${sectionOpen(b, 'simulateur-section')}${corpsSimulateur(b, ctx)}${sectionClose}`;
+function corpsSimulateur(b, ctx) {
   // Toutes les pages communes, avec ou sans fourchette publiée (Créteil, Vitry-sur-Seine et Fontainebleau n'en ont pas) :
   // la fourchette ne sert plus qu'au champ caché « estimation » lu par Thierry.
   // i : code INSEE, cp : codes postaux (build.js, content/communes-idf.json).
@@ -286,7 +315,7 @@ B.simulateur = (b, ctx) => {
   const q = (n, titre, corps, aide, texteAgent) => `<fieldset class="sim-step" data-step="${n}"${n > 1 ? ' hidden' : ''}${texteAgent ? dit(texteAgent) : ''}><legend class="sim-q" tabindex="-1">${titre}</legend>${aide ? `<p class="sim-aide">${aide}</p>` : ''}
       ${corps}
     </fieldset>`;
-  return `${sectionOpen(b, 'simulateur-section')}<div class="sim sim-quiz${b.compact ? ' sim-compact' : ''}" id="simulateur" data-nb="${NB}"${b.suivi ? ` data-suivi="${esc(b.suivi)}"` : ''}${b.suivi || b.etapes ? ' data-etapes' : ''} data-communes='${esc(JSON.stringify(communes))}' data-liste="${esc(ctx.site.assets.communes)}">
+  return `<div class="sim sim-quiz${b.compact ? ' sim-compact' : ''}" id="simulateur" data-nb="${NB}"${b.suivi ? ` data-suivi="${esc(b.suivi)}"` : ''}${b.suivi || b.etapes ? ' data-etapes' : ''} data-communes='${esc(JSON.stringify(communes))}' data-liste="${esc(ctx.site.assets.communes)}">
   <div class="sim-tete"><button class="sim-retour" type="button" data-prev hidden>‹ Retour</button><p class="sim-compteur" aria-live="polite">Question <span class="sim-n">1</span> sur ${NB}</p><div class="sim-barre" aria-hidden="true"><span style="width:${Math.round(100 / (NB + 1))}%"></span></div></div>
   <form class="lead-form sim-form" method="post" action="/api/lead" data-kind="simulateur" novalidate${agent ? ` toolname="preparer_demande_audit" tooldescription="${esc("Prépare une demande d'audit gratuit d'un logement à louer en courte durée en Île-de-France, étudiée par le fondateur de Coolok sous 48 h ouvrées. Pour le propriétaire du logement. Demander à la personne chaque information, ne rien inventer. L'agent remplit, la personne relit, coche son accord et envoie elle-même. Prepares a free rental audit request; the person reviews and sends it.")}"` : ''}>
     <input type="hidden" name="kind" value="simulateur"><input type="hidden" name="page" value="${esc(ctx.page.leadPage || ctx.page.url)}"><input type="hidden" name="estimation" value=""><input type="hidden" name="duree" value=""><div class="hp" aria-hidden="true"><label>Site web<input type="text" name="website" tabindex="-1" autocomplete="off"${dit('Laisser vide')}></label></div>
@@ -309,8 +338,8 @@ B.simulateur = (b, ctx) => {
       <p class="form-note">Gratuit, sans engagement. Audit envoyé sous 48 h ouvrées.</p>`)}
   </form>${alt}
   <noscript><p class="callout callout-info">Le simulateur interactif demande JavaScript. Vous pouvez aussi <a href="/contact">nous écrire</a> ou appeler le ${esc(ctx.site.org.telephoneDisplay)} : Thierry fait l'audit avec vous.</p></noscript>
-</div>${sectionClose}`;
-};
+</div>`;
+}
 
 B.image = (b, ctx) => {
   const credit = creditPhoto(b.src, ctx);

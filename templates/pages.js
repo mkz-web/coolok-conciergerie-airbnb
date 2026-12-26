@@ -113,6 +113,11 @@ function heroFor(site, page) {
   if (!h.ctas) h.ctas = defaultCtas(site, page);
   if (h.trust === undefined) h.trust = site.trustShort;
   if (!h.image && page.image) h.image = { src: page.image, alt: page.imageAlt || '', width: page.imageWidth || 960, height: page.imageHeight || 640, hd: page.imageHd, hdWidth: page.imageHdWidth, petite: page.imageWidth && Math.max(page.imageWidth, page.imageHdWidth || 0) < 900 };
+  // Première question du simulateur dans le héros (24/12/2026), à la place du bouton d'audit : la case de la commune sur
+  // l'accueil, le type de logement sur une page commune.
+  if (page.type === 'home') h.entree = { emplacement: 'accueil', question: 'Où se trouve votre logement ?' };
+  if (page.type === 'commune') h.entree = { emplacement: 'commune', commune: page.slug, question: 'Quel type de logement ?' };
+  if (h.entree) h.ctas = h.ctas.filter((c) => c.href !== '/simulateur-locatif');
   return h;
 }
 
@@ -218,7 +223,8 @@ function homePage(site, page, data) {
 function simulateurPage(site, page, data) {
   // Aucune sortie dans le corps (18/12/2026) : ni relance WhatsApp et téléphone sous la FAQ, ni grille de guides.
   // etapes : compteur d'étapes sans cookie (09/12/2026), comme sur la page de campagne, sans les événements Meta.
-  const blocks = [{ type: 'breadcrumb' }, heroFor(site, page), { type: 'simulateur', bg: 'cream', etapes: true }, ...(page.sections || [])];
+  // La première question est dans le premier écran depuis le 24/12/2026 (B.heroQuestion).
+  const blocks = [{ type: 'breadcrumb' }, Object.assign(heroFor(site, page), { type: 'heroQuestion', simulateur: { etapes: true } }), ...(page.sections || [])];
   if (page.quote) blocks.push(Object.assign({ type: 'quote', bg: 'cream' }, page.quote));
   if ((page.faq || []).length) blocks.push({ type: 'faq', bg: 'white', more: false });
   const schemas = [schema.webPage(site, page, { '@type': 'WebPage' }), {
@@ -423,7 +429,8 @@ function insertMidCtas(html, site, page, depart) {
   const action = actionArticle(page);
   const ctas = page.midCtas || [
     // Tout bouton d'audit des guides porte l'icône du bouton du haut (bloc-notes coché, posée le 04/12/2026).
-    { title: action.corps[0], text: action.corps[1], label: action.label, href: '/simulateur-locatif', suivi: `${action.cle}:corps`, icon: 'calc' },
+    // Le premier encart pose la première question du simulateur (24/12/2026) ; les autres gardent un bouton.
+    { title: action.corps[0], text: action.corps[1], label: action.label, href: '/simulateur-locatif', suivi: `${action.cle}:corps`, icon: 'calc', entree: true },
     { title: 'Une question sur votre situation ?', text: 'Réponse directe, sans démarchage.', label: 'Écrivez-nous sur WhatsApp', href: site.org.whatsappUrl },
     // Troisième et quatrième rappels, repris des pages géographiques : un guide long en porte
     // jusqu'à quatre à 375 px, et deux encarts identiques dans une page sont un bloc répété.
@@ -453,7 +460,8 @@ function insertMidCtas(html, site, page, depart) {
     if (acc > 0 && ((acc + len > 3800 && /^<h[23] /.test(p)) || acc > 4800)) {
       const liste = rotation.length ? rotation : ctas;
       const c = liste[k % liste.length]; k++;
-      out.push(`<aside class="mid-cta"><div><strong>${inline(c.title)}</strong><p>${inline(c.text)}</p></div>${btn({ label: c.label, href: c.href, style: 'primary', suivi: c.suivi, icon: c.icon }, 'btn-sm')}</aside>`);
+      if (c.entree && k === 1) out.push(`<aside class="mid-cta mid-cta-entree"><div><strong>${inline(c.title)}</strong><p>${inline(c.text)}</p></div>${B.entreeSimulateur({ emplacement: 'guide', question: 'Où se trouve votre logement ?', suivi: c.suivi }, { site, page })}</aside>`);
+      else out.push(`<aside class="mid-cta"><div><strong>${inline(c.title)}</strong><p>${inline(c.text)}</p></div>${btn({ label: c.label, href: c.href, style: 'primary', suivi: c.suivi, icon: c.icon }, 'btn-sm')}</aside>`);
       acc = 0;
     }
     out.push(p);

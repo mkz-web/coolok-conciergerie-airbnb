@@ -35,6 +35,8 @@ function sansSortie(page) {
 // sur l'audit, rien de plus, pour ne pas avoir de déperdition ». Le menu et le pied de page restent, la page sert aussi au
 // référencement ; le téléphone de l'en-tête, la bulle WhatsApp, l'assistant et les deux icônes de la barre du téléphone
 // n'y sont plus, et les boutons d'audit descendent au formulaire au lieu de recharger la page. build.js le contrôle.
+const libelles = require('../lib/libelles');
+
 function pageAudit(page) {
   return !!(page && page.type === 'simulateur');
 }
@@ -240,13 +242,18 @@ ${robots}${gsv}
 <link rel="icon" href="${esc(site.assets.favicon)}" type="image/png">
 <link rel="apple-touch-icon" href="${esc(site.assets.appleIcon || site.assets.favicon)}">
 ${page.image && page.type !== 'article' && !page.host ? `<link rel="preload" as="image" href="${esc(page.image)}" fetchpriority="high">` : ''}
-<link rel="stylesheet" href="${esc(site.assets.css)}">${chatActif(site, page) ? `\n<link rel="stylesheet" href="${esc(site.assets.chatCss)}">` : ''}
+${libelles.actif(site, page) ? libelles.entete(site) + '\n' : ''}<link rel="stylesheet" href="${esc(site.assets.css)}">${chatActif(site, page) ? `\n<link rel="stylesheet" href="${esc(site.assets.chatCss)}">` : ''}
 <link rel="alternate" type="text/plain" href="${site.baseUrl}/llms.txt" title="llms.txt">
 ${jsonld ? `<script type="application/ld+json">${jsonld}</script>` : ''}
 ${tracking(site, page)}`;
 }
 
 function render(site, page, bodyHtml, jsonld) {
+  // Test de libellés (lib/libelles.js) : sur la page du test, chaque bouton d'audit porte toutes les variantes.
+  const lv = libelles.actif(site, page);
+  const haut = lv ? libelles.varier(header(site, page), site, true) : header(site, page);
+  const bas = lv ? libelles.varier(footer(site, page), site, true) : footer(site, page);
+  if (lv) bodyHtml = libelles.varier(bodyHtml, site, false);
   return `<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -254,11 +261,11 @@ ${head(site, page, jsonld)}
 </head>
 <body class="page-${esc(page.type)}${page.bodyClass ? ' ' + esc(page.bodyClass) : ''}">
 <a class="skip-link" href="#contenu">Aller au contenu</a>
-${header(site, page)}
+${haut}
 <main id="contenu">
 ${bodyHtml}
 </main>
-${footer(site, page)}
+${bas}
 <script src="${esc(site.assets.js)}" defer${agentsActifs(page) ? ' data-agents' : ''}></script>${chatScript(site, page)}
 </body>
 </html>`;

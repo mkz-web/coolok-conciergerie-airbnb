@@ -120,6 +120,17 @@
   "style": "primary",
   "icon": "calc"
  },
+ "testLibelles": {
+  "actif": true,
+  "page": "/",
+  "temoin": "Demandez votre audit",
+  "variantes": [
+   { "cle": "audit", "label": "Demandez votre audit", "court": "Demandez votre audit" },
+   { "cle": "estimez", "label": "Estimez vos revenus", "court": "Estimez vos revenus" },
+   { "cle": "simulez", "label": "Simulez vos revenus", "court": "Simulez vos revenus" },
+   { "cle": "calculez", "label": "Calculez votre rentabilité", "court": "Votre rentabilité" }
+  ]
+ },
  "trust": [
   {
    "value": "4,8/5",

@@ -306,6 +306,43 @@
     if (a && typeof window.gtag === 'function') window.gtag('event', 'entree_simulateur', { emplacement: a.closest('[data-entree]').getAttribute('data-entree'), page: location.pathname, transport_type: 'beacon' });
   });
 
+  // Test de libellés des boutons d'audit de l'accueil (31/12/2026, lib/libelles.js) : la variante affichée a été tirée
+  // par le script de l'en-tête (attribut data-lv de la page). Le site compte, sans cookie ni stockage sur l'appareil,
+  // la page vue, le clic sur un de ces boutons, puis l'arrivée sur le simulateur : la variante voyage dans le fragment
+  // de tout lien vers le simulateur (« cta=<clé> »), que le visiteur ait cliqué un bouton ou répondu à la question du haut.
+  var CLES_LV = ['audit', 'estimez', 'simulez', 'calculez'];
+  var lv = document.documentElement.getAttribute('data-lv');
+  if (lv && CLES_LV.indexOf(lv) !== -1 && $('.lv')) {
+    var essaiLv = document.documentElement.hasAttribute('data-lv-essai') || /essai/.test(location.hash);
+    var visiteLv = (essaiLv ? 'essai-' : '') + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-6);
+    var envoyeesLv = {};
+    var signalerLv = function (nom) {
+      if (envoyeesLv[nom]) return;
+      envoyeesLv[nom] = true;
+      var corps = JSON.stringify({ visite: visiteLv, etape: nom, secondes: Math.round((Date.now() - t0) / 1000), page: location.pathname, adresse: location.href.split('#')[0], referent: document.referrer || '' });
+      try {
+        if (navigator.sendBeacon && navigator.sendBeacon('/api/etape', new Blob([corps], { type: 'text/plain' }))) return;
+        fetch('/api/etape', { method: 'POST', body: corps, keepalive: true, credentials: 'omit' }).catch(function () {});
+      } catch (e) { /* un comptage perdu ne doit jamais gêner le visiteur */ }
+    };
+    var vueLv = function () {
+      if (document.visibilityState === 'hidden') return;
+      document.removeEventListener('visibilitychange', vueLv);
+      signalerLv('cta_vu_' + lv);
+    };
+    document.addEventListener('visibilitychange', vueLv);
+    vueLv();
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      var u;
+      try { u = new URL(a.getAttribute('href'), location.href); } catch (x) { return; }
+      if (u.origin !== location.origin || u.pathname !== '/simulateur-locatif') return;
+      if ($('.lv', a)) signalerLv('cta_clic_' + lv);
+      if (!/(^|[#&])cta=/.test(u.hash)) a.setAttribute('href', u.pathname + u.search + (u.hash ? u.hash + '&' : '#') + 'cta=' + lv + (essaiLv ? '&essai' : ''));
+    });
+  }
+
   // Simulateur à une question par écran (09/12/2026, d'après les meilleurs tunnels relevés : HostnFly, Airbnb,
   // Venture Harbour, NN/g ; note _build/tunnel-parfait-2026-12-09/). Écrans : commune, type, chambres, salles de bain,
   // situation, adresse, coordonnées. Un toucher sur une tuile passe à la question suivante ; au clavier, Espace choisit
@@ -632,7 +669,9 @@
         var j = p.indexOf('=');
         if (j > 0) try { h[p.slice(0, j)] = decodeURIComponent(p.slice(j + 1)); } catch (e) { /* fragment illisible */ }
       });
-      if ((h.commune || h.ville) && window.history && history.replaceState) history.replaceState(null, '', location.pathname + location.search + (/essai/.test(location.hash) ? '#essai' : ''));
+      if ((h.commune || h.ville || h.cta) && window.history && history.replaceState) history.replaceState(null, '', location.pathname + location.search + (/essai/.test(location.hash) ? '#essai' : ''));
+      // Visiteur venu de l'accueil pendant le test de libellés : la variante qu'il y a vue entre dans cette visite.
+      if (CLES_LV.indexOf(h.cta) !== -1 && quandVisible) quandVisible(function () { etape('cta_arrive_' + h.cta); });
       var ouvrir = function () {
         var r = /^(appartement|maison)$/.test(h.type || '') ? $('input[name="type_bien"][value="' + h.type + '"]', form) : null;
         if (r) r.checked = true;

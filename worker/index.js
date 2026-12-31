@@ -744,6 +744,11 @@ const ETAPES = {
   refus_commune: 21, refus_type: 22, refus_chambres: 23, refus_salles: 24, refus_situation: 25, refus_adresse: 26, refus_contact: 27,
   adresse_introuvable: 31, adresse_lente: 32, adresse_panne: 33, adresse_libre: 34,
   retour: 40, envoi_refuse: 41, envoi_echec: 42,
+  // Test de libellés des boutons d'audit de l'accueil (31/12/2026, lib/libelles.js) : par variante, l'accueil vu, le
+  // clic sur un de ces boutons, puis l'arrivée sur le simulateur, qui relie la variante à la visite du formulaire.
+  cta_vu_audit: 51, cta_vu_estimez: 52, cta_vu_simulez: 53, cta_vu_calculez: 54,
+  cta_clic_audit: 61, cta_clic_estimez: 62, cta_clic_simulez: 63, cta_clic_calculez: 64,
+  cta_arrive_audit: 71, cta_arrive_estimez: 72, cta_arrive_simulez: 73, cta_arrive_calculez: 74,
 };
 const MAX_CORPS_ETAPE = 2048;
 const RE_VISITE = /^(?:essai-)?[a-z0-9]{8,24}$/;
@@ -762,7 +767,9 @@ function appareilDe(ua) {
 }
 
 // Sur www.coolok.co (09/12/2026), seul le simulateur du site compte ses étapes : une autre page est refusée (400).
-const PAGES_ETAPES_SITE = ['/simulateur-locatif'];
+// Depuis le 31/12/2026 l'accueil signale aussi le libellé affiché et le clic (cta_vu_*, cta_clic_*), et rien d'autre.
+const PAGES_ETAPES_SITE = ['/simulateur-locatif', '/'];
+const RE_ETAPE_ACCUEIL = /^cta_(?:vu|clic)_[a-z]+$/;
 
 async function handleEtape(request, env, url, ctx, pagesPermises) {
   const vide = (statut) => new Response(null, { status: statut, headers: { 'cache-control': 'no-store' } });
@@ -786,6 +793,7 @@ async function handleEtape(request, env, url, ctx, pagesPermises) {
   const page = clean(o.page, 100);
   if (!/^\/[a-z0-9/_-]*$/i.test(page)) return vide(400);
   if (pagesPermises && !pagesPermises.includes(page)) return vide(400);
+  if (pagesPermises && (page === '/') !== RE_ETAPE_ACCUEIL.test(etape)) return vide(400);
   const secondes = Math.min(86400, Math.max(0, Math.round(Number(o.secondes) || 0)));
   const ligne = {
     visite, etape, ordre: ETAPES[etape], secondes, page, hote: url.hostname, date: new Date().toISOString(),

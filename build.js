@@ -20,6 +20,7 @@ const md = require('./lib/md');
 const schema = require('./lib/schema');
 const chat = require('./lib/chat');
 const agents = require('./lib/agents');
+const libelles = require('./lib/libelles');
 const layout = require('./templates/layout');
 const blocks = require('./templates/blocks');
 const pages = require('./templates/pages');
@@ -592,7 +593,10 @@ for (const page of allPages) {
     controlerSorties(page.url, html.replace(/<nav class="breadcrumb[\s\S]*?<\/nav>/, '').replace(/<ul class="nav-list">[\s\S]*?<\/ul>/, '').replace(/<a class="(?:brand)"[^>]*>/, '').replace(/<footer[\s\S]*?<\/footer>/, ''), "page d'audit");
     if (/data-chat\b/.test(html)) err(page.url, "page d'audit : l'assistant ne doit pas y être");
   }
-  const main =(html.match(/<main id="contenu">([\s\S]*)<\/main>/) || [])[1] || '';
+  // Test de libellés : les boutons à variantes ne vivent que sur la page du test. Leur seul texte est le témoin, les
+  // autres libellés sont en attributs : le texte jugé et publié (llms-full.txt, assistant) ne change pas.
+  if (libelles.actif(site, page) !== html.includes('<span class="lv" data-lv-')) err(page.url, 'test de libellés : variantes ' + (libelles.actif(site, page) ? 'absentes de la page du test' : 'présentes hors de la page du test'));
+  const main = (html.match(/<main id="contenu">([\s\S]*)<\/main>/) || [])[1] || '';
   const mainText = droites(stripTags(main));
   const words = wordCount(main);
   const m2s = page.data && page.data.prix_m2 ? page.data.prix_m2_source || {} : null;
@@ -737,6 +741,7 @@ if (CHAT) {
 // Outils pour agents IA (13/12/2026) : données lues par le serveur MCP (/mcp du Worker) et par WebMCP, modules du
 // navigateur, annonce /.well-known/ard.json. Une règle manquante ou une annonce hors format arrête le build.
 agents.controlerJetons(site, err, warn);
+for (const m of libelles.controler(site, INFINITIF_ACTION, fs.readFileSync(path.join(ROOT, 'worker', 'index.js'), 'utf8'), fs.readFileSync(path.join(ROOT, 'assets', 'js', 'site.js'), 'utf8'))) err('/', m);
 try {
   const dossier = path.join(OUT, 'agents');
   ensureDir(dossier);

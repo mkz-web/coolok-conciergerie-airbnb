@@ -251,12 +251,12 @@ B.logements = (b, ctx) => {
 B.livret = (b, ctx) => {
   const id = 'livret';
   return `${sectionOpen(b, 'livret-section')}<div class="livret" id="${id}"><div class="livret-haut"><img src="${esc(ctx.site.livret.image)}" alt="Couverture du livret Coolok : votre logement est-il prêt à être loué ?" width="720" height="504" loading="lazy" decoding="async"><div><h3>Emportez les règles : le livret de Thierry</h3><p>Plafonds de jours, autorisations commune par commune à Paris et en petite couronne, et une checklist en cinq étapes.</p></div></div>
-<form class="lead-form" method="post" action="/api/lead" data-kind="livret">
-  <input type="hidden" name="kind" value="livret"><input type="hidden" name="page" value="${esc(ctx.page.url)}"><input type="hidden" name="commune" value="${esc(ctx.page.name)}"><input type="hidden" name="duree" value=""><div class="hp" aria-hidden="true"><label>Site web<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-  <label>Votre e-mail<input type="email" name="email" required autocomplete="email" inputmode="email"></label>
-  <label class="consent"><input type="checkbox" name="ecrire"> <span>Coolok peut m'écrire au sujet de mon logement (facultatif).</span></label>
-  <label class="consent"><input type="checkbox" name="rappel" data-ouvre="telephone"> <span>Je souhaite que Thierry me rappelle (facultatif).</span></label>
-  <label class="livret-tel" hidden>Votre téléphone<input type="tel" name="telephone" autocomplete="tel" inputmode="tel"></label>
+<form class="lead-form" method="post" action="/api/lead" data-kind="livret" toolname="preparer_demande_livret" tooldescription="Prépare la demande du livret gratuit de Coolok « Louer en règle en petite couronne » (PDF) : plafonds de jours et autorisations à Paris et en petite couronne. L'agent remplit l'e-mail, la personne relit et envoie elle-même. Prepares a free PDF guide request; the person reviews and sends it.">
+  <input type="hidden" name="kind" value="livret"><input type="hidden" name="page" value="${esc(ctx.page.url)}"><input type="hidden" name="commune" value="${esc(ctx.page.name)}"><input type="hidden" name="duree" value=""><div class="hp" aria-hidden="true"><label>Site web<input type="text" name="website" tabindex="-1" autocomplete="off" toolparamdescription="Laisser vide"></label></div>
+  <label>Votre e-mail<input type="email" name="email" required autocomplete="email" inputmode="email" toolparamdescription="Adresse e-mail de la personne"></label>
+  <label class="consent"><input type="checkbox" name="ecrire" toolparamdescription="Donner false : la personne coche elle-même si elle accepte que Coolok lui écrive"> <span>Coolok peut m'écrire au sujet de mon logement (facultatif).</span></label>
+  <label class="consent"><input type="checkbox" name="rappel" data-ouvre="telephone" toolparamdescription="Donner false : la personne coche elle-même si elle veut être rappelée"> <span>Je souhaite que Thierry me rappelle (facultatif).</span></label>
+  <label class="livret-tel" hidden>Votre téléphone<input type="tel" name="telephone" autocomplete="tel" inputmode="tel" toolparamdescription="Laisser vide : la personne le saisit si elle demande à être rappelée"></label>
   <button class="btn btn-primary btn-lg" type="submit">Téléchargez le livret</button>
   <p class="form-note">Gratuit, PDF de 11 pages. Relevé du 3 septembre 2026 : les règles changées depuis sont indiquées avec le livret. <a href="/mentions-legales#donnees-personnelles">Données personnelles</a></p>
   <noscript><p class="callout callout-info">Le téléchargement demande JavaScript. Écrivez-nous à <a href="mailto:${esc(ctx.site.org.email)}">${esc(ctx.site.org.email)}</a>.</p></noscript>

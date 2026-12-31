@@ -72,8 +72,16 @@
     // L'accord pour être recontacté est un geste de la personne : la case que l'agent aurait cochée est vidée dès qu'il a
     // rempli le formulaire, et l'envoi reste bloqué tant qu'elle ne la coche pas elle-même.
     // Contrôle des champs repris par le script du site (noValidate) : celui de Chrome romprait l'appel de l'agent.
-    var retirerAccord = function () {
+    var retirerAccord = function (e) {
       $$('form[toolname] input[name="consent"]').forEach(function (c) { c.checked = false; c.form.noValidate = true; });
+      // Livret : deux accords facultatifs, et un téléphone qui ne se donne qu'avec l'accord de rappel.
+      if (e && e.toolName && e.toolName !== 'preparer_demande_livret') return;
+      $$('form[toolname][data-kind="livret"]').forEach(function (f) {
+        f.noValidate = true;
+        $$('input[type="checkbox"]', f).forEach(function (c) { c.checked = false; c.dispatchEvent(new Event('change', { bubbles: true })); });
+        var tel = $('input[name="telephone"]', f);
+        if (tel) tel.value = '';
+      });
     };
     if (document.modelContext.addEventListener) document.modelContext.addEventListener('toolactivated', retirerAccord);
     window.addEventListener('toolactivated', retirerAccord);
@@ -143,7 +151,7 @@
         .then(function (res) {
           if (res.ok && res.j && res.j.redirect) {
             resultatEnvoi(form, 'envoi_ok');
-            if (rendre) rendre(form.getAttribute('data-kind') === 'simulateur' ? 'Demande d\'audit envoyée à Coolok. Audit sous 48 h ouvrées.' : 'Demande envoyée à Coolok. Réponse sous 24 h ouvrées.');
+            if (rendre) rendre({ simulateur: "Demande d'audit envoyée à Coolok. Audit sous 48 h ouvrées.", livret: "Livret obtenu : la page qui s'ouvre donne le PDF et les règles qui ont changé depuis son relevé." }[form.getAttribute('data-kind')] || 'Demande envoyée à Coolok. Réponse sous 24 h ouvrées.');
             setTimeout(function () { location.href = res.j.redirect; }, rendre ? 600 : 0);
             return;
           }
